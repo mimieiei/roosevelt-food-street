@@ -1,0 +1,59 @@
+{
+  "zones": [
+    {
+      "id": "guting",
+      "name": "古亭站",
+      "enName": "GUTING",
+      "code": "G09",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#008659",
+      "subtitle": "中正・大安交界老字號、日式老宅客家菜與深夜咖啡",
+      "landmarkType": "mrt-guting"
+    },
+    {
+      "id": "taipower",
+      "name": "台電大樓站",
+      "enName": "TAIPOWER",
+      "code": "G08",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#008659",
+      "subtitle": "浦城街・辛亥路職人拉麵、手作甜點與歐陸餐酒館",
+      "landmarkType": "mrt-taipower"
+    },
+    {
+      "id": "gongguan",
+      "name": "公館站",
+      "enName": "GONGGUAN",
+      "code": "G07",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#008659",
+      "subtitle": "水源市場・汀州路米其林必比登與高人氣排隊小吃",
+      "landmarkType": "mrt-gongguan"
+    },
+    {
+      "id": "ntnu",
+      "name": "師範大學",
+      "enName": "NTNU",
+      "code": "師大",
+      "kind": "campus",
+      "phase": 2,
+      "accentColor": "#a83232",
+      "subtitle": "師大商圈・龍泉街・泰順街・雲和街的日夜學區味覺",
+      "landmarkType": "campus-ntnu"
+    },
+    {
+      "id": "ntu",
+      "name": "台灣大學",
+      "enName": "NTU",
+      "code": "台大",
+      "kind": "campus",
+      "phase": 2,
+      "accentColor": "#2b5b84",
+      "subtitle": "溫州街・新生南路三段・118巷與校內外經典名店",
+      "landmarkType": "campus-ntu"
+    }
+  ]
+}

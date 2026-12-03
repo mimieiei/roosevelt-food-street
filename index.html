@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="day">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>羅斯福路美食街｜古亭・台電大樓・公館・師大・台大 3D 散步地圖</title>
+    <meta
+      name="description"
+      content="以日系建築剖面插畫與 3D 等角街景呈現台北羅斯福路捷運綠線三站（古亭、台電大樓、公館）與師大、台大校園周邊美食地圖，拖動 24 小時時間軸探索每個時段營業中的在地好味道。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🍜</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./css/street.css" />
+  </head>
+  <body>
+    <!-- Layer 1: 3D Isometric Street WebGL Canvas -->
+    <canvas id="street-canvas" aria-label="羅斯福路美食街 3D 互動街景"></canvas>
+
+    <!-- Layer 2: SVG Leader Lines + Floating HTML Labels -->
+    <svg id="leaders" class="leaders" aria-hidden="true"></svg>
+    <div id="labels" class="labels-layer"></div>
+
+    <!-- Layer 3: Editorial Neo-Brutalist HUD -->
+    <header class="hud-top">
+      <div class="hud-top-left">
+        <div class="brand-lockup">
+          <h1 class="site-title" id="site-title">羅斯福路美食街</h1>
+          <p class="site-subtitle" id="site-subtitle">古亭 · 台電大樓 · 公館 · 師大 · 台大</p>
+        </div>
+
+        <div class="phase-row">
+          <div class="phase-toggle" role="tablist" aria-label="探索範圍切換">
+            <button
+              type="button"
+              class="phase-btn"
+              data-phase="1"
+              role="tab"
+              aria-selected="false"
+            >
+              第一階段：捷運三站
+            </button>
+            <button
+              type="button"
+              class="phase-btn active"
+              data-phase="2"
+              role="tab"
+              aria-selected="true"
+            >
+              全區：含師大・台大
+            </button>
+          </div>
+          <button
+            type="button"
+            class="pill-btn pill-btn-sm criteria-btn"
+            id="btn-criteria"
+            aria-haspopup="dialog"
+          >
+            <span class="criteria-star" aria-hidden="true">★</span>
+            <span>評選標準</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hud-top-right" aria-live="polite">
+        <div class="weather-icon" id="weather-icon" aria-hidden="true"></div>
+        <div class="status-meta">
+          <div class="period-zh" id="period-zh">下午</div>
+          <div class="status-line mono" id="status-line">afternoon · 0 / 0 家營業中</div>
+          <div class="weather-line mono" id="weather-line">晴 · 26° · 降雨 10%</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="hud-bottom" aria-label="街區導覽與時間控制">
+      <div class="zone-pills" id="zone-pills" role="navigation" aria-label="快速跳轉捷運站與校園"></div>
+
+      <div class="control-dock" id="control-dock">
+        <label class="day-select-wrap" aria-label="選擇星期">
+          <select id="day-select" class="day-select"></select>
+          <span class="select-caret" aria-hidden="true">
+            <svg viewBox="0 0 12 12" width="11" height="11" fill="currentColor">
+              <path d="M2.2 3.8h7.6L6 9.2 2.2 3.8Z" />
+            </svg>
+          </span>
+        </label>
+
+        <div class="time-slider-wrap">
+          <input
+            id="time-slider"
+            class="time-slider"
+            type="range"
+            min="0"
+            max="1435"
+            step="5"
+            value="820"
+            aria-label="調整模擬時間"
+          />
+        </div>
+
+        <div class="clock-readout mono" id="clock-readout">週四 13:40</div>
+
+        <div class="dock-actions">
+          <button type="button" class="dock-btn dock-btn-now" id="btn-now" title="回到現在時間">
+            現在
+          </button>
+          <button
+            type="button"
+            class="dock-btn dock-btn-list"
+            id="btn-list"
+            aria-expanded="false"
+            aria-controls="list-drawer"
+          >
+            <span class="icon-bars" aria-hidden="true">☰</span>
+            <span>店家</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Drawers & Modals -->
+    <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+    <aside
+      id="panel"
+      class="drawer store-drawer"
+      aria-label="店家詳細資訊"
+      aria-hidden="true"
+    ></aside>
+
+    <aside
+      id="list-drawer"
+      class="drawer list-drawer"
+      aria-label="店家總覽與篩選"
+      aria-hidden="true"
+    ></aside>
+
+    <div
+      id="criteria-modal"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="criteria-modal-title"
+      hidden
+    ></div>
+
+    <div id="loading-overlay" class="loading-overlay" aria-live="polite">
+      <div class="loading-card">
+        <span class="loading-emoji" aria-hidden="true">🍜</span>
+        <span class="loading-text">正在鋪設羅斯福路街景…</span>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
