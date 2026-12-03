@@ -262,7 +262,7 @@ async function init() {
       rebuildPhase({ preserveZone: true });
       showToast(
         nextPhase === 1
-          ? '已切換至第一階段：捷運綠線三站'
+          ? '已切換至：捷運綠線三站'
           : '已切換至全區：含師大・台大校園周邊'
       );
     },

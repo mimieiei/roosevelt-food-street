@@ -169,7 +169,7 @@ export function createHudController({
     }
 
     if (phaseFilter === 1) {
-      subtitleEl.textContent = '古亭 · 台電大樓 · 公館（第一階段：捷運綠線三站）';
+      subtitleEl.textContent = '古亭 · 台電大樓 · 公館（捷運綠線三站）';
     } else {
       subtitleEl.textContent = '古亭 · 台電大樓 · 公館 · 師大 · 台大';
     }
@@ -277,7 +277,7 @@ export function createHudController({
             .join('')}
         </ul>
         <div class="modal-foot-note">
-          <strong>兩階段策展架構：</strong>第一階段聚焦松山新店線 <strong>古亭（G09）・台電大樓（G08）・公館（G07）</strong> 捷運站周邊；第二階段延伸至 <strong>台灣師範大學（師大商圈）</strong> 與 <strong>台灣大學（溫州街・新生南路・118 巷）</strong> 校園生活圈。<br/>
+          <strong>涵蓋範圍：</strong>串聯松山新店線 <strong>古亭（G09）・台電大樓（G08）・公館（G07）</strong> 捷運站周邊，並延伸至 <strong>台灣師範大學（師大商圈）</strong> 與 <strong>台灣大學（溫州街・新生南路・118 巷）</strong> 校園生活圈。<br/>
           <strong>操作提示：</strong>拖曳畫面或按鍵盤 <code>←</code> / <code>→</code> 漫步街區、滾輪縮放、拖動下方時間軸觀察日夜光影與營業狀態變化。
           <div class="modal-attribution">
             個人學習與親友分享練習作品（非商業用途）· 視覺靈感致敬
