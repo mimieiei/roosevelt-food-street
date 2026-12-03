@@ -76,7 +76,8 @@ roosevelt-food-street/
 由於瀏覽器載入 ES Modules 與 `fetch('./data/*.json')` 需要 HTTP 伺服器，請於專案根目錄啟動任一靜態伺服器即可瀏覽：
 
 ```bash
-cd /Users/user/.gemini/antigravity/scratch/roosevelt-food-street
+git clone https://github.com/mimieiei/roosevelt-food-street.git
+cd roosevelt-food-street
 python3 -m http.server 8000
 ```
 
