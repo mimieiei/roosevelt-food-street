@@ -37,36 +37,21 @@
 
 ---
 
-## 系統架構總覽（Architecture Overview）
+## 專案結構
 
-本專案採**零建置（Zero-Bundler）純原生 HTML / CSS / ES Modules** 架構，並以自架本地 Three.js 模組確保離線與 localhost 穩定運行：
-
-- **三層混合渲染（Hybrid Layer Architecture）**
-  - **Layer 1｜WebGL 3D 街景引擎（`js/street/*`, `js/archetypes/*`, `js/core/toon.js`）**：採用等角正交相機（`OrthographicCamera`）、三階卡通著色（`MeshToonMaterial` + `NearestFilter` 階梯貼圖）與墨色描邊（`EdgesGeometry` `#1a1a1a`）；依 JSON 參數程式化生成剖面店面（`shopfront`）、攤販（`stall`）、餐酒館（`bistro`）以及五大專屬 3D 地標（三座台北捷運綠線車站、師大紅磚校門、台大校門＋椰林大道＋傅鐘）。
-  - **Layer 2｜SVG 指引線與浮動標籤（`js/ui/labels.js`）**：將 3D 屋頂與地標錨點即時投影為螢幕座標，以細黑 SVG 折線連接 HTML 店名與即時營業倒數，並針對視窗邊緣自動淡出避讓。
-  - **Layer 3｜新粗獷主義編輯風 HUD 與抽屜（`js/ui/hud.js`, `js/ui/panel.js`, `js/ui/list.js`, `css/street.css`）**：米白方格紙日景（`#f1ece1`）與深海藍夜景（`#162033`）主題切換、時間軸與星期控制列、可搜尋篩選的店家目錄抽屜（涵蓋 `早午餐`、`小吃`、`麵飯`、`異國料理`、`宵夜滷味`、`甜品點心` 六大食類）、詳情抽屜（含招牌菜卡片、七日營業時間表、Google Maps 導航、收藏與個人筆記 `localStorage` 持久化）以及 Hash 路由（`#/s/<slug>`）。
-- **單一時鐘狀態來源（Single Source of Truth｜`js/core/clock.js`, `js/core/weather.js`）**：統一計算跨午夜區間（例如 `17:00–02:00` 記為 `[1020, 1560]`，並在凌晨時段回查前一日跨夜尾段）、日夜光影係數與天氣氛圍。
-- **靜態資料層（`data/zones.json`, `data/stores.json`）**：以結構化 JSON 驅動所有 3D 建築外觀、招牌文字、營業時間與編輯文案。
-
-### 目錄結構
+- 使用純原生 **HTML / CSS / JavaScript** 搭配 **Three.js** 製作，不需要額外安裝套件或打包就能直接執行。
+- 50 家餐廳資訊與 7 天營業時間集中在 `data/stores.json`，要增減口袋名單直接編輯這支檔案即可。
+- 3D 場景、時間軸光影與介面抽屜依功能拆放在 `js/` 目錄下：
 
 ```text
 roosevelt-food-street/
-├── index.html               # 入口頁面與 importmap 設定
-├── README.md                # 專案與策展說明文件
-├── css/
-│   └── street.css           # 日夜方格紙主題、新粗獷主義 HUD 與 RWD 樣式
+├── index.html          # 主頁面
+├── css/street.css      # 介面樣式與日夜主題
 ├── data/
-│   ├── zones.json           # 五大區域（兩階段）定義與地標類型
-│   └── stores.json          # 評選標準與 50 家實地核實美食店家完整資料
-├── vendor/
-│   └── three/               # 自架 Three.js ES Modules
-└── js/
-    ├── main.js              # 應用啟動、狀態聯動與 Hash 路由
-    ├── core/                # toon.js、clock.js、weather.js
-    ├── archetypes/          # parts.js、shopfront.js、stall.js、landmarks.js
-    ├── street/              # layout.js、weatherfx.js、world.js
-    └── ui/                  # hud.js、labels.js、panel.js、list.js
+│   ├── zones.json      # 5 個區域與地標設定
+│   └── stores.json     # 50 家餐廳資料與營業時間
+├── vendor/three/       # Three.js 函式庫
+└── js/                 # 3D 場景（street / archetypes）、時間邏輯（core）與介面（ui）
 ```
 
 ---
