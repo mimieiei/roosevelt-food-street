@@ -223,8 +223,12 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
 
       cursorX += shopObj.width + 0.42;
 
-      // Occasional cozy pocket trees between groups of shops (3+3 for 6 stores, 3+4+3 for 10 stores)
-      if ((si === 2 && zStores.length >= 5) || (si === 6 && zStores.length >= 9)) {
+      // Occasional cozy pocket trees between groups of shops (4+4+4 for 12 stores, 3+4+3 for 10, 3+3 for 6)
+      const isPocketTreeSlot =
+        zStores.length >= 11
+          ? si === 3 || si === 7
+          : (si === 2 && zStores.length >= 5) || (si === 6 && zStores.length >= 9);
+      if (isPocketTreeSlot) {
         const pocketTree = createStreetTree(zi * 3 + si);
         pocketTree.position.set(cursorX + 0.55, 0, -2.0);
         root.add(pocketTree);

@@ -11,7 +11,7 @@ import {
 } from './core/clock.js';
 import { getWeatherForTime } from './core/weather.js';
 import { createStreetWorld } from './street/world.js';
-import { createHudController } from './ui/hud.js?v=2026.12.03-2';
+import { createHudController } from './ui/hud.js?v=2026.12.04-1';
 import { createLabelsController } from './ui/labels.js';
 import { createPanelController } from './ui/panel.js';
 import { createListController } from './ui/list.js';
@@ -180,8 +180,8 @@ async function init() {
   let rawStores;
   try {
     const [zonesRes, storesRes] = await Promise.all([
-      fetch('./data/zones.json?v=2026.12.03-2'),
-      fetch('./data/stores.json?v=2026.12.03-2'),
+      fetch('./data/zones.json?v=2026.12.04-1'),
+      fetch('./data/stores.json?v=2026.12.04-1'),
     ]);
     if (!zonesRes.ok || !storesRes.ok) {
       throw new Error(`HTTP ${zonesRes.status} / ${storesRes.status}`);
