@@ -11,9 +11,9 @@ import {
 } from './core/clock.js';
 import { getWeatherForTime } from './core/weather.js';
 import { createStreetWorld } from './street/world.js';
-import { createHudController } from './ui/hud.js?v=2026.12.04-1';
+import { createHudController } from './ui/hud.js?v=2026.12.05-1';
 import { createLabelsController } from './ui/labels.js';
-import { createPanelController } from './ui/panel.js';
+import { createPanelController } from './ui/panel.js?v=2026.12.05-1';
 import { createListController } from './ui/list.js';
 
 const STORAGE_KEYS = {
@@ -180,8 +180,8 @@ async function init() {
   let rawStores;
   try {
     const [zonesRes, storesRes] = await Promise.all([
-      fetch('./data/zones.json?v=2026.12.04-1'),
-      fetch('./data/stores.json?v=2026.12.04-1'),
+      fetch('./data/zones.json?v=2026.12.05-1'),
+      fetch('./data/stores.json?v=2026.12.05-1'),
     ]);
     if (!zonesRes.ok || !storesRes.ok) {
       throw new Error(`HTTP ${zonesRes.status} / ${storesRes.status}`);
@@ -286,6 +286,9 @@ async function init() {
       applyTimeUpdate();
       showToast(`已回到現在時間：${DAY_LABELS[now.dayIndex]} ${formatTime(now.minutes)}`);
     },
+    onRandomPick: () => {
+      pickRandomOpenStore({ zoneOnly: false });
+    },
     onToggleList: () => {
       if (listDrawer.isOpen()) {
         listDrawer.close();
@@ -374,6 +377,9 @@ async function init() {
         showToast('已更新網址列連結 ✓');
       }
     },
+    onRerollRandom: ({ zoneOnly, targetZoneId } = {}) => {
+      pickRandomOpenStore({ zoneOnly, targetZoneId });
+    },
   });
 
   const listDrawer = createListController({
@@ -406,7 +412,76 @@ async function init() {
     syncDrawerState();
   }
 
-  function selectAndOpenStore(storeId, { focusCamera = true, updateHash = true, instant = false } = {}) {
+  function getMealLabelForMinutes(minutes) {
+    const m = ((Number(minutes) % 1440) + 1440) % 1440;
+    if (m >= 600 && m < 900) return '午餐';
+    if (m >= 900 && m < 1020) return '午後正餐';
+    if (m >= 1020 && m < 1290) return '晚餐';
+    return '宵夜';
+  }
+
+  function pickRandomOpenStore({ zoneOnly = false, targetZoneId = null } = {}) {
+    const activeStores = getActiveStores();
+    const isStoreOpenNow = (store) => {
+      const st =
+        state.statusByStoreId.get(store.id) ||
+        getStoreStatus(store, state.dayIndex, state.minutes);
+      return Boolean(st?.isOpen);
+    };
+
+    const allOpenStores = activeStores.filter(isStoreOpenNow);
+    const effectiveZoneId = targetZoneId || state.activeZoneId || null;
+
+    let pool = allOpenStores;
+    if (zoneOnly && effectiveZoneId) {
+      pool = allOpenStores.filter((s) => s.zoneId === effectiveZoneId);
+    }
+
+    if (pool.length === 0) {
+      if (zoneOnly && allOpenStores.length > 0) {
+        const zName = zoneMap.get(effectiveZoneId)?.name || '此區';
+        showToast(`「${zName}」目前沒有營業中的店家，已改從全區營業中抽出！`);
+        pool = allOpenStores;
+        zoneOnly = false;
+      } else {
+        showToast('這個時段目前沒有營業中的店家，試試拖動時間軸！');
+        return;
+      }
+    }
+
+    // Avoid picking the exact same store twice in a row when other open options exist
+    const freshCandidates =
+      pool.length > 1 && state.selectedStoreId
+        ? pool.filter((s) => s.id !== state.selectedStoreId)
+        : pool;
+    const picked = freshCandidates[Math.floor(Math.random() * freshCandidates.length)];
+    if (!picked) return;
+
+    const pickedZone = zoneMap.get(picked.zoneId);
+    const pickedZoneName = pickedZone?.name || picked.zoneId;
+    const scopeLabel = state.phaseFilter === 1 ? '捷運三站' : '全區';
+    const mealLabel = getMealLabelForMinutes(state.minutes);
+
+    selectAndOpenStore(picked.id, {
+      focusCamera: true,
+      updateHash: true,
+      randomMeta: {
+        mealLabel,
+        openCount: pool.length,
+        scopeLabel,
+        zoneOnly,
+        zoneId: picked.zoneId,
+        zoneName: pickedZoneName,
+      },
+    });
+
+    showToast(`🎲 ${mealLabel}抽中「${picked.name}」（${pickedZoneName} · 營業中）`);
+  }
+
+  function selectAndOpenStore(
+    storeId,
+    { focusCamera = true, updateHash = true, instant = false, randomMeta = null } = {}
+  ) {
     const store = storeById.get(storeId);
     if (!store) return;
 
@@ -442,6 +517,7 @@ async function init() {
       minutes: state.minutes,
       isBookmarked: state.bookmarks.has(store.id),
       note: state.notes[store.id] || '',
+      randomMeta,
     });
 
     listDrawer.updateContext({ selectedStoreId: store.id });

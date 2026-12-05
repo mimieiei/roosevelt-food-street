@@ -78,6 +78,7 @@ export function createPanelController({
   onSaveNote,
   onTagClick,
   onCopyLink,
+  onRerollRandom,
 }) {
   let currentStore = null;
   let currentZone = null;
@@ -86,7 +87,7 @@ export function createPanelController({
 
   const displayDayOrder = [1, 2, 3, 4, 5, 6, 0];
 
-  function open({ store, zone, status, dayIndex, minutes, isBookmarked, note }) {
+  function open({ store, zone, status, dayIndex, minutes, isBookmarked, note, randomMeta = null }) {
     if (!store) return;
     currentStore = store;
     currentZone = zone || null;
@@ -94,7 +95,6 @@ export function createPanelController({
 
     const accent = store.accentColor || zone?.accentColor || '#c9a227';
     const zoneColor = zone?.accentColor || (store.phase === 1 ? '#008659' : '#2b5b84');
-    const phaseText = store.phase === 1 ? '一階' : '二階';
     const zoneName = zone?.name || store.zoneId || '羅斯福路';
     const ratingStr = Number.isFinite(Number(store.rating)) ? Number(store.rating).toFixed(1) : '4.4';
     const reviewStr = store.reviewCount ? `(${store.reviewCount})` : '';
@@ -123,7 +123,7 @@ export function createPanelController({
           <div class="drawer-badges">
             <span class="mini-badge">
               <span class="mini-badge-dot" style="background:${escapeHtml(zoneColor)}"></span>
-              <span>${escapeHtml(phaseText)}・${escapeHtml(zoneName)}</span>
+              <span>${escapeHtml(zoneName)}</span>
             </span>
             <span class="mini-badge">${escapeHtml(store.category || '在地美食')}</span>
             <span class="mini-badge mono">${escapeHtml(store.priceTier || '$')}</span>
@@ -166,6 +166,39 @@ export function createPanelController({
       </div>
 
       <div class="drawer-body">
+        ${
+          randomMeta
+            ? `
+          <section class="random-pick-banner" aria-label="隨機推薦控制">
+            <div class="random-pick-info">
+              <div class="random-pick-title">
+                <span aria-hidden="true">🎲</span>
+                <span>${escapeHtml(randomMeta.mealLabel || '這餐')}隨機推薦</span>
+              </div>
+              <div class="random-pick-sub mono">
+                ${
+                  randomMeta.zoneOnly
+                    ? `僅抽「${escapeHtml(randomMeta.zoneName)}」· ${randomMeta.openCount} 家營業中`
+                    : `${escapeHtml(randomMeta.scopeLabel)} · ${randomMeta.openCount} 家營業中`
+                }
+              </div>
+            </div>
+            <div class="random-pick-actions">
+              <button
+                type="button"
+                class="random-scope-btn ${randomMeta.zoneOnly ? 'active' : ''}"
+                data-panel-random-scope
+                title="${randomMeta.zoneOnly ? '切換為全範圍隨機抽' : `只從${escapeHtml(randomMeta.zoneName)}營業中店家抽`}"
+              >${randomMeta.zoneOnly ? '改抽全區' : `只抽${escapeHtml(randomMeta.zoneName)}`}</button>
+              <button type="button" class="random-reroll-btn" data-panel-random-reroll>
+                <span aria-hidden="true">🎲</span>
+                <span>再抽一家</span>
+              </button>
+            </div>
+          </section>
+        `
+            : ''
+        }
         ${
           store.selectionReason
             ? `
@@ -330,6 +363,21 @@ export function createPanelController({
 
     el.querySelector('[data-panel-copy-link]')?.addEventListener('click', () => {
       if (currentStore) onCopyLink?.(currentStore);
+    });
+
+    el.querySelector('[data-panel-random-reroll]')?.addEventListener('click', () => {
+      onRerollRandom?.({
+        zoneOnly: Boolean(randomMeta?.zoneOnly),
+        targetZoneId: randomMeta?.zoneId || currentStore?.zoneId || null,
+      });
+    });
+
+    el.querySelector('[data-panel-random-scope]')?.addEventListener('click', () => {
+      const nextZoneOnly = !randomMeta?.zoneOnly;
+      onRerollRandom?.({
+        zoneOnly: nextZoneOnly,
+        targetZoneId: randomMeta?.zoneId || currentStore?.zoneId || null,
+      });
     });
 
     for (const tagBtn of el.querySelectorAll('[data-panel-tag]')) {

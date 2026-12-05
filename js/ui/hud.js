@@ -78,6 +78,7 @@ export function createHudController({
   onDayChange,
   onMinutesChange,
   onResetNow,
+  onRandomPick,
   onToggleList,
 }) {
   const titleEl = document.getElementById('site-title');
@@ -96,6 +97,7 @@ export function createHudController({
   const timeSliderEl = document.getElementById('time-slider');
   const clockReadoutEl = document.getElementById('clock-readout');
   const btnNowEl = document.getElementById('btn-now');
+  const btnRandomEl = document.getElementById('btn-random');
   const btnListEl = document.getElementById('btn-list');
 
   let currentMeta = null;
@@ -133,6 +135,16 @@ export function createHudController({
 
   btnNowEl.addEventListener('click', () => {
     onResetNow?.();
+  });
+
+  btnRandomEl?.addEventListener('click', () => {
+    const dice = btnRandomEl.querySelector('.dice-icon');
+    if (dice) {
+      dice.classList.remove('rolling');
+      void dice.offsetWidth;
+      dice.classList.add('rolling');
+    }
+    onRandomPick?.();
   });
 
   btnListEl.addEventListener('click', () => {

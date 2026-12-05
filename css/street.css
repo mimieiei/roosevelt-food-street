@@ -816,6 +816,121 @@ body.drawer-open .hud-top-right {
   box-shadow: 0 0 0 var(--border-ink);
 }
 
+.dock-btn-random {
+  background: var(--accent-brand);
+  color: #1a1a1a;
+  box-shadow: var(--shadow-hard-xs);
+}
+
+.dock-btn-random:hover {
+  background: #d8b235;
+}
+
+.dock-btn-random:active {
+  transform: translate(1.5px, 2px);
+  box-shadow: 0 0 0 var(--border-ink);
+}
+
+.dice-icon {
+  display: inline-block;
+  font-size: 13.5px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.dice-icon.rolling {
+  animation: dice-spin 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dice-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  45% { transform: rotate(210deg) scale(1.22); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.random-pick-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--accent-brand) 16%, var(--surface-card));
+  border: var(--border-width) solid var(--border-ink);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hard-xs);
+}
+
+.random-pick-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.random-pick-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.random-pick-sub {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.random-pick-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.random-scope-btn,
+.random-reroll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: var(--border-width) solid var(--border-ink);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.random-scope-btn {
+  background: var(--surface-elevated);
+  color: var(--ink-primary);
+  box-shadow: 1.5px 2px 0 var(--border-ink);
+}
+
+.random-scope-btn.active {
+  background: var(--btn-dark-bg);
+  color: var(--btn-dark-fg);
+}
+
+.random-reroll-btn {
+  background: var(--accent-brand);
+  color: #1a1a1a;
+  box-shadow: 1.5px 2px 0 var(--border-ink);
+}
+
+.random-reroll-btn:hover {
+  background: #d8b235;
+}
+
+.random-scope-btn:active,
+.random-reroll-btn:active {
+  transform: translate(1.5px, 2px);
+  box-shadow: 0 0 0 var(--border-ink);
+}
+
 .dock-btn-list {
   background: var(--surface-elevated);
   color: var(--ink-primary);
