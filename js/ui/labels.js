@@ -68,6 +68,7 @@ export function createLabelsController({
   onStoreClick,
   onZoneClick,
   onZoneBrowse,
+  onZoneCctv,
   onStoreHover,
 }) {
   const storeNodes = new Map(); // id -> { el, nameEl, statusEl, row2El, favEl, lineEl, dotEl, w, h, visible }
@@ -107,11 +108,17 @@ export function createLabelsController({
         <span class="landmark-name">${escapeHtml(zone.name || zone.id)}</span>
         <span class="landmark-en mono">${escapeHtml(vis.enLabel)}</span>
         <span class="landmark-youbike mono" hidden></span>
+        <span class="landmark-cctv" data-cctv-zone="${escapeHtml(zone.id)}" title="查看「${escapeHtml(zone.name || zone.id)}」路口即時影像">📹</span>
         <span class="landmark-action" data-browse-zone="${escapeHtml(zone.id)}" style="background:${escapeHtml(vis.color)}">${escapeHtml(vis.actionText)}</span>
       `;
 
       pill.addEventListener('click', (e) => {
         e.stopPropagation();
+        const cctvTrigger = e.target.closest('[data-cctv-zone]');
+        if (cctvTrigger && onZoneCctv) {
+          onZoneCctv(zone.id);
+          return;
+        }
         const browseTrigger = e.target.closest('[data-browse-zone]');
         if (browseTrigger && onZoneBrowse) {
           onZoneBrowse(zone.id);

@@ -12,8 +12,8 @@ import {
 import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.06-2';
 import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.06-2';
 import { createStreetWorld } from './street/world.js';
-import { createHudController } from './ui/hud.js?v=2026.12.06-2';
-import { createLabelsController } from './ui/labels.js?v=2026.12.06-2';
+import { createHudController } from './ui/hud.js?v=2026.12.06-3';
+import { createLabelsController } from './ui/labels.js?v=2026.12.06-3';
 import { createPanelController } from './ui/panel.js?v=2026.12.06-1';
 import { createListController } from './ui/list.js?v=2026.12.06-1';
 
@@ -383,6 +383,9 @@ async function init() {
       if (panel.isOpen()) closeStorePanel({ keepHash: false });
       listDrawer.open({ zoneId });
       syncDrawerState();
+    },
+    onZoneCctv: (zoneId) => {
+      hud.openCctvModal(zoneId);
     },
     onStoreHover: () => {
       labelsDirty = true;
@@ -785,7 +788,9 @@ async function init() {
     const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 
     if (e.key === 'Escape') {
-      if (hud.isCriteriaModalOpen()) {
+      if (hud.isCctvModalOpen()) {
+        hud.closeCctvModal();
+      } else if (hud.isCriteriaModalOpen()) {
         hud.closeCriteriaModal();
       } else if (panel.isOpen()) {
         closeStorePanel({ keepHash: false });
