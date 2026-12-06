@@ -8,6 +8,12 @@
       name="description"
       content="以日系建築剖面插畫與 3D 等角街景呈現台北羅斯福路捷運綠線三站（古亭、台電大樓、公館）與師大、台大校園周邊美食地圖，拖動 24 小時時間軸探索每個時段營業中的在地好味道。"
     />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#f1ece1" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="羅斯福美食街" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🍜</text></svg>"
@@ -25,7 +31,7 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="./css/street.css?v=2026.12.05-1" />
+    <link rel="stylesheet" href="./css/street.css?v=2026.12.06-1" />
   </head>
   <body>
     <!-- Layer 1: 3D Isometric Street WebGL Canvas -->
@@ -66,6 +72,16 @@
           </div>
           <button
             type="button"
+            class="pill-btn pill-btn-sm open-only-btn"
+            id="btn-open-only"
+            aria-pressed="false"
+            title="隱藏休息中店家標籤，只凸顯目前營業中"
+          >
+            <span class="open-only-dot" aria-hidden="true"></span>
+            <span>只看營業中</span>
+          </button>
+          <button
+            type="button"
             class="pill-btn pill-btn-sm criteria-btn"
             id="btn-criteria"
             aria-haspopup="dialog"
@@ -73,6 +89,9 @@
             <span class="criteria-star" aria-hidden="true">★</span>
             <span>評選標準</span>
           </button>
+          <span class="visited-progress-pill mono" id="visited-progress" hidden title="已吃過打卡進度">
+            ✓ 0 / 60
+          </span>
         </div>
       </div>
 
@@ -176,6 +195,6 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./js/main.js?v=2026.12.05-1"></script>
+    <script type="module" src="./js/main.js?v=2026.12.06-1"></script>
   </body>
 </html>

@@ -75,6 +75,7 @@ export function createPanelController({
   el,
   onClose,
   onToggleBookmark,
+  onToggleVisited,
   onSaveNote,
   onTagClick,
   onCopyLink,
@@ -87,7 +88,17 @@ export function createPanelController({
 
   const displayDayOrder = [1, 2, 3, 4, 5, 6, 0];
 
-  function open({ store, zone, status, dayIndex, minutes, isBookmarked, note, randomMeta = null }) {
+  function open({
+    store,
+    zone,
+    status,
+    dayIndex,
+    minutes,
+    isBookmarked,
+    isVisited = false,
+    note,
+    randomMeta = null,
+  }) {
     if (!store) return;
     currentStore = store;
     currentZone = zone || null;
@@ -106,6 +117,7 @@ export function createPanelController({
       store.googleMapsQuery || `${store.name || ''} ${store.address || '台北市羅斯福路'}`.trim()
     );
     const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+    const photosUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(`${store.name || ''} 台北 美食`)}`;
     const cleanPhone = String(store.phone || '').trim();
     const telHref = cleanPhone ? `tel:${cleanPhone.replace(/[^+\d]/g, '')}` : '';
 
@@ -130,6 +142,14 @@ export function createPanelController({
           </div>
 
           <div class="drawer-header-actions">
+            <button
+              type="button"
+              class="icon-btn ${isVisited ? 'is-visited' : ''}"
+              data-panel-visited
+              aria-pressed="${isVisited ? 'true' : 'false'}"
+              title="${isVisited ? '已吃過打卡（點擊取消）' : '標記已吃過'}"
+              aria-label="${isVisited ? '取消已吃過打卡' : '標記已吃過'}"
+            >✓</button>
             <button
               type="button"
               class="icon-btn ${isBookmarked ? 'is-fav' : ''}"
@@ -195,6 +215,35 @@ export function createPanelController({
                 <span>再抽一家</span>
               </button>
             </div>
+            <div class="random-pick-filters" aria-label="隨機抽籤條件">
+              <div class="random-filter-group">
+                ${[
+                  ['all', '價位不限'],
+                  ['$', '$'],
+                  ['$$', '$$'],
+                  ['$$$', '$$$'],
+                ]
+                  .map(
+                    ([val, label]) =>
+                      `<button type="button" class="random-chip ${(randomMeta.priceTier || 'all') === val ? 'active' : ''}" data-random-price="${escapeHtml(val)}">${escapeHtml(label)}</button>`
+                  )
+                  .join('')}
+              </div>
+              <span class="random-filter-sep" aria-hidden="true"></span>
+              <div class="random-filter-group">
+                ${[
+                  ['all', '全部類型'],
+                  ['麵飯', '麵飯'],
+                  ['異國料理', '異國'],
+                  ['小吃', '小吃'],
+                ]
+                  .map(
+                    ([val, label]) =>
+                      `<button type="button" class="random-chip ${(randomMeta.category || 'all') === val ? 'active' : ''}" data-random-cat="${escapeHtml(val)}">${escapeHtml(label)}</button>`
+                  )
+                  .join('')}
+              </div>
+            </div>
           </section>
         `
             : ''
@@ -255,6 +304,10 @@ export function createPanelController({
           `
               : ''
           }
+          <a class="action-link" href="${escapeHtml(photosUrl)}" target="_blank" rel="noopener noreferrer" style="flex:0 1 auto">
+            <span aria-hidden="true">📷</span>
+            <span>看實拍</span>
+          </a>
           <button type="button" class="action-link" data-panel-copy-link style="flex:0 1 auto">
             <span>複製連結</span>
           </button>
@@ -361,6 +414,12 @@ export function createPanelController({
     el.querySelector('[data-panel-fav]')?.addEventListener('click', handleFavClick);
     el.querySelector('[data-panel-fav-inline]')?.addEventListener('click', handleFavClick);
 
+    el.querySelector('[data-panel-visited]')?.addEventListener('click', () => {
+      if (!currentStore) return;
+      const nextVisited = onToggleVisited?.(currentStore.id);
+      syncVisitedUI(Boolean(nextVisited));
+    });
+
     el.querySelector('[data-panel-copy-link]')?.addEventListener('click', () => {
       if (currentStore) onCopyLink?.(currentStore);
     });
@@ -369,6 +428,9 @@ export function createPanelController({
       onRerollRandom?.({
         zoneOnly: Boolean(randomMeta?.zoneOnly),
         targetZoneId: randomMeta?.zoneId || currentStore?.zoneId || null,
+        priceTier: randomMeta?.priceTier || 'all',
+        category: randomMeta?.category || 'all',
+        skipCurrent: true,
       });
     });
 
@@ -377,8 +439,56 @@ export function createPanelController({
       onRerollRandom?.({
         zoneOnly: nextZoneOnly,
         targetZoneId: randomMeta?.zoneId || currentStore?.zoneId || null,
+        priceTier: randomMeta?.priceTier || 'all',
+        category: randomMeta?.category || 'all',
+        skipCurrent: false,
       });
     });
+
+    for (const pBtn of el.querySelectorAll('[data-random-price]')) {
+      pBtn.addEventListener('click', () => {
+        onRerollRandom?.({
+          zoneOnly: Boolean(randomMeta?.zoneOnly),
+          targetZoneId: randomMeta?.zoneId || currentStore?.zoneId || null,
+          priceTier: pBtn.dataset.randomPrice || 'all',
+          category: randomMeta?.category || 'all',
+          skipCurrent: false,
+        });
+      });
+    }
+
+    for (const cBtn of el.querySelectorAll('[data-random-cat]')) {
+      cBtn.addEventListener('click', () => {
+        onRerollRandom?.({
+          zoneOnly: Boolean(randomMeta?.zoneOnly),
+          targetZoneId: randomMeta?.zoneId || currentStore?.zoneId || null,
+          priceTier: randomMeta?.priceTier || 'all',
+          category: cBtn.dataset.randomCat || 'all',
+          skipCurrent: false,
+        });
+      });
+    }
+
+    // Mobile swipe-down-to-close on header/handle
+    const headerEl = el.querySelector('.drawer-header');
+    const handleEl = el.querySelector('.drawer-handle');
+    let touchStartY = null;
+    const onTouchStart = (e) => {
+      if (window.innerWidth > 768) return;
+      touchStartY = e.touches?.[0]?.clientY ?? null;
+    };
+    const onTouchEnd = (e) => {
+      if (touchStartY === null || window.innerWidth > 768) return;
+      const endY = e.changedTouches?.[0]?.clientY ?? touchStartY;
+      if (endY - touchStartY > 56) {
+        onClose?.();
+      }
+      touchStartY = null;
+    };
+    headerEl?.addEventListener('touchstart', onTouchStart, { passive: true });
+    headerEl?.addEventListener('touchend', onTouchEnd, { passive: true });
+    handleEl?.addEventListener('touchstart', onTouchStart, { passive: true });
+    handleEl?.addEventListener('touchend', onTouchEnd, { passive: true });
 
     for (const tagBtn of el.querySelectorAll('[data-panel-tag]')) {
       tagBtn.addEventListener('click', () => {
@@ -406,6 +516,16 @@ export function createPanelController({
     el.setAttribute('aria-hidden', 'false');
     const bodyEl = el.querySelector('.drawer-body');
     if (bodyEl) bodyEl.scrollTop = 0;
+  }
+
+  function syncVisitedUI(isVis) {
+    const btn = el.querySelector('[data-panel-visited]');
+    if (btn) {
+      btn.classList.toggle('is-visited', isVis);
+      btn.setAttribute('aria-pressed', String(isVis));
+      btn.title = isVis ? '已吃過打卡（點擊取消）' : '標記已吃過';
+      btn.setAttribute('aria-label', isVis ? '取消已吃過打卡' : '標記已吃過');
+    }
   }
 
   function syncBookmarkUI(isFav) {

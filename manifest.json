@@ -1,0 +1,19 @@
+{
+  "name": "羅斯福路美食街｜古亭・台電大樓・公館・師大・台大",
+  "short_name": "羅斯福美食街",
+  "description": "日系編輯風 3D 等角互動美食街，收錄古亭、台電大樓、公館、師大、台大共 60 家午晚餐正餐餐廳，支援 24 小時時間軸與隨機抽籤。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1ece1",
+  "theme_color": "#f1ece1",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

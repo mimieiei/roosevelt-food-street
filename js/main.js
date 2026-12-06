@@ -11,19 +11,21 @@ import {
 } from './core/clock.js';
 import { getWeatherForTime } from './core/weather.js';
 import { createStreetWorld } from './street/world.js';
-import { createHudController } from './ui/hud.js?v=2026.12.05-1';
-import { createLabelsController } from './ui/labels.js';
-import { createPanelController } from './ui/panel.js?v=2026.12.05-1';
-import { createListController } from './ui/list.js';
+import { createHudController } from './ui/hud.js?v=2026.12.06-1';
+import { createLabelsController } from './ui/labels.js?v=2026.12.06-1';
+import { createPanelController } from './ui/panel.js?v=2026.12.06-1';
+import { createListController } from './ui/list.js?v=2026.12.06-1';
 
 const STORAGE_KEYS = {
   bookmarks: 'roosevelt_food_v1_bookmarks',
+  visited: 'roosevelt_food_v1_visited',
   notes: 'roosevelt_food_v1_notes',
+  lastZone: 'roosevelt_food_v1_last_zone',
 };
 
-function loadBookmarks() {
+function loadIdSet(key) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEYS.bookmarks);
+    const raw = localStorage.getItem(key);
     const parsed = raw ? JSON.parse(raw) : [];
     return new Set(Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : []);
   } catch {
@@ -31,9 +33,42 @@ function loadBookmarks() {
   }
 }
 
-function saveBookmarks(set) {
+function saveIdSet(key, set) {
   try {
-    localStorage.setItem(STORAGE_KEYS.bookmarks, JSON.stringify(Array.from(set)));
+    localStorage.setItem(key, JSON.stringify(Array.from(set)));
+  } catch {
+    // Ignore storage quota or private mode errors
+  }
+}
+
+function loadBookmarks() {
+  return loadIdSet(STORAGE_KEYS.bookmarks);
+}
+
+function saveBookmarks(set) {
+  saveIdSet(STORAGE_KEYS.bookmarks, set);
+}
+
+function loadVisited() {
+  return loadIdSet(STORAGE_KEYS.visited);
+}
+
+function saveVisited(set) {
+  saveIdSet(STORAGE_KEYS.visited, set);
+}
+
+function loadLastZone() {
+  try {
+    return localStorage.getItem(STORAGE_KEYS.lastZone) || '';
+  } catch {
+    return '';
+  }
+}
+
+function saveLastZone(zoneId) {
+  if (!zoneId) return;
+  try {
+    localStorage.setItem(STORAGE_KEYS.lastZone, String(zoneId));
   } catch {
     // Ignore storage quota or private mode errors
   }
@@ -180,8 +215,8 @@ async function init() {
   let rawStores;
   try {
     const [zonesRes, storesRes] = await Promise.all([
-      fetch('./data/zones.json?v=2026.12.05-1'),
-      fetch('./data/stores.json?v=2026.12.05-1'),
+      fetch('./data/zones.json?v=2026.12.06-1'),
+      fetch('./data/stores.json?v=2026.12.06-1'),
     ]);
     if (!zonesRes.ok || !storesRes.ok) {
       throw new Error(`HTTP ${zonesRes.status} / ${storesRes.status}`);
@@ -210,15 +245,26 @@ async function init() {
   const meta = rawStores?.meta || {};
 
   const initialClock = getCurrentClock();
+  const savedZone = loadLastZone();
+  const initialZoneId = zoneMap.has(savedZone) ? savedZone : allZones[0]?.id || 'guting';
   const state = {
-    phaseFilter: 2, // 1 = Phase 1 MRT 3 stations only; 2 = Full (MRT + NTNU + NTU)
+    phaseFilter: 2, // 1 = MRT 3 stations only; 2 = Full (MRT + NTNU + NTU)
     dayIndex: initialClock.dayIndex,
     minutes: initialClock.minutes,
+    openOnly: false,
     selectedStoreId: null,
-    activeZoneId: allZones[0]?.id || 'guting',
+    activeZoneId: initialZoneId,
     bookmarks: loadBookmarks(),
+    visited: loadVisited(),
     notes: loadNotes(),
     statusByStoreId: new Map(),
+  };
+
+  const randomSkippedIds = new Set();
+  const randomPrefs = {
+    zoneOnly: false,
+    priceTier: 'all',
+    category: 'all',
   };
 
   function getActiveZones() {
@@ -235,6 +281,7 @@ async function init() {
   let labelsDirty = true;
   let lastAnchorHash = '';
   let worldActiveZoneId = null;
+  let isBooted = false;
 
   function syncDrawerState() {
     const anyOpen = panel.isOpen() || listDrawer.isOpen();
@@ -268,6 +315,7 @@ async function init() {
     },
     onZoneJump: (zoneId) => {
       state.activeZoneId = zoneId;
+      saveLastZone(zoneId);
       world.focusZone(zoneId, { instant: false });
       labelsDirty = true;
     },
@@ -287,7 +335,20 @@ async function init() {
       showToast(`已回到現在時間：${DAY_LABELS[now.dayIndex]} ${formatTime(now.minutes)}`);
     },
     onRandomPick: () => {
-      pickRandomOpenStore({ zoneOnly: false });
+      randomSkippedIds.clear();
+      pickRandomOpenStore({
+        zoneOnly: false,
+        priceTier: randomPrefs.priceTier,
+        category: randomPrefs.category,
+        skipCurrent: false,
+      });
+    },
+    onToggleOpenOnly: () => {
+      state.openOnly = !state.openOnly;
+      hud.setOpenOnly(state.openOnly);
+      labels.setOpenOnly(state.openOnly);
+      labelsDirty = true;
+      showToast(state.openOnly ? '● 只顯示目前營業中店家標籤' : '已顯示全部店家標籤');
     },
     onToggleList: () => {
       if (listDrawer.isOpen()) {
@@ -342,14 +403,41 @@ async function init() {
         showToast('已從收藏名單移除');
       }
       saveBookmarks(state.bookmarks);
-      labels.updateStatuses(state.statusByStoreId, state.bookmarks);
+      labels.updateStatuses(state.statusByStoreId, state.bookmarks, state.visited);
       listDrawer.updateContext({
         statusByStoreId: state.statusByStoreId,
         bookmarks: state.bookmarks,
+        visited: state.visited,
         selectedStoreId: state.selectedStoreId,
       });
       labelsDirty = true;
       return nextFav;
+    },
+    onToggleVisited: (storeId) => {
+      let nextVisited = false;
+      if (state.visited.has(storeId)) {
+        state.visited.delete(storeId);
+        showToast('已取消吃過打卡');
+      } else {
+        state.visited.add(storeId);
+        nextVisited = true;
+      }
+      saveVisited(state.visited);
+      const activeStores = getActiveStores();
+      const visitedInScope = activeStores.filter((s) => state.visited.has(s.id)).length;
+      hud.updateVisitedProgress(visitedInScope, activeStores.length);
+      if (nextVisited) {
+        showToast(`✓ 已打卡吃過！目前攻略 ${visitedInScope} / ${activeStores.length} 家`);
+      }
+      labels.updateStatuses(state.statusByStoreId, state.bookmarks, state.visited);
+      listDrawer.updateContext({
+        statusByStoreId: state.statusByStoreId,
+        bookmarks: state.bookmarks,
+        visited: state.visited,
+        selectedStoreId: state.selectedStoreId,
+      });
+      labelsDirty = true;
+      return nextVisited;
     },
     onSaveNote: (storeId, noteText) => {
       const trimmed = String(noteText || '');
@@ -377,8 +465,8 @@ async function init() {
         showToast('已更新網址列連結 ✓');
       }
     },
-    onRerollRandom: ({ zoneOnly, targetZoneId } = {}) => {
-      pickRandomOpenStore({ zoneOnly, targetZoneId });
+    onRerollRandom: ({ zoneOnly, targetZoneId, priceTier, category, skipCurrent } = {}) => {
+      pickRandomOpenStore({ zoneOnly, targetZoneId, priceTier, category, skipCurrent });
     },
   });
 
@@ -420,7 +508,21 @@ async function init() {
     return '宵夜';
   }
 
-  function pickRandomOpenStore({ zoneOnly = false, targetZoneId = null } = {}) {
+  function pickRandomOpenStore({
+    zoneOnly = false,
+    targetZoneId = null,
+    priceTier = 'all',
+    category = 'all',
+    skipCurrent = false,
+  } = {}) {
+    randomPrefs.zoneOnly = Boolean(zoneOnly);
+    randomPrefs.priceTier = priceTier || 'all';
+    randomPrefs.category = category || 'all';
+
+    if (skipCurrent && state.selectedStoreId) {
+      randomSkippedIds.add(state.selectedStoreId);
+    }
+
     const activeStores = getActiveStores();
     const isStoreOpenNow = (store) => {
       const st =
@@ -432,28 +534,50 @@ async function init() {
     const allOpenStores = activeStores.filter(isStoreOpenNow);
     const effectiveZoneId = targetZoneId || state.activeZoneId || null;
 
-    let pool = allOpenStores;
+    const matchesExtraFilters = (s) => {
+      if (priceTier && priceTier !== 'all' && s.priceTier !== priceTier) return false;
+      if (category && category !== 'all' && s.category !== category) return false;
+      return true;
+    };
+
+    let pool = allOpenStores.filter(matchesExtraFilters);
     if (zoneOnly && effectiveZoneId) {
-      pool = allOpenStores.filter((s) => s.zoneId === effectiveZoneId);
+      pool = pool.filter((s) => s.zoneId === effectiveZoneId);
     }
 
     if (pool.length === 0) {
-      if (zoneOnly && allOpenStores.length > 0) {
-        const zName = zoneMap.get(effectiveZoneId)?.name || '此區';
-        showToast(`「${zName}」目前沒有營業中的店家，已改從全區營業中抽出！`);
-        pool = allOpenStores;
-        zoneOnly = false;
-      } else {
+      if (allOpenStores.length === 0) {
         showToast('這個時段目前沒有營業中的店家，試試拖動時間軸！');
         return;
       }
+      // Graceful fallback: relax filters if strict combination yields 0 open stores
+      if (zoneOnly) {
+        const zName = zoneMap.get(effectiveZoneId)?.name || '此區';
+        showToast(`「${zName}」目前沒有符合條件的營業中店家，已放寬條件抽出！`);
+        zoneOnly = false;
+      } else {
+        showToast('目前沒有符合該篩選條件的營業中店家，已改從全部營業中抽出！');
+      }
+      priceTier = 'all';
+      category = 'all';
+      randomPrefs.zoneOnly = false;
+      randomPrefs.priceTier = 'all';
+      randomPrefs.category = 'all';
+      pool = allOpenStores;
     }
 
-    // Avoid picking the exact same store twice in a row when other open options exist
-    const freshCandidates =
-      pool.length > 1 && state.selectedStoreId
-        ? pool.filter((s) => s.id !== state.selectedStoreId)
-        : pool;
+    // Avoid repeating already-skipped stores in this round; auto-reset when exhausted
+    let freshCandidates = pool.filter(
+      (s) => !randomSkippedIds.has(s.id) && (pool.length <= 1 || s.id !== state.selectedStoreId)
+    );
+    if (freshCandidates.length === 0) {
+      randomSkippedIds.clear();
+      freshCandidates =
+        pool.length > 1 && state.selectedStoreId
+          ? pool.filter((s) => s.id !== state.selectedStoreId)
+          : pool;
+    }
+
     const picked = freshCandidates[Math.floor(Math.random() * freshCandidates.length)];
     if (!picked) return;
 
@@ -472,6 +596,8 @@ async function init() {
         zoneOnly,
         zoneId: picked.zoneId,
         zoneName: pickedZoneName,
+        priceTier,
+        category,
       },
     });
 
@@ -497,6 +623,7 @@ async function init() {
 
     state.selectedStoreId = store.id;
     state.activeZoneId = store.zoneId;
+    if (isBooted) saveLastZone(store.zoneId);
     hud.setActiveZone(store.zoneId);
     world.setSelectedStore(store.id);
     labels.setSelected(store.id);
@@ -516,6 +643,7 @@ async function init() {
       dayIndex: state.dayIndex,
       minutes: state.minutes,
       isBookmarked: state.bookmarks.has(store.id),
+      isVisited: state.visited.has(store.id),
       note: state.notes[store.id] || '',
       randomMeta,
     });
@@ -557,7 +685,9 @@ async function init() {
     });
 
     // Update floating labels
-    labels.updateStatuses(state.statusByStoreId, state.bookmarks);
+    labels.updateStatuses(state.statusByStoreId, state.bookmarks, state.visited);
+    const visitedInScope = activeStores.filter((s) => state.visited.has(s.id)).length;
+    hud.updateVisitedProgress(visitedInScope, activeStores.length);
 
     // Refresh open drawers in place
     const openStoreId = panel.getOpenStoreId();
@@ -572,6 +702,7 @@ async function init() {
     listDrawer.updateContext({
       statusByStoreId: state.statusByStoreId,
       bookmarks: state.bookmarks,
+      visited: state.visited,
       selectedStoreId: state.selectedStoreId,
     });
 
@@ -581,6 +712,8 @@ async function init() {
   function rebuildPhase({ preserveZone = true, skipFocus = false, instant = false } = {}) {
     const activeZones = getActiveZones();
     const activeStores = getActiveStores();
+    const stillHasZone = preserveZone && activeZones.some((z) => z.id === state.activeZoneId);
+    const desiredZoneId = stillHasZone ? state.activeZoneId : activeZones[0]?.id;
     worldActiveZoneId = null;
 
     // If selected store is filtered out by switching to Phase 1, close panel cleanly
@@ -608,14 +741,10 @@ async function init() {
       labels.setSelected(state.selectedStoreId);
     }
 
-    if (!skipFocus) {
-      const stillHasZone = preserveZone && activeZones.some((z) => z.id === state.activeZoneId);
-      const targetZoneId = stillHasZone ? state.activeZoneId : activeZones[0]?.id;
-      if (targetZoneId) {
-        state.activeZoneId = targetZoneId;
-        hud.setActiveZone(targetZoneId);
-        world.focusZone(targetZoneId, { instant });
-      }
+    if (!skipFocus && desiredZoneId) {
+      state.activeZoneId = desiredZoneId;
+      hud.setActiveZone(desiredZoneId);
+      world.focusZone(desiredZoneId, { instant });
     }
 
     labelsDirty = true;
@@ -631,6 +760,7 @@ async function init() {
   world.onZoneClick((zoneId) => {
     if (zoneId) {
       state.activeZoneId = zoneId;
+      saveLastZone(zoneId);
       hud.setActiveZone(zoneId);
       world.focusZone(zoneId, { instant: false });
     }
@@ -640,8 +770,9 @@ async function init() {
     labelsDirty = true;
     if (payload?.activeZoneId) {
       worldActiveZoneId = payload.activeZoneId;
-      if (worldActiveZoneId !== state.activeZoneId) {
+      if (isBooted && worldActiveZoneId !== state.activeZoneId) {
         state.activeZoneId = worldActiveZoneId;
+        saveLastZone(worldActiveZoneId);
         hud.setActiveZone(worldActiveZoneId);
       }
     }
@@ -701,7 +832,8 @@ async function init() {
     ? storeBySlug.get(initialSlug) || storeById.get(initialSlug)
     : null;
 
-  rebuildPhase({ preserveZone: false, skipFocus: Boolean(deepLinkedStore), instant: true });
+  rebuildPhase({ preserveZone: true, skipFocus: Boolean(deepLinkedStore), instant: true });
+  isBooted = true;
 
   if (deepLinkedStore) {
     selectAndOpenStore(deepLinkedStore.id, { focusCamera: true, updateHash: false, instant: true });

@@ -586,7 +586,28 @@ body.drawer-open .hud-top-right {
 /* IMPROVEMENT #3: Keep bottom HUD centered in remaining open viewport when drawer is open */
 @media (min-width: 769px) {
   body.drawer-open .hud-bottom {
-    padding-right: calc(var(--drawer-width) + 18px);
+    padding-right: calc(var(--drawer-width) + 20px);
+  }
+
+  body.drawer-open .control-dock {
+    max-width: 100%;
+    padding: 7px 10px 7px 12px;
+    gap: 8px;
+  }
+
+  body.drawer-open .time-slider-wrap {
+    min-width: 84px;
+    max-width: 150px;
+  }
+
+  body.drawer-open .clock-readout {
+    min-width: 72px;
+    font-size: 12px;
+  }
+
+  body.drawer-open .dock-btn {
+    padding: 5px 10px;
+    font-size: 12px;
   }
 }
 
@@ -929,6 +950,116 @@ body.drawer-open .hud-top-right {
 .random-reroll-btn:active {
   transform: translate(1.5px, 2px);
   box-shadow: 0 0 0 var(--border-ink);
+}
+
+.random-pick-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding-top: 8px;
+  border-top: 1px dashed color-mix(in srgb, var(--border-ink) 35%, transparent);
+}
+
+.random-filter-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.random-filter-sep {
+  width: 1px;
+  height: 14px;
+  background: color-mix(in srgb, var(--border-ink) 28%, transparent);
+  margin: 0 2px;
+}
+
+.random-chip {
+  padding: 2.5px 8px;
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  color: var(--ink-primary);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, transform 0.08s ease;
+}
+
+.random-chip:hover {
+  background: color-mix(in srgb, var(--accent-brand) 25%, var(--surface-elevated));
+}
+
+.random-chip.active {
+  background: var(--btn-dark-bg);
+  color: var(--btn-dark-fg);
+}
+
+.open-only-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.open-only-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-open);
+  border: 1.5px solid var(--border-ink);
+  flex-shrink: 0;
+}
+
+.open-only-btn.active {
+  background: var(--status-open);
+  color: #ffffff;
+  transform: translate(1.5px, 2px);
+  box-shadow: 0 0 0 var(--border-ink);
+}
+
+.open-only-btn.active .open-only-dot {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.visited-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: var(--border-width) solid var(--border-ink);
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+  color: var(--status-open);
+  font-size: 11.5px;
+  font-weight: 700;
+  box-shadow: var(--shadow-hard-xs);
+  pointer-events: auto;
+}
+
+.icon-btn.is-visited {
+  background: var(--status-open);
+  color: #ffffff;
+}
+
+.store-label-visited {
+  color: var(--status-open);
+  font-weight: 800;
+  font-size: 11px;
+  margin-left: 2px;
+}
+
+.list-card-visited {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--status-open) 16%, transparent);
+  color: var(--status-open);
+  font-size: 10.5px;
+  font-weight: 700;
 }
 
 .dock-btn-list {
@@ -1892,9 +2023,9 @@ body.drawer-open .hud-top-right {
 
 .toast {
   position: fixed;
-  bottom: 134px;
+  top: 18px;
   left: 50%;
-  transform: translate(-50%, 10px);
+  transform: translate(-50%, -12px);
   z-index: 50;
   padding: 7px 15px;
   background: var(--btn-dark-bg);
@@ -1915,10 +2046,10 @@ body.drawer-open .hud-top-right {
   transform: translate(-50%, 0);
 }
 
-/* Keep toast centered in open viewport above bottom dock when desktop drawer opens */
+/* Keep toast centered in open viewport at top when desktop drawer opens */
 @media (min-width: 769px) {
   body.drawer-open .toast {
-    left: calc(50% - (var(--drawer-width) + 18px) / 2);
+    left: calc(50% - (var(--drawer-width) + 20px) / 2);
   }
 }
 

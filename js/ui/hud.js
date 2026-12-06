@@ -79,11 +79,14 @@ export function createHudController({
   onMinutesChange,
   onResetNow,
   onRandomPick,
+  onToggleOpenOnly,
   onToggleList,
 }) {
   const titleEl = document.getElementById('site-title');
   const subtitleEl = document.getElementById('site-subtitle');
   const phaseBtns = Array.from(document.querySelectorAll('.phase-btn'));
+  const openOnlyBtn = document.getElementById('btn-open-only');
+  const visitedProgressEl = document.getElementById('visited-progress');
   const criteriaBtn = document.getElementById('btn-criteria');
   const criteriaModal = document.getElementById('criteria-modal');
 
@@ -149,6 +152,10 @@ export function createHudController({
 
   btnListEl.addEventListener('click', () => {
     onToggleList?.();
+  });
+
+  openOnlyBtn?.addEventListener('click', () => {
+    onToggleOpenOnly?.();
   });
 
   criteriaBtn.addEventListener('click', () => {
@@ -309,10 +316,28 @@ export function createHudController({
     return !criteriaModal.hidden;
   }
 
+  function setOpenOnly(active) {
+    if (!openOnlyBtn) return;
+    openOnlyBtn.classList.toggle('active', Boolean(active));
+    openOnlyBtn.setAttribute('aria-pressed', String(Boolean(active)));
+  }
+
+  function updateVisitedProgress(visitedCount, totalCount) {
+    if (!visitedProgressEl) return;
+    if (visitedCount > 0) {
+      visitedProgressEl.hidden = false;
+      visitedProgressEl.textContent = `✓ 已攻略 ${visitedCount} / ${totalCount}`;
+    } else {
+      visitedProgressEl.hidden = true;
+    }
+  }
+
   return {
     setMeta,
     setPhase,
     setActiveZone,
+    setOpenOnly,
+    updateVisitedProgress,
     updateClockAndStatus,
     setListOpen,
     openCriteriaModal,

@@ -29,11 +29,12 @@ export function createListController({ el, onClose, onSelectStore }) {
   let zoneMap = new Map();
   let statusByStoreId = new Map();
   let bookmarks = new Set();
+  let visited = new Set();
   let selectedStoreId = null;
 
   const filters = {
     query: '',
-    status: 'all', // 'all' | 'open' | 'fav'
+    status: 'all', // 'all' | 'open' | 'fav' | 'visited'
     zoneId: 'all',
     category: 'all',
     priceTier: 'all',
@@ -135,6 +136,27 @@ export function createListController({ el, onClose, onSelectStore }) {
       const id = card.dataset.storeRow;
       if (id) onSelectStore?.(id);
     });
+
+    // Mobile swipe-down-to-close on header/handle
+    const headerEl = el.querySelector('.drawer-header');
+    const handleEl = el.querySelector('.drawer-handle');
+    let touchStartY = null;
+    const onTouchStart = (e) => {
+      if (window.innerWidth > 768) return;
+      touchStartY = e.touches?.[0]?.clientY ?? null;
+    };
+    const onTouchEnd = (e) => {
+      if (touchStartY === null || window.innerWidth > 768) return;
+      const endY = e.changedTouches?.[0]?.clientY ?? touchStartY;
+      if (endY - touchStartY > 56) {
+        onClose?.();
+      }
+      touchStartY = null;
+    };
+    headerEl?.addEventListener('touchstart', onTouchStart, { passive: true });
+    headerEl?.addEventListener('touchend', onTouchEnd, { passive: true });
+    handleEl?.addEventListener('touchstart', onTouchStart, { passive: true });
+    handleEl?.addEventListener('touchend', onTouchEnd, { passive: true });
   }
 
   function resetFilters() {
@@ -178,9 +200,15 @@ export function createListController({ el, onClose, onSelectStore }) {
     renderItems();
   }
 
-  function updateContext({ statusByStoreId: nextStatus, bookmarks: nextBookmarks, selectedStoreId: nextSelected }) {
+  function updateContext({
+    statusByStoreId: nextStatus,
+    bookmarks: nextBookmarks,
+    visited: nextVisited,
+    selectedStoreId: nextSelected,
+  }) {
     if (nextStatus) statusByStoreId = nextStatus;
     if (nextBookmarks) bookmarks = nextBookmarks;
+    if (nextVisited) visited = nextVisited;
     if (nextSelected !== undefined) selectedStoreId = nextSelected;
     if (shellBuilt) {
       renderFilters();
@@ -199,6 +227,8 @@ export function createListController({ el, onClose, onSelectStore }) {
         if (!st?.isOpen) return false;
       } else if (filters.status === 'fav') {
         if (!bookmarks.has(store.id)) return false;
+      } else if (filters.status === 'visited') {
+        if (!visited.has(store.id)) return false;
       }
 
       if (filters.zoneId !== 'all' && store.zoneId !== filters.zoneId) {
@@ -247,6 +277,7 @@ export function createListController({ el, onClose, onSelectStore }) {
       stores.some((s) => s.priceTier === tier)
     );
     const favCount = stores.filter((s) => bookmarks.has(s.id)).length;
+    const visitedCount = stores.filter((s) => visited.has(s.id)).length;
 
     const chipHtml = (key, val, label) => {
       const active = filters[key] === val;
@@ -259,6 +290,7 @@ export function createListController({ el, onClose, onSelectStore }) {
         ${chipHtml('status', 'all', '全部')}
         ${chipHtml('status', 'open', '營業中')}
         ${chipHtml('status', 'fav', `我的收藏${favCount > 0 ? ` (${favCount})` : ''}`)}
+        ${chipHtml('status', 'visited', `已吃過${visitedCount > 0 ? ` (${visitedCount})` : ''}`)}
         ${hasActiveFilter() ? `<button type="button" class="filter-reset-btn" data-filter-reset>重設</button>` : ''}
       </div>
       <div class="filter-row">
@@ -324,6 +356,7 @@ export function createListController({ el, onClose, onSelectStore }) {
         const stKind = st.isOpen ? (st.closesSoon ? 'soon' : 'open') : 'closed';
         const stLabel = st.isOpen ? (st.closesSoon ? '即將打烊' : '營業中') : '休息中';
         const isFav = bookmarks.has(store.id);
+        const isVisited = visited.has(store.id);
         const isSel = store.id === selectedStoreId;
         const rating = Number.isFinite(Number(store.rating)) ? Number(store.rating).toFixed(1) : '4.4';
         const dishes = Array.isArray(store.signatureDishes) ? store.signatureDishes.slice(0, 2) : [];
@@ -333,7 +366,7 @@ export function createListController({ el, onClose, onSelectStore }) {
             <span class="store-row-accent" style="background:${escapeHtml(accent)}"></span>
             <span class="store-row-content">
               <span class="store-row-top">
-                <span class="store-row-name">${isFav ? '<span style="color:var(--bookmark-red)">♥ </span>' : ''}${escapeHtml(name)}</span>
+                <span class="store-row-name">${isFav ? '<span style="color:var(--bookmark-red)">♥ </span>' : ''}${escapeHtml(name)} ${isVisited ? '<span class="list-card-visited">✓ 已吃過</span>' : ''}</span>
                 <span class="store-row-rating mono"><span style="color:var(--accent-brand)">★</span> ${escapeHtml(rating)}</span>
               </span>
               <span class="store-row-meta">

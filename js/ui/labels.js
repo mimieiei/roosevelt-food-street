@@ -75,6 +75,7 @@ export function createLabelsController({
 
   let selectedStoreId = null;
   let hoveredStoreId = null;
+  let openOnlyMode = false;
 
   function clearAll() {
     storeNodes.clear();
@@ -142,6 +143,7 @@ export function createLabelsController({
           <span class="store-label-name">${escapeHtml(store.name || '未命名店家')}</span>
           <span class="store-label-sep" aria-hidden="true">·</span>
           <span class="store-label-status open">營業中</span>
+          <span class="store-label-visited" aria-hidden="true"></span>
           <span class="store-label-fav" aria-hidden="true"></span>
         </div>
         <div class="store-label-row2 mono"></div>
@@ -182,11 +184,13 @@ export function createLabelsController({
         nameEl: btn.querySelector('.store-label-name'),
         statusEl: btn.querySelector('.store-label-status'),
         row2El: btn.querySelector('.store-label-row2'),
+        visitedEl: btn.querySelector('.store-label-visited'),
         favEl: btn.querySelector('.store-label-fav'),
         lineEl,
         dotEl,
         w: 0,
         h: 0,
+        isOpen: true,
         visible: false,
       });
     }
@@ -214,7 +218,7 @@ export function createLabelsController({
     return node;
   }
 
-  function updateStatuses(statusByStoreId, bookmarks = new Set()) {
+  function updateStatuses(statusByStoreId, bookmarks = new Set(), visited = new Set()) {
     for (const [id, node] of storeNodes.entries()) {
       const st = statusByStoreId.get(id) || {
         isOpen: false,
@@ -223,8 +227,11 @@ export function createLabelsController({
         closesSoon: false,
       };
       const isFav = bookmarks.has(id);
+      const isVisited = visited.has(id);
       const statusText = st.isOpen ? (st.closesSoon ? '即將打烊' : '營業中') : '休息中';
       const statusClass = st.isOpen ? (st.closesSoon ? 'soon' : 'open') : 'closed';
+
+      node.isOpen = Boolean(st.isOpen);
 
       if (node.statusEl.textContent !== statusText) {
         node.statusEl.textContent = statusText;
@@ -238,6 +245,12 @@ export function createLabelsController({
         node.w = 0;
       }
 
+      const visitedText = isVisited ? '✓' : '';
+      if (node.visitedEl && node.visitedEl.textContent !== visitedText) {
+        node.visitedEl.textContent = visitedText;
+        node.w = 0;
+      }
+
       const favText = isFav ? '♥' : '';
       if (node.favEl.textContent !== favText) {
         node.favEl.textContent = favText;
@@ -247,6 +260,10 @@ export function createLabelsController({
       node.el.classList.toggle('is-closed', !st.isOpen);
       node.lineEl.classList.toggle('is-closed', !st.isOpen);
     }
+  }
+
+  function setOpenOnly(flag) {
+    openOnlyMode = Boolean(flag);
   }
 
   function setSelected(storeId) {
@@ -402,6 +419,11 @@ export function createLabelsController({
       }
 
       const isSelected = item.id === selectedStoreId;
+      if (openOnlyMode && !node.isOpen && !isSelected) {
+        hideStoreNode(node);
+        continue;
+      }
+
       const isHovered = item.id === hoveredStoreId;
       const distPenalty = Math.abs(ax - effectiveCenterX) * 0.12;
       const priority =
@@ -544,6 +566,7 @@ export function createLabelsController({
     setData,
     updateStatuses,
     setSelected,
+    setOpenOnly,
     invalidateSizes,
     render,
   };
