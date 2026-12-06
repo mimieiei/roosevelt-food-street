@@ -9,10 +9,11 @@ import {
   getDayPeriod,
   formatTime,
 } from './core/clock.js';
-import { getWeatherForTime } from './core/weather.js';
+import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.06-2';
+import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.06-2';
 import { createStreetWorld } from './street/world.js';
-import { createHudController } from './ui/hud.js?v=2026.12.06-1';
-import { createLabelsController } from './ui/labels.js?v=2026.12.06-1';
+import { createHudController } from './ui/hud.js?v=2026.12.06-2';
+import { createLabelsController } from './ui/labels.js?v=2026.12.06-2';
 import { createPanelController } from './ui/panel.js?v=2026.12.06-1';
 import { createListController } from './ui/list.js?v=2026.12.06-1';
 
@@ -835,6 +836,25 @@ async function init() {
   rebuildPhase({ preserveZone: true, skipFocus: Boolean(deepLinkedStore), instant: true });
   isBooted = true;
 
+  // Non-blocking Live Neighborhood feeds: Open-Meteo real Taipei weather + YouBike 2.0
+  const refreshLiveWeather = () => {
+    fetchLiveTaipeiWeather().then((ok) => {
+      if (ok) applyTimeUpdate();
+    });
+  };
+  const refreshLiveYouBike = () => {
+    fetchLiveYouBike().then((ybMap) => {
+      if (ybMap) {
+        labels.updateYouBike(ybMap);
+        labelsDirty = true;
+      }
+    });
+  };
+  refreshLiveWeather();
+  refreshLiveYouBike();
+  const weatherTimer = setInterval(refreshLiveWeather, 15 * 60 * 1000);
+  const youbikeTimer = setInterval(refreshLiveYouBike, 2 * 60 * 1000);
+
   if (deepLinkedStore) {
     selectAndOpenStore(deepLinkedStore.id, { focusCamera: true, updateHash: false, instant: true });
   }
@@ -879,6 +899,8 @@ async function init() {
 
   // Cleanup on unload
   window.addEventListener('beforeunload', () => {
+    clearInterval(weatherTimer);
+    clearInterval(youbikeTimer);
     world.dispose();
   });
 }

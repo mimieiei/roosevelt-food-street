@@ -245,7 +245,12 @@ export function createHudController({
     const wLabel = weather?.label || '晴';
     const wTemp = Number.isFinite(weather?.tempC) ? `${Math.round(weather.tempC)}°` : '26°';
     const wRain = Number.isFinite(weather?.rainProb) ? `${Math.round(weather.rainProb)}%` : '10%';
-    weatherLineEl.textContent = `${wLabel} · ${wTemp} · 降雨 ${wRain}`;
+    if (weather?.isLive) {
+      const tag = weather.isForecast ? '預報' : 'LIVE';
+      weatherLineEl.innerHTML = `<span class="weather-live-tag ${weather.isForecast ? 'is-forecast' : ''}">${tag}</span> ${escapeHtml(wLabel)} · ${escapeHtml(wTemp)} · 降雨 ${escapeHtml(wRain)}`;
+    } else {
+      weatherLineEl.textContent = `${wLabel} · ${wTemp} · 降雨 ${wRain}`;
+    }
 
     const cond = weather?.condition || (period?.isNight ? 'clear-night' : 'sunny');
     if (weatherIconEl.dataset.cond !== cond) {

@@ -76,6 +76,7 @@ export function createLabelsController({
   let selectedStoreId = null;
   let hoveredStoreId = null;
   let openOnlyMode = false;
+  let lastYouBikeMap = null;
 
   function clearAll() {
     storeNodes.clear();
@@ -105,6 +106,7 @@ export function createLabelsController({
         <span class="landmark-badge" style="background:${escapeHtml(vis.color)}">${escapeHtml(vis.badge)}</span>
         <span class="landmark-name">${escapeHtml(zone.name || zone.id)}</span>
         <span class="landmark-en mono">${escapeHtml(vis.enLabel)}</span>
+        <span class="landmark-youbike mono" hidden></span>
         <span class="landmark-action" data-browse-zone="${escapeHtml(zone.id)}" style="background:${escapeHtml(vis.color)}">${escapeHtml(vis.actionText)}</span>
       `;
 
@@ -126,7 +128,13 @@ export function createLabelsController({
       });
 
       fragLabels.appendChild(pill);
-      zoneNodes.set(zone.id, { el: pill, w: 0, h: 0, visible: false });
+      zoneNodes.set(zone.id, {
+        el: pill,
+        youbikeEl: pill.querySelector('.landmark-youbike'),
+        w: 0,
+        h: 0,
+        visible: false,
+      });
     }
 
     // Create Store Floating Editorial Tags + SVG Leader Elements
@@ -197,6 +205,28 @@ export function createLabelsController({
 
     if (svgEl) svgEl.appendChild(fragSvg);
     if (labelsEl) labelsEl.appendChild(fragLabels);
+    if (lastYouBikeMap) {
+      updateYouBike(lastYouBikeMap);
+    }
+  }
+
+  function updateYouBike(youbikeMap) {
+    if (!youbikeMap) return;
+    lastYouBikeMap = youbikeMap;
+    for (const [zoneId, node] of zoneNodes.entries()) {
+      const yb = youbikeMap.get(zoneId);
+      if (!node.youbikeEl) continue;
+      if (!yb) {
+        node.youbikeEl.hidden = true;
+        continue;
+      }
+      const levelClass = yb.bikes === 0 ? 'is-empty' : yb.bikes <= 3 ? 'is-low' : 'is-ok';
+      node.youbikeEl.hidden = false;
+      node.youbikeEl.className = `landmark-youbike mono ${levelClass}`;
+      node.youbikeEl.textContent = `🚲 ${yb.bikes}`;
+      node.youbikeEl.title = `YouBike 2.0 ${yb.stationName}｜可借 ${yb.bikes} 輛（電輔 ${yb.eyb}）・可還 ${yb.docks} 位${yb.updatedAt ? ` · 更新 ${yb.updatedAt}` : ''}`;
+      node.w = 0;
+    }
   }
 
   function invalidateSizes() {
@@ -565,6 +595,7 @@ export function createLabelsController({
   return {
     setData,
     updateStatuses,
+    updateYouBike,
     setSelected,
     setOpenOnly,
     invalidateSizes,
