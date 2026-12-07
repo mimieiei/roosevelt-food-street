@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { getDayPeriod, getStoreStatus } from '../core/clock.js';
 import { disposeObject3D } from '../core/toon.js';
-import { buildStreetLayout } from './layout.js';
+import { buildStreetLayout } from './layout.js?v=2026.12.07-5';
 import { createWeatherFX } from './weatherfx.js';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
@@ -94,6 +94,7 @@ export function createStreetWorld(canvas, options = {}) {
 
   // === INTERNAL STATE ===
   let layout = null;
+  let lastYouBikeMap = null;
   let width = Math.max(1, canvas.clientWidth || window.innerWidth || 1280);
   let height = Math.max(1, canvas.clientHeight || window.innerHeight || 800);
 
@@ -522,10 +523,30 @@ export function createStreetWorld(canvas, options = {}) {
       targetX = currentX;
     }
 
+    if (lastYouBikeMap) {
+      applyYouBikeToLayout(lastYouBikeMap);
+    }
     applyLightingAndStates();
     updateCameraMatrices();
     needsCameraNotify = true;
     notifyCameraMove();
+  }
+
+  function applyYouBikeToLayout(youbikeMap) {
+    if (!layout || !youbikeMap) return;
+    for (const z of layout.zoneEntries) {
+      const yb = youbikeMap.get(z.id);
+      if (yb && z.landmarkObj?.setYouBikeCount) {
+        z.landmarkObj.setYouBikeCount(yb.bikes);
+      }
+    }
+  }
+
+  function setYouBikeData(youbikeMap) {
+    lastYouBikeMap = youbikeMap || null;
+    if (lastYouBikeMap) {
+      applyYouBikeToLayout(lastYouBikeMap);
+    }
   }
 
   function setTime(dayIndex, minutes, weather) {
@@ -668,6 +689,7 @@ export function createStreetWorld(canvas, options = {}) {
   return {
     buildStreet,
     setTime,
+    setYouBikeData,
     focusZone,
     focusStore,
     setSelectedStore,

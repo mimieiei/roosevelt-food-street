@@ -161,7 +161,7 @@ export function createPottedPlant(variant = 0) {
 /**
  * Row of Taipei YouBike 2.0 orange/yellow bicycles outside MRT stations.
  */
-export function createYouBikeRack(count = 5) {
+export function createYouBikeRack(count = 6) {
   const g = new THREE.Group();
   const n = Math.max(2, Math.min(8, Math.floor(count)));
   const spacing = 0.46;
@@ -172,15 +172,20 @@ export function createYouBikeRack(count = 5) {
   baseRail.position.set(0, 0.035, -0.25);
   g.add(baseRail);
 
+  const bikeBodies = [];
+
   for (let i = 0; i < n; i++) {
     const x = -((n - 1) * spacing) / 2 + i * spacing;
-    const bike = new THREE.Group();
-    bike.position.set(x, 0, 0);
+    const slot = new THREE.Group();
+    slot.position.set(x, 0, 0);
 
-    // Dock pillar
+    // Dock pillar (always visible — shows as an empty dock when no bike is parked)
     const pillar = createInkBox(0.08, 0.36, 0.08, '#f0f0ec');
     pillar.position.set(0, 0.18, -0.26);
-    bike.add(pillar);
+    slot.add(pillar);
+
+    // Bicycle body (toggled dynamically to match real-time available YouBike count!)
+    const bikeBody = new THREE.Group();
 
     // Rear & front tiny dark wheels
     const wheelGeo = new THREE.CylinderGeometry(0.14, 0.14, 0.05, 10);
@@ -190,33 +195,45 @@ export function createYouBikeRack(count = 5) {
     const rearW = new THREE.Mesh(wheelGeo, wheelMat);
     rearW.position.set(0, 0.14, 0.2);
     addSilhouetteHull(rearW, 1.14);
-    bike.add(rearW);
+    bikeBody.add(rearW);
 
     const frontW = new THREE.Mesh(wheelGeo, wheelMat);
     frontW.position.set(0, 0.14, -0.14);
     addSilhouetteHull(frontW, 1.14);
-    bike.add(frontW);
+    bikeBody.add(frontW);
 
     // Iconic YouBike 2.0 warm yellow-orange body frame & basket
     const frameColor = i % 2 === 0 ? '#f2a81d' : '#ea8c1e';
     const frame = createInkBox(0.08, 0.16, 0.34, frameColor);
     frame.position.set(0, 0.28, 0.03);
-    bike.add(frame);
+    bikeBody.add(frame);
 
     const seat = createInkBox(0.12, 0.06, 0.14, '#2f3033');
     seat.position.set(0, 0.4, 0.16);
-    bike.add(seat);
+    bikeBody.add(seat);
 
     const handle = createInkBox(0.22, 0.05, 0.06, '#33363a');
     handle.position.set(0, 0.42, -0.14);
-    bike.add(handle);
+    bikeBody.add(handle);
 
     const basket = createInkBox(0.16, 0.12, 0.14, '#f5d24c');
     basket.position.set(0, 0.36, -0.2);
-    bike.add(basket);
+    bikeBody.add(basket);
 
-    g.add(bike);
+    slot.add(bikeBody);
+    bikeBodies.push(bikeBody);
+    g.add(slot);
   }
+
+  g.userData.rackSlots = n;
+  g.userData.setBikeCount = (available) => {
+    const num = Number(available);
+    if (!Number.isFinite(num)) return;
+    const visibleCount = Math.max(0, Math.min(n, Math.round(num)));
+    for (let i = 0; i < bikeBodies.length; i++) {
+      bikeBodies[i].visible = i < visibleCount;
+    }
+  };
 
   return g;
 }

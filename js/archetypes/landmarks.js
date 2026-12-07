@@ -9,7 +9,7 @@ import {
   addInkEdges,
   createSignTexture,
 } from '../core/toon.js';
-import { createStreetTree, createRoyalPalm, createYouBikeRack } from './parts.js';
+import { createStreetTree, createRoyalPalm, createYouBikeRack } from './parts.js?v=2026.12.07-5';
 
 const MRT_GREEN = '#008659';
 const MRT_ORANGE = '#f0a61a';
@@ -291,7 +291,7 @@ function buildMrtStation(zone, variant) {
   }
 
   // Iconic Taipei YouBike 2.0 rack neatly parked on the station front plaza!
-  const bikes = createYouBikeRack(variant === 'gongguan' ? 6 : 5);
+  const bikes = createYouBikeRack(6);
   bikes.position.set(0.85, 0.14, -1.05);
   g.add(bikes);
 
@@ -311,6 +311,11 @@ function buildMrtStation(zone, variant) {
   selPad.position.set(0, 0.05, -3.5);
   selPad.raycast = () => {};
   g.add(selPad);
+
+  // Campus YouBike 2.0 rack outside NTNU plaza
+  const bikes = createYouBikeRack(5);
+  bikes.position.set(-3.4, 0.14, -0.85);
+  g.add(bikes);
 
   tagLandmarkMeshes(g, zone);
 
@@ -332,12 +337,17 @@ function buildMrtStation(zone, variant) {
     selMat.opacity = active ? 0.45 : 0;
   }
 
+  function setYouBikeCount(available) {
+    bikes.userData?.setBikeCount?.(available);
+  }
+
   return {
     group: g,
     width: W,
     anchorLocal: new THREE.Vector3(-0.6, 4.15, -3.1),
     setNight,
     setSelected,
+    setYouBikeCount,
   };
 }
 
@@ -572,6 +582,11 @@ function buildNtnuCampus(zone) {
   selPad.raycast = () => {};
   g.add(selPad);
 
+  // Campus YouBike 2.0 rack outside NTNU plaza
+  const bikes = createYouBikeRack(5);
+  bikes.position.set(-3.4, 0.14, -0.85);
+  g.add(bikes);
+
   tagLandmarkMeshes(g, zone);
 
   function setNight(factor) {
@@ -592,12 +607,17 @@ function buildNtnuCampus(zone) {
     selMat.opacity = active ? 0.45 : 0;
   }
 
+  function setYouBikeCount(available) {
+    bikes.userData?.setBikeCount?.(available);
+  }
+
   return {
     group: g,
     width: W,
     anchorLocal: new THREE.Vector3(0, 3.85, -3.8),
     setNight,
     setSelected,
+    setYouBikeCount,
   };
 }
 
@@ -836,7 +856,7 @@ function buildNtuCampus(zone) {
   g.add(leftTree2);
 
   // Campus YouBike rack outside the left perimeter!
-  const bikes = createYouBikeRack(4);
+  const bikes = createYouBikeRack(5);
   bikes.position.set(-4.6, 0.14, -0.75);
   g.add(bikes);
 
@@ -850,6 +870,11 @@ function buildNtuCampus(zone) {
   selPad.position.set(0, 0.05, -4.0);
   selPad.raycast = () => {};
   g.add(selPad);
+
+  // Campus YouBike 2.0 rack outside NTNU plaza
+  const bikes = createYouBikeRack(5);
+  bikes.position.set(-3.4, 0.14, -0.85);
+  g.add(bikes);
 
   tagLandmarkMeshes(g, zone);
 
@@ -871,12 +896,17 @@ function buildNtuCampus(zone) {
     selMat.opacity = active ? 0.45 : 0;
   }
 
+  function setYouBikeCount(available) {
+    bikes.userData?.setBikeCount?.(available);
+  }
+
   return {
     group: g,
     width: W,
     anchorLocal: new THREE.Vector3(0, 3.65, gateZ - 0.1),
     setNight,
     setSelected,
+    setYouBikeCount,
   };
 }
 
