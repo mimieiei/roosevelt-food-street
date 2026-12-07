@@ -183,6 +183,16 @@ export function createPanelController({
           </div>
           <span class="status-banner-next mono" data-panel-next-text>${escapeHtml(nextText)}</span>
         </div>
+        ${
+          store.queueTip
+            ? `
+          <div class="queue-tip-bar is-${escapeHtml(store.queueTip.level || 'high')}">
+            <span class="queue-tip-badge">${store.queueTip.level === 'fast' ? '⚡' : '🔥'} ${escapeHtml(store.queueTip.label || '排隊提示')}</span>
+            <span class="queue-tip-text">${escapeHtml(store.queueTip.tip || '')}</span>
+          </div>
+        `
+            : ''
+        }
       </div>
 
       <div class="drawer-body">
@@ -285,12 +295,18 @@ export function createPanelController({
         </section>
 
         <section class="action-row">
-          <a class="action-link primary" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">
+          <a
+            class="action-link primary"
+            href="${escapeHtml(mapsUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="開啟 Google Maps 查看路線與「熱門時段」即時排隊人潮"
+          >
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M10 2.5a5.5 5.5 0 0 0-5.5 5.5c0 4 5.5 9.5 5.5 9.5s5.5-5.5 5.5-9.5A5.5 5.5 0 0 0 10 2.5Z" stroke="currentColor" stroke-width="1.7"/>
               <circle cx="10" cy="8" r="2" fill="currentColor"/>
             </svg>
-            <span>Google Maps</span>
+            <span>Google Maps・看即時人潮</span>
           </a>
           ${
             telHref

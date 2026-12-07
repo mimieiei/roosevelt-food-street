@@ -358,6 +358,10 @@ export function createListController({ el, onClose, onSelectStore }) {
         const isFav = bookmarks.has(store.id);
         const isVisited = visited.has(store.id);
         const isSel = store.id === selectedStoreId;
+        const qt = store.queueTip || null;
+        const qtBadge = qt
+          ? `<span class="list-card-queue is-${escapeHtml(qt.level || 'high')}">${qt.level === 'fast' ? '⚡ 翻桌快' : '🔥 易排隊'}</span>`
+          : '';
         const rating = Number.isFinite(Number(store.rating)) ? Number(store.rating).toFixed(1) : '4.4';
         const dishes = Array.isArray(store.signatureDishes) ? store.signatureDishes.slice(0, 2) : [];
 
@@ -366,7 +370,7 @@ export function createListController({ el, onClose, onSelectStore }) {
             <span class="store-row-accent" style="background:${escapeHtml(accent)}"></span>
             <span class="store-row-content">
               <span class="store-row-top">
-                <span class="store-row-name">${isFav ? '<span style="color:var(--bookmark-red)">♥ </span>' : ''}${escapeHtml(name)} ${isVisited ? '<span class="list-card-visited">✓ 已吃過</span>' : ''}</span>
+                <span class="store-row-name">${isFav ? '<span style="color:var(--bookmark-red)">♥ </span>' : ''}${escapeHtml(name)} ${qtBadge} ${isVisited ? '<span class="list-card-visited">✓ 已吃過</span>' : ''}</span>
                 <span class="store-row-rating mono"><span style="color:var(--accent-brand)">★</span> ${escapeHtml(rating)}</span>
               </span>
               <span class="store-row-meta">
