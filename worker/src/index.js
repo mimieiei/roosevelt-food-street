@@ -61,6 +61,13 @@ const CORS_HEADERS = {
 };
 
 let cachedToken = { accessToken: null, expiresAt: 0 };
+let inflightTokenPromise = null;
+let memoryCctvCache = { list: null, expiresAt: 0 };
+let inflightCctvPromise = null;
+let tdxCooldownUntil = 0;
+
+// Strict free-tier guard: cache Taipei CCTV metadata for 24 hours (camera URLs rarely change)
+const CCTV_METADATA_TTL_SEC = 86400;
 
 function jsonResponse(body, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(body), {
@@ -89,64 +96,101 @@ async function getTdxAccessToken(env) {
   if (cachedToken.accessToken && now < cachedToken.expiresAt) {
     return cachedToken.accessToken;
   }
+  if (inflightTokenPromise) return inflightTokenPromise;
 
-  const form = new URLSearchParams({
-    grant_type: 'client_credentials',
-    client_id: env.TDX_CLIENT_ID,
-    client_secret: env.TDX_CLIENT_SECRET,
+  inflightTokenPromise = (async () => {
+    const form = new URLSearchParams({
+      grant_type: 'client_credentials',
+      client_id: env.TDX_CLIENT_ID,
+      client_secret: env.TDX_CLIENT_SECRET,
+    });
+
+    const res = await fetch(TDX_TOKEN_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: form.toString(),
+    });
+
+    if (!res.ok) {
+      if (res.status === 429) {
+        tdxCooldownUntil = Date.now() + 10 * 60 * 1000;
+      }
+      throw new Error(`TDX token request failed (${res.status})`);
+    }
+
+    const data = await res.json();
+    const ttlMs = Math.max(60, Number(data.expires_in || 86400) - 300) * 1000;
+    cachedToken = {
+      accessToken: data.access_token,
+      expiresAt: Date.now() + ttlMs,
+    };
+    return cachedToken.accessToken;
+  })().finally(() => {
+    inflightTokenPromise = null;
   });
 
-  const res = await fetch(TDX_TOKEN_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: form.toString(),
-  });
-
-  if (!res.ok) {
-    throw new Error(`TDX token request failed (${res.status})`);
-  }
-
-  const data = await res.json();
-  const ttlMs = Math.max(60, Number(data.expires_in || 3600) - 120) * 1000;
-  cachedToken = {
-    accessToken: data.access_token,
-    expiresAt: now + ttlMs,
-  };
-  return cachedToken.accessToken;
+  return inflightTokenPromise;
 }
 
 async function getTaipeiCctvList(env, ctx) {
+  const now = Date.now();
+  // 1. In-memory cache (0 TDX calls)
+  if (memoryCctvCache.list && now < memoryCctvCache.expiresAt) {
+    return memoryCctvCache.list;
+  }
+
+  // 2. Cloudflare Edge Cache (0 TDX calls for 24h across requests)
   const cache = caches.default;
-  const cacheKey = new Request('https://roosevelt-cctv-cache.internal/tdx-taipei-cctv-v1');
+  const cacheKey = new Request('https://roosevelt-cctv-cache.internal/tdx-taipei-cctv-v2');
   const cached = await cache.match(cacheKey);
   if (cached) {
-    return cached.json();
+    const list = await cached.json();
+    memoryCctvCache = { list, expiresAt: now + CCTV_METADATA_TTL_SEC * 1000 };
+    return list;
   }
 
-  const token = await getTdxAccessToken(env);
-  const res = await fetch(TDX_TAIPEI_CCTV_URL, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/json',
-    },
-  });
-
-  if (!res.ok) {
-    throw new Error(`TDX Taipei CCTV API failed (${res.status})`);
+  // 3. Respect cooldown if TDX ever returned 429 (never hammer free quota)
+  if (now < tdxCooldownUntil) {
+    throw new Error('TDX rate-limit cooldown active, please try again later');
   }
 
-  const raw = await res.json();
-  const list = Array.isArray(raw?.CCTVs) ? raw.CCTVs : Array.isArray(raw) ? raw : [];
+  // 4. Deduplicate concurrent cold fetches so only 1 TDX API call is made
+  if (inflightCctvPromise) return inflightCctvPromise;
 
-  // Cache metadata for 6 hours to keep TDX quota usage minimal
-  const toCache = new Response(JSON.stringify(list), {
-    headers: {
-      'Content-Type': 'application/json',
-      'Cache-Control': 'public, max-age=21600',
-    },
+  inflightCctvPromise = (async () => {
+    const token = await getTdxAccessToken(env);
+    const res = await fetch(TDX_TAIPEI_CCTV_URL, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/json',
+      },
+    });
+
+    if (!res.ok) {
+      if (res.status === 429) {
+        tdxCooldownUntil = Date.now() + 15 * 60 * 1000;
+      }
+      throw new Error(`TDX Taipei CCTV API failed (${res.status})`);
+    }
+
+    const raw = await res.json();
+    const list = Array.isArray(raw?.CCTVs) ? raw.CCTVs : Array.isArray(raw) ? raw : [];
+
+    memoryCctvCache = { list, expiresAt: Date.now() + CCTV_METADATA_TTL_SEC * 1000 };
+
+    const toCache = new Response(JSON.stringify(list), {
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': `public, max-age=${CCTV_METADATA_TTL_SEC}`,
+      },
+    });
+    ctx.waitUntil(cache.put(cacheKey, toCache));
+    return list;
+  })().finally(() => {
+    inflightCctvPromise = null;
   });
-  ctx.waitUntil(cache.put(cacheKey, toCache));
-  return list;
+
+  return inflightCctvPromise;
 }
 
 function findNearestCamera(cctvList, target) {
