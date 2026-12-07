@@ -312,11 +312,6 @@ function buildMrtStation(zone, variant) {
   selPad.raycast = () => {};
   g.add(selPad);
 
-  // Campus YouBike 2.0 rack outside NTNU plaza
-  const bikes = createYouBikeRack(5);
-  bikes.position.set(-3.4, 0.14, -0.85);
-  g.add(bikes);
-
   tagLandmarkMeshes(g, zone);
 
   function setNight(factor) {
@@ -870,11 +865,6 @@ function buildNtuCampus(zone) {
   selPad.position.set(0, 0.05, -4.0);
   selPad.raycast = () => {};
   g.add(selPad);
-
-  // Campus YouBike 2.0 rack outside NTNU plaza
-  const bikes = createYouBikeRack(5);
-  bikes.position.set(-3.4, 0.14, -0.85);
-  g.add(bikes);
 
   tagLandmarkMeshes(g, zone);
 

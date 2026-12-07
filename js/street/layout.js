@@ -17,7 +17,7 @@ import {
 } from '../archetypes/parts.js';
 import { createShopfront } from '../archetypes/shopfront.js';
 import { createStall } from '../archetypes/stall.js';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.07-5';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.07-6';
 
 const BUS_STOP_LABELS = {
   guting: '捷運古亭站',
