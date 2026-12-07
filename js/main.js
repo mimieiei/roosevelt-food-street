@@ -12,7 +12,7 @@ import {
 import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.06-2';
 import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.06-2';
 import { createStreetWorld } from './street/world.js';
-import { createHudController } from './ui/hud.js?v=2026.12.07-1';
+import { createHudController } from './ui/hud.js?v=2026.12.07-3';
 import { createLabelsController } from './ui/labels.js?v=2026.12.06-3';
 import { createPanelController } from './ui/panel.js?v=2026.12.07-2';
 import { createListController } from './ui/list.js?v=2026.12.07-2';
