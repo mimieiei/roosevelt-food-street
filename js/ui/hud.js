@@ -3,7 +3,7 @@
  */
 
 import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js';
-import { ZONE_CCTV_META } from '../core/cctv.js?v=2026.12.07-4';
+import { ZONE_CCTV_META } from '../core/cctv.js?v=2026.12.07-7';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -364,7 +364,7 @@ export function createHudController({
 
     cctvModal.innerHTML = `
       <div class="modal-card cctv-card">
-        <div class="modal-header">
+        <div class="modal-head">
           <h2 id="cctv-modal-title" class="modal-title">📹 ${escapeHtml(meta.name)}・即時路口影像</h2>
           <button type="button" class="icon-btn" data-cctv-close aria-label="關閉即時影像視窗">✕</button>
         </div>

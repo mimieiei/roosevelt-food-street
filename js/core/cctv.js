@@ -16,9 +16,9 @@ export const ZONE_CCTV_META = {
   taipower: {
     zoneId: 'taipower',
     name: '台電大樓站',
-    cameraId: 'T000168',
-    intersection: '汀州路三段 × 師大路（台電大樓站・師大路側）',
-    streamUrl: 'https://hls.bote.gov.taipei/live/index.html?id=168',
+    cameraId: 'T000010',
+    intersection: '羅斯福路三段 × 辛亥路一段（台電大樓旁）',
+    streamUrl: 'https://hls.bote.gov.taipei/live/index.html?id=010',
     fallbackUrl: 'https://twipcam.com/?lat=25.0206&lng=121.5282&zoom=17',
   },
   gongguan: {
