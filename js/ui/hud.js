@@ -3,12 +3,7 @@
  */
 
 import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js';
-import {
-  ZONE_CCTV_META,
-  fetchZoneCctv,
-  getCctvWorkerUrl,
-  setCctvWorkerUrl,
-} from '../core/cctv.js?v=2026.12.06-3';
+import { ZONE_CCTV_META } from '../core/cctv.js?v=2026.12.07-1';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -344,14 +339,12 @@ export function createHudController({
     }
   }
 
-  let cctvRefreshTimer = null;
-
   function closeCctvModal() {
-    if (cctvRefreshTimer) {
-      clearInterval(cctvRefreshTimer);
-      cctvRefreshTimer = null;
+    if (cctvModal) {
+      cctvModal.hidden = true;
+      // Unmount iframe when closed so live HLS video stops consuming bandwidth
+      cctvModal.innerHTML = '';
     }
-    if (cctvModal) cctvModal.hidden = true;
   }
 
   function isCctvModalOpen() {
@@ -364,15 +357,10 @@ export function createHudController({
     }
   });
 
-  async function openCctvModal(zoneId) {
+  function openCctvModal(zoneId) {
     if (!cctvModal) return;
-    if (cctvRefreshTimer) {
-      clearInterval(cctvRefreshTimer);
-      cctvRefreshTimer = null;
-    }
 
     const meta = ZONE_CCTV_META[zoneId] || ZONE_CCTV_META.guting;
-    const savedWorker = getCctvWorkerUrl();
 
     cctvModal.innerHTML = `
       <div class="modal-card cctv-card">
@@ -382,121 +370,37 @@ export function createHudController({
         </div>
         <div class="cctv-meta-bar">
           <span>📍 ${escapeHtml(meta.intersection)}</span>
-          <span class="mono" data-cctv-status>載入中…</span>
+          <span class="mono"><span class="weather-live-tag">LIVE</span> 臺北市交工處 · ${escapeHtml(meta.cameraId)}</span>
         </div>
         <div class="cctv-viewport" data-cctv-viewport>
-          <div class="cctv-placeholder">
-            <span class="cctv-placeholder-icon" aria-hidden="true">📡</span>
-            <span>正在連線路口監視器…</span>
-          </div>
+          <iframe
+            src="${escapeHtml(meta.streamUrl)}"
+            title="${escapeHtml(meta.name)} ${escapeHtml(meta.intersection)} 即時影像"
+            allow="autoplay; fullscreen"
+            scrolling="no"
+            referrerpolicy="no-referrer"
+          ></iframe>
         </div>
         <div class="cctv-actions">
-          <button type="button" class="pill-btn pill-btn-sm" data-cctv-refresh ${savedWorker ? '' : 'hidden'}>🔄 重新整理畫面</button>
-          <a class="pill-btn pill-btn-sm" href="${escapeHtml(meta.fallbackUrl)}" target="_blank" rel="noopener noreferrer">↗ 開啟台灣即時影像地圖</a>
+          <button type="button" class="pill-btn pill-btn-sm" data-cctv-refresh>🔄 重新連線</button>
+          <a class="pill-btn pill-btn-sm" href="${escapeHtml(meta.streamUrl)}" target="_blank" rel="noopener noreferrer">↗ 新分頁開啟</a>
+          <a class="pill-btn pill-btn-sm" href="${escapeHtml(meta.fallbackUrl)}" target="_blank" rel="noopener noreferrer">🗺 周邊監視器</a>
         </div>
-        <details class="cctv-config-box" ${savedWorker ? '' : 'open'}>
-          <summary>⚙ 連結我的 Cloudflare Worker（TDX 免費代理）</summary>
-          <div style="margin-top:6px;color:var(--ink-muted);line-height:1.5">
-            部署專案內的 <code>worker/</code> 並填入免費 TDX 金鑰後，貼上 <code>workers.dev</code> 網址即可直接在這裡顯示即時路口快照（每 30 秒自動更新）：
-          </div>
-          <form class="cctv-config-form" data-cctv-form>
-            <input
-              type="url"
-              class="cctv-config-input"
-              data-cctv-input
-              placeholder="https://roosevelt-cctv-proxy.你的帳號.workers.dev"
-              value="${escapeHtml(savedWorker)}"
-            />
-            <button type="submit" class="pill-btn pill-btn-sm">儲存</button>
-          </form>
-        </details>
+        <div class="modal-foot-note" style="margin-top:10px">
+          影像來源：臺北市政府交通管制工程處公開即時影像（點位由交通部 TDX 開放資料核對；關閉視窗即自動停止串流）。
+        </div>
       </div>
     `;
 
     cctvModal.hidden = false;
 
-    const viewportEl = cctvModal.querySelector('[data-cctv-viewport]');
-    const statusEl = cctvModal.querySelector('[data-cctv-status]');
     const refreshBtn = cctvModal.querySelector('[data-cctv-refresh]');
-    const formEl = cctvModal.querySelector('[data-cctv-form]');
-    const inputEl = cctvModal.querySelector('[data-cctv-input]');
-
-    const renderLive = async () => {
-      const res = await fetchZoneCctv(meta.zoneId);
-      if (cctvModal.hidden) return;
-
-      if (!res.configured) {
-        statusEl.textContent = '尚未連結 Worker';
-        if (refreshBtn) refreshBtn.hidden = true;
-        viewportEl.innerHTML = `
-          <div class="cctv-placeholder">
-            <span class="cctv-placeholder-icon" aria-hidden="true">📹</span>
-            <div><strong>${escapeHtml(meta.intersection)}</strong></div>
-            <div style="opacity:0.82;max-width:380px">
-              尚未設定 Cloudflare Worker 代理網址。可先點下方「開啟台灣即時影像地圖」查看路況，或於下方貼上你的免費 Worker 網址啟用內嵌即時快照。
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      if (res.error || !res.snapshotUrl) {
-        statusEl.textContent = '連線失敗';
-        if (refreshBtn) refreshBtn.hidden = false;
-        viewportEl.innerHTML = `
-          <div class="cctv-placeholder">
-            <span class="cctv-placeholder-icon" aria-hidden="true">⚠️</span>
-            <div>${escapeHtml(res.error || '找不到鄰近路口監視器')}</div>
-          </div>
-        `;
-        return;
-      }
-
-      if (refreshBtn) refreshBtn.hidden = false;
-      const ts = Date.now();
-      const timeStr = new Date(ts).toTimeString().slice(0, 8);
-      const camLabel = res.camera?.location || meta.intersection;
-      statusEl.textContent = `LIVE · 更新 ${timeStr}`;
-
-      viewportEl.innerHTML = `
-        <img
-          src="${escapeHtml(`${res.snapshotUrl}&t=${ts}`)}"
-          alt="${escapeHtml(camLabel)} 即時路口畫面"
-        />
-      `;
-      const img = viewportEl.querySelector('img');
-      img?.addEventListener('error', () => {
-        statusEl.textContent = '影像載入失敗';
-        viewportEl.innerHTML = `
-          <div class="cctv-placeholder">
-            <span class="cctv-placeholder-icon" aria-hidden="true">📡</span>
-            <div>無法載入此路口快照，請點擊「開啟台灣即時影像地圖」或稍後重試。</div>
-          </div>
-        `;
-      });
-    };
-
     refreshBtn?.addEventListener('click', () => {
-      statusEl.textContent = '更新中…';
-      renderLive();
-    });
-
-    formEl?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nextUrl = setCctvWorkerUrl(inputEl?.value || '');
-      if (inputEl) inputEl.value = nextUrl;
-      statusEl.textContent = nextUrl ? '連線中…' : '已清除';
-      renderLive();
-    });
-
-    await renderLive();
-
-    // Auto-refresh snapshot every 30s while modal stays open and configured
-    cctvRefreshTimer = setInterval(() => {
-      if (!cctvModal.hidden && getCctvWorkerUrl()) {
-        renderLive();
+      const iframe = cctvModal.querySelector('iframe');
+      if (iframe) {
+        iframe.src = meta.streamUrl;
       }
-    }, 30 * 1000);
+    });
   }
 
   return {
