@@ -5,6 +5,8 @@
  * - IMPROVEMENT #1: Smooth edge fade/clamping + anti-overlap collision avoidance
  */
 
+import { ZONE_CCTV_META } from '../core/cctv.js?v=2026.12.07-8';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 function escapeHtml(str) {
@@ -103,12 +105,13 @@ export function createLabelsController({
       pill.setAttribute('aria-label', `${zone.name || zone.id} ${vis.actionText}`);
       pill.style.opacity = '0';
       pill.style.pointerEvents = 'none';
+      const hasCctv = Boolean(ZONE_CCTV_META[zone.id]);
       pill.innerHTML = `
         <span class="landmark-badge" style="background:${escapeHtml(vis.color)}">${escapeHtml(vis.badge)}</span>
         <span class="landmark-name">${escapeHtml(zone.name || zone.id)}</span>
         <span class="landmark-en mono">${escapeHtml(vis.enLabel)}</span>
         <span class="landmark-youbike mono" hidden></span>
-        <span class="landmark-cctv" data-cctv-zone="${escapeHtml(zone.id)}" title="查看「${escapeHtml(zone.name || zone.id)}」路口即時影像">📹</span>
+        ${hasCctv ? `<span class="landmark-cctv" data-cctv-zone="${escapeHtml(zone.id)}" title="查看「${escapeHtml(zone.name || zone.id)}」路口即時影像">📹</span>` : ''}
         <span class="landmark-action" data-browse-zone="${escapeHtml(zone.id)}" style="background:${escapeHtml(vis.color)}">${escapeHtml(vis.actionText)}</span>
       `;
 

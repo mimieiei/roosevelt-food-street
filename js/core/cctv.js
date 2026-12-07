@@ -13,22 +13,6 @@ export const ZONE_CCTV_META = {
     streamUrl: 'https://hls.bote.gov.taipei/live/index.html?id=290',
     fallbackUrl: 'https://twipcam.com/?lat=25.0268&lng=121.5229&zoom=17',
   },
-  taipower: {
-    zoneId: 'taipower',
-    name: '台電大樓站',
-    cameraId: 'T000010',
-    intersection: '羅斯福路三段 × 辛亥路一段（台電大樓旁）',
-    streamUrl: 'https://hls.bote.gov.taipei/live/index.html?id=010',
-    fallbackUrl: 'https://twipcam.com/?lat=25.0206&lng=121.5282&zoom=17',
-  },
-  gongguan: {
-    zoneId: 'gongguan',
-    name: '公館站',
-    cameraId: 'T000170',
-    intersection: '羅斯福路四段 × 基隆路（公館圓環）',
-    streamUrl: 'https://hls.bote.gov.taipei/live/index.html?id=170',
-    fallbackUrl: 'https://twipcam.com/?lat=25.0149&lng=121.5342&zoom=17',
-  },
   ntnu: {
     zoneId: 'ntnu',
     name: '師範大學',
