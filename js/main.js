@@ -12,10 +12,10 @@ import {
 import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.06-2';
 import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.06-2';
 import { createStreetWorld } from './street/world.js?v=2026.12.07-6';
-import { createHudController } from './ui/hud.js?v=2026.12.07-8';
+import { createHudController } from './ui/hud.js?v=2026.12.07-9';
 import { createLabelsController } from './ui/labels.js?v=2026.12.07-8';
 import { createPanelController } from './ui/panel.js?v=2026.12.07-2';
-import { createListController } from './ui/list.js?v=2026.12.07-2';
+import { createListController } from './ui/list.js?v=2026.12.07-9';
 
 const STORAGE_KEYS = {
   bookmarks: 'roosevelt_food_v1_bookmarks',
@@ -350,6 +350,19 @@ async function init() {
       labels.setOpenOnly(state.openOnly);
       labelsDirty = true;
       showToast(state.openOnly ? '● 只顯示目前營業中店家標籤' : '已顯示全部店家標籤');
+    },
+    onVisitedClick: () => {
+      const activeStores = getActiveStores();
+      const visitedInScope = activeStores.filter((s) => state.visited.has(s.id)).length;
+      if (panel.isOpen()) closeStorePanel({ keepHash: false });
+      if (visitedInScope > 0) {
+        listDrawer.open({ status: 'visited', zoneId: 'all' });
+        syncDrawerState();
+      } else {
+        listDrawer.open({ status: 'all' });
+        syncDrawerState();
+        showToast('點任一家餐廳右上角 ✓ 即可紀錄吃過的愛店！');
+      }
     },
     onToggleList: () => {
       if (listDrawer.isOpen()) {

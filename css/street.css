@@ -1028,15 +1028,16 @@ body.drawer-open .hud-top-right {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 10px;
-  border: var(--border-width) solid var(--border-ink);
-  border-radius: var(--radius-pill);
-  background: var(--surface-card);
-  color: var(--status-open);
   font-size: 11.5px;
   font-weight: 700;
-  box-shadow: var(--shadow-hard-xs);
+  color: var(--ink-muted);
+  background: var(--surface-card);
   pointer-events: auto;
+}
+
+.visited-progress-pill.has-visited {
+  color: var(--status-open);
+  background: color-mix(in srgb, var(--status-open) 12%, var(--surface-elevated));
 }
 
 .icon-btn.is-visited {

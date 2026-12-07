@@ -31,7 +31,7 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="./css/street.css?v=2026.12.07-2" />
+    <link rel="stylesheet" href="./css/street.css?v=2026.12.07-9" />
   </head>
   <body>
     <!-- Layer 1: 3D Isometric Street WebGL Canvas -->
@@ -89,9 +89,14 @@
             <span class="criteria-star" aria-hidden="true">★</span>
             <span>評選標準</span>
           </button>
-          <span class="visited-progress-pill mono" id="visited-progress" hidden title="已吃過打卡進度">
-            ✓ 0 / 60
-          </span>
+          <button
+            type="button"
+            class="pill-btn pill-btn-sm visited-progress-pill is-empty"
+            id="visited-progress"
+            title="點任一家餐廳右上角 ✓ 即可紀錄吃過的愛店"
+          >
+            🍽 已吃過 0/60
+          </button>
         </div>
       </div>
 
@@ -204,6 +209,6 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./js/main.js?v=2026.12.07-8"></script>
+    <script type="module" src="./js/main.js?v=2026.12.07-9"></script>
   </body>
 </html>

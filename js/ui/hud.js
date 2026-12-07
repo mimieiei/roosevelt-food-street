@@ -81,6 +81,7 @@ export function createHudController({
   onResetNow,
   onRandomPick,
   onToggleOpenOnly,
+  onVisitedClick,
   onToggleList,
 }) {
   const titleEl = document.getElementById('site-title');
@@ -158,6 +159,10 @@ export function createHudController({
 
   openOnlyBtn?.addEventListener('click', () => {
     onToggleOpenOnly?.();
+  });
+
+  visitedProgressEl?.addEventListener('click', () => {
+    onVisitedClick?.();
   });
 
   criteriaBtn.addEventListener('click', () => {
@@ -331,11 +336,17 @@ export function createHudController({
 
   function updateVisitedProgress(visitedCount, totalCount) {
     if (!visitedProgressEl) return;
+    visitedProgressEl.hidden = false;
     if (visitedCount > 0) {
-      visitedProgressEl.hidden = false;
-      visitedProgressEl.textContent = `✓ 已攻略 ${visitedCount} / ${totalCount}`;
+      visitedProgressEl.classList.remove('is-empty');
+      visitedProgressEl.classList.add('has-visited');
+      visitedProgressEl.textContent = `✓ 已吃過 ${visitedCount}/${totalCount}`;
+      visitedProgressEl.title = `已吃過 ${visitedCount} / ${totalCount} 家（點擊查看已吃過清單）`;
     } else {
-      visitedProgressEl.hidden = true;
+      visitedProgressEl.classList.add('is-empty');
+      visitedProgressEl.classList.remove('has-visited');
+      visitedProgressEl.textContent = `🍽 已吃過 0/${totalCount}`;
+      visitedProgressEl.title = '點任一家餐廳右上角 ✓ 即可紀錄吃過的愛店';
     }
   }
 

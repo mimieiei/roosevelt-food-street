@@ -402,6 +402,11 @@ export function createListController({ el, onClose, onSelectStore }) {
   function open(preset = null) {
     ensureShell();
     if (preset) {
+      if (preset.status !== undefined) {
+        filters.status = ['all', 'open', 'fav', 'visited'].includes(preset.status)
+          ? preset.status
+          : 'all';
+      }
       if (preset.zoneId !== undefined) {
         filters.zoneId = zoneMap.has(preset.zoneId) ? preset.zoneId : 'all';
       }
