@@ -656,6 +656,16 @@ body.drawer-open .hud-top-right {
   box-shadow: 0 0 0 var(--border-ink);
 }
 
+.zone-pill-locate {
+  background: var(--surface-card);
+  color: var(--ink-primary);
+}
+
+.zone-pill-locate.is-locating {
+  opacity: 0.72;
+  cursor: wait;
+}
+
 .zone-pill-badge {
   display: inline-flex;
   align-items: center;
@@ -2356,6 +2366,28 @@ body.drawer-open .hud-top-right {
     flex: 0 0 100%;
     width: 100%;
     gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 3px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .phase-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .random-filter-sep {
+    display: none;
+  }
+
+  .dock-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dock-actions .dock-btn {
+    flex: 1 1 0;
   }
 
   .phase-btn {
