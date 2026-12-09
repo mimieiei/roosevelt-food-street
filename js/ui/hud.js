@@ -3,7 +3,7 @@
  */
 
 import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js';
-import { ZONE_CCTV_META } from '../core/cctv.js?v=2026.12.07-8';
+import { ZONE_CCTV_META } from '../core/cctv.js?v=2026.12.09-2';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -196,9 +196,9 @@ export function createHudController({
     }
 
     if (phaseFilter === 1) {
-      subtitleEl.textContent = '古亭 · 台電大樓 · 公館（捷運綠線三站）';
+      subtitleEl.textContent = '中正紀念堂 · 古亭 · 台電大樓 · 公館 · 萬隆 · 景美（捷運綠線六站）';
     } else {
-      subtitleEl.textContent = '古亭 · 台電大樓 · 公館 · 師大 · 台大';
+      subtitleEl.textContent = '中正紀念堂 · 古亭 · 台電大樓 · 公館 · 萬隆 · 景美 · 師大 · 台大';
     }
 
     // Rebuild zone quick-jump pills (prepend 📍 離我最近 GPS button)
@@ -321,7 +321,7 @@ export function createHudController({
             .join('')}
         </ul>
         <div class="modal-foot-note">
-          <strong>涵蓋範圍：</strong>串聯松山新店線 <strong>古亭（G09）・台電大樓（G08）・公館（G07）</strong> 捷運站周邊，並延伸至 <strong>台灣師範大學（師大商圈）</strong> 與 <strong>台灣大學（溫州街・新生南路・118 巷）</strong> 校園生活圈。<br/>
+          <strong>涵蓋範圍：</strong>串聯松山新店線 <strong>中正紀念堂（G10）・古亭（G09）・台電大樓（G08）・公館（G07）・萬隆（G06）・景美（G05）</strong> 六大捷運站周邊，並延伸至 <strong>台灣師範大學（師大商圈）</strong> 與 <strong>台灣大學（溫州街・新生南路・118 巷）</strong> 校園生活圈，全區 8 區 144 家涵蓋午晚餐正餐與凌晨深夜宵夜。<br/>
           <strong>操作提示：</strong>拖曳畫面或按鍵盤 <code>←</code> / <code>→</code> 漫步街區、滾輪縮放、拖動下方時間軸觀察日夜光影與營業狀態變化。
           <div class="modal-attribution">
             個人學習與親友分享練習作品（非商業用途）· 視覺靈感致敬

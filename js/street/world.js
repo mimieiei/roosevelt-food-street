@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { getDayPeriod, getStoreStatus } from '../core/clock.js';
 import { disposeObject3D } from '../core/toon.js';
-import { buildStreetLayout } from './layout.js?v=2026.12.07-6';
+import { buildStreetLayout } from './layout.js?v=2026.12.09-1';
 import { createWeatherFX } from './weatherfx.js';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)

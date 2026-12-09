@@ -9,13 +9,13 @@ import {
   getDayPeriod,
   formatTime,
 } from './core/clock.js';
-import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.06-2';
-import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.06-2';
-import { createStreetWorld } from './street/world.js?v=2026.12.07-6';
-import { createHudController } from './ui/hud.js?v=2026.12.08-1';
-import { createLabelsController } from './ui/labels.js?v=2026.12.07-8';
-import { createPanelController } from './ui/panel.js?v=2026.12.07-2';
-import { createListController } from './ui/list.js?v=2026.12.07-9';
+import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.09-1';
+import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.09-1';
+import { createStreetWorld } from './street/world.js?v=2026.12.09-1';
+import { createHudController } from './ui/hud.js?v=2026.12.09-1';
+import { createLabelsController } from './ui/labels.js?v=2026.12.09-1';
+import { createPanelController } from './ui/panel.js?v=2026.12.09-1';
+import { createListController } from './ui/list.js?v=2026.12.09-1';
 
 const STORAGE_KEYS = {
   bookmarks: 'roosevelt_food_v1_bookmarks',
@@ -94,9 +94,12 @@ function saveNotes(obj) {
 }
 
 const ZONE_COORDS = {
+  cksm: { lat: 25.0327, lon: 121.5183 },
   guting: { lat: 25.0268, lon: 121.5229 },
   taipower: { lat: 25.0206, lon: 121.5282 },
   gongguan: { lat: 25.0149, lon: 121.5342 },
+  wanlong: { lat: 25.0019, lon: 121.5391 },
+  jingmei: { lat: 24.9936, lon: 121.5413 },
   ntnu: { lat: 25.0261, lon: 121.5276 },
   ntu: { lat: 25.0173, lon: 121.5338 },
 };
@@ -241,8 +244,8 @@ async function init() {
   let rawStores;
   try {
     const [zonesRes, storesRes] = await Promise.all([
-      fetch('./data/zones.json?v=2026.12.07-2'),
-      fetch('./data/stores.json?v=2026.12.07-2'),
+      fetch('./data/zones.json?v=2026.12.09-1'),
+      fetch('./data/stores.json?v=2026.12.09-1'),
     ]);
     if (!zonesRes.ok || !storesRes.ok) {
       throw new Error(`HTTP ${zonesRes.status} / ${storesRes.status}`);
@@ -274,7 +277,7 @@ async function init() {
   const savedZone = loadLastZone();
   const initialZoneId = zoneMap.has(savedZone) ? savedZone : allZones[0]?.id || 'guting';
   const state = {
-    phaseFilter: 2, // 1 = MRT 3 stations only; 2 = Full (MRT + NTNU + NTU)
+    phaseFilter: 2, // 1 = MRT 6 stations only; 2 = Full (MRT + NTNU + NTU)
     dayIndex: initialClock.dayIndex,
     minutes: initialClock.minutes,
     openOnly: false,
@@ -335,7 +338,7 @@ async function init() {
       rebuildPhase({ preserveZone: true });
       showToast(
         nextPhase === 1
-          ? '已切換至：捷運綠線三站'
+          ? '已切換至：捷運綠線六站（中正紀念堂–景美）'
           : '已切換至全區：含師大・台大校園周邊'
       );
     },
@@ -673,7 +676,7 @@ async function init() {
 
     const pickedZone = zoneMap.get(picked.zoneId);
     const pickedZoneName = pickedZone?.name || picked.zoneId;
-    const scopeLabel = state.phaseFilter === 1 ? '捷運三站' : '全區';
+    const scopeLabel = state.phaseFilter === 1 ? '捷運六站' : '全區';
     const mealLabel = getMealLabelForMinutes(state.minutes);
 
     selectAndOpenStore(picked.id, {

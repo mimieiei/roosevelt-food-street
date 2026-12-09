@@ -5,11 +5,14 @@
 
 const YOUBIKE_API_URL = 'https://apis.youbike.com.tw/json/station-yb2.json';
 
-// Iconic YouBike 2.0 station mapped to each of our 5 Roosevelt Road zones
+// Iconic YouBike 2.0 station mapped to each of our 8 Roosevelt Road & Campus zones
 export const ZONE_YOUBIKE_STATIONS = {
+  cksm: { stationNo: '500106118', shortName: '中正紀念堂站 2 號出口' },
   guting: { stationNo: '500101110', shortName: '古亭站 6 號出口' },
   taipower: { stationNo: '500101207', shortName: '台電大樓站 2 號出口' },
   gongguan: { stationNo: '500101022', shortName: '公館站 2 號出口' },
+  wanlong: { stationNo: '500105003', shortName: '萬隆站 1 號出口' },
+  jingmei: { stationNo: '500105007', shortName: '景美站 2 號出口' },
   ntnu: { stationNo: '500101109', shortName: '師範大學圖書館' },
   ntu: { stationNo: '500101010', shortName: '台大正門・新生南路' },
 };
@@ -19,7 +22,7 @@ const STATION_NO_TO_ZONE = new Map(
 );
 
 /**
- * Fetch live YouBike 2.0 availability for our 5 zones.
+ * Fetch live YouBike 2.0 availability for our 8 zones.
  * Returns Map<zoneId, { stationNo, stationName, shortName, bikes, docks, eyb, updatedAt }> or null on failure.
  */
 export async function fetchLiveYouBike() {

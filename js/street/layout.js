@@ -17,12 +17,15 @@ import {
 } from '../archetypes/parts.js';
 import { createShopfront } from '../archetypes/shopfront.js';
 import { createStall } from '../archetypes/stall.js';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.07-6';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.09-1';
 
 const BUS_STOP_LABELS = {
+  cksm: '捷運中正紀念堂站',
   guting: '捷運古亭站',
   taipower: '台電大樓',
   gongguan: '捷運公館站',
+  wanlong: '捷運萬隆站',
+  jingmei: '捷運景美站',
   ntnu: '師大綜合大樓',
   ntu: '臺灣大學',
 };
@@ -223,11 +226,13 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
 
       cursorX += shopObj.width + 0.42;
 
-      // Occasional cozy pocket trees between groups of shops (4+4+4 for 12 stores, 3+4+3 for 10, 3+3 for 6)
+      // Occasional cozy pocket trees between groups of shops (5+5+4+4 for 18 stores, 4+4+4 for 12, 3+4+3 for 10, 3+3 for 6)
       const isPocketTreeSlot =
-        zStores.length >= 11
-          ? si === 3 || si === 7
-          : (si === 2 && zStores.length >= 5) || (si === 6 && zStores.length >= 9);
+        zStores.length >= 16
+          ? si === 4 || si === 9 || si === 13
+          : zStores.length >= 11
+            ? si === 3 || si === 7
+            : (si === 2 && zStores.length >= 5) || (si === 6 && zStores.length >= 9);
       if (isPocketTreeSlot) {
         const pocketTree = createStreetTree(zi * 3 + si);
         pocketTree.position.set(cursorX + 0.55, 0, -2.0);
@@ -277,8 +282,8 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
   if (mrtZoneEntries.length > 0 && viaductLen > 10) {
     root.add(buildElevatedViaduct(viaductMinX, viaductMaxX, mrtZoneEntries));
 
-    // Spawn 1–3 animated Taipei MRT Green Line trains scaled to viaduct length!
-    const trainCount = viaductLen > 145 ? 3 : viaductLen > 70 ? 2 : 1;
+    // Spawn 1–4 animated Taipei MRT Green Line trains scaled to viaduct length!
+    const trainCount = viaductLen > 320 ? 4 : viaductLen > 150 ? 3 : viaductLen > 70 ? 2 : 1;
     const patrolMinX = viaductMinX + 5.8;
     const patrolMaxX = viaductMaxX - 5.8;
     const patrolSpan = Math.max(2, patrolMaxX - patrolMinX);
@@ -346,7 +351,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
 
   // === 4. ANIMATED STROLLING PEDESTRIANS ===
   const streetSpan = Math.max(20, endX - startX - 4);
-  const pedCount = Math.max(10, Math.min(42, Math.round(streetSpan / 7.0)));
+  const pedCount = Math.max(10, Math.min(64, Math.round(streetSpan / 10.5)));
   for (let p = 0; p < pedCount; p++) {
     const ped = createPedestrian(p);
     const onFrontSidewalk = p % 3 === 0;
@@ -379,7 +384,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
     { kind: 'taxi', color: '#f2be22', lane: -1 },
     { kind: 'scooter', color: '#b5564d', lane: 1 },
   ];
-  const vehCount = Math.max(4, Math.min(12, Math.round(streetSpan / 24)));
+  const vehCount = Math.max(4, Math.min(18, Math.round(streetSpan / 38)));
   for (let v = 0; v < vehCount; v++) {
     const spec = vehicleSpecs[v % vehicleSpecs.length];
     const veh = createVehicle(spec.kind, spec.color);

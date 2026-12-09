@@ -1,6 +1,17 @@
 {
   "zones": [
     {
+      "id": "cksm",
+      "name": "中正紀念堂站",
+      "enName": "CKS MEMORIAL",
+      "code": "G10",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#008659",
+      "subtitle": "南門市場・南昌路・羅斯福路一段老字號魯肉飯、江浙點心與宵夜",
+      "landmarkType": "mrt-cksm"
+    },
+    {
       "id": "guting",
       "name": "古亭站",
       "enName": "GUTING",
@@ -32,6 +43,28 @@
       "accentColor": "#008659",
       "subtitle": "水源市場・汀州路米其林必比登與高人氣排隊小吃",
       "landmarkType": "mrt-gongguan"
+    },
+    {
+      "id": "wanlong",
+      "name": "萬隆站",
+      "enName": "WANLONG",
+      "code": "G06",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#008659",
+      "subtitle": "羅斯福路五段・興隆路在地職人麵食、台式熱炒與深夜食堂",
+      "landmarkType": "mrt-wanlong"
+    },
+    {
+      "id": "jingmei",
+      "name": "景美站",
+      "enName": "JINGMEI",
+      "code": "G05",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#008659",
+      "subtitle": "景美夜市・景文街高人氣排隊名店、鵝肉熱炒與深夜宵夜",
+      "landmarkType": "mrt-jingmei"
     },
     {
       "id": "ntnu",

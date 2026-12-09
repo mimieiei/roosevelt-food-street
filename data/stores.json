@@ -1,31 +1,1579 @@
 {
   "meta": {
     "title": "羅斯福路美食街",
-    "enTitle": "Roosevelt & Campus Food Street",
+    "subtitle": "中正紀念堂 · 古亭 · 台電大樓 · 公館 · 萬隆 · 景美 · 師大 · 台大",
+    "version": "2026.12.09-1",
+    "updatedAt": "2026-12-09",
     "selectionCriteria": [
       {
+        "title": "8 區 × 18 店（12 午晚餐＋6 宵夜）＝ 144 家零重複",
+        "detail": "北起中正紀念堂站（G10）、古亭（G09）、台電大樓（G08）、公館（G07）、萬隆（G06）至景美站（G05）捷運綠線六站，並延伸師範大學與台灣大學校園商圈，每區嚴選 18 家完全不重複的在地名店。"
+      },
+      {
+        "title": "深夜宵夜全線亮燈（23:00–05:00）",
+        "detail": "針對夜貓族與晚歸上班族特別強化午夜覆蓋率，每一區收錄 6 家營業至深夜或 24 小時的宵夜正餐（熱炒、豆漿、清粥小菜、居酒屋、深夜拉麵與滷味），午夜 00:30 全線皆有數十家亮燈營業中。"
+      },
+      {
         "title": "上班族與學區正餐首選",
-        "detail": "專注午餐與晚餐能真正吃飽的正餐餐廳與小吃店，涵蓋麵飯便當、牛肉麵、拉麵、燒臘、鍋物、台式熱炒與各國料理，排除包子饅頭、餅類點心與純甜品攤。"
+        "detail": "專注午餐、晚餐與宵夜能真正吃飽的正餐餐廳與小吃店，涵蓋麵飯便當、牛肉麵、拉麵、燒臘、鍋物、台式熱炒與異國料理，排除純咖啡廳與單純甜點點心攤。"
       },
       {
         "title": "在地口碑與經典底蘊",
-        "detail": "優先收錄 Google 高分與高評論量（多數 4.1★ 以上、累積數百至五千則評論）、獲米其林必比登或 500 碗／500 盤推介，以及深耕街區數十年的老字號餐館。"
+        "detail": "優先挑選 Google 高分且累積大量評論、獲選米其林必比登推介或 500 碗／500 盤肯定，以及深耕羅斯福路沿線數十年的老字號餐館。"
       },
       {
-        "title": "現正營業・嚴格查核",
-        "detail": "逐一核實各店最新營業狀態、地址、電話與七日營業時間，全面排除已永久歇業之過往名店。"
-      },
-      {
-        "title": "五區各十二店・60 家零重複",
-        "detail": "串聯捷運古亭（G09）、台電大樓（G08）、公館（G07）三站共 36 店，延伸至師範大學與台灣大學周邊（龍泉街、泰順街、溫州街、新生南路三段與 118 巷）共 24 店，全區 60 家名店互不重複。"
-      },
-      {
-        "title": "午晚餐到深夜不中斷",
-        "detail": "主打 11:00–14:30 午間覓食與 17:00–21:30 晚餐聚餐尖峰，並兼顧下午不斷電營業與營業至凌晨 00:30–02:00 的深夜正餐與 24H 牛丼，加班下班隨時找得到熱食。"
+        "title": "現正營業・逐筆查核",
+        "detail": "逐一核對 2025–2026 實際營業狀態、地址、捷運出口步程、招牌菜與一週七天跨夜營業時間，全面剔除已永久歇業店家。"
       }
     ]
   },
   "stores": [
+    {
+      "id": "ck-01",
+      "slug": "hehuan-daoxiao-noodles",
+      "name": "合歡刀削麵館",
+      "enName": "Hehuan Knife-Cut Noodles",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "麵飯",
+      "cuisine": "南門市場手工刀削麵・番茄牛肉麵",
+      "priceTier": "$",
+      "priceRange": "NT$110–170",
+      "rating": 4.3,
+      "reviewCount": "3,800+",
+      "accentColor": "#b84634",
+      "archetype": "stall",
+      "awningColor": "#d16247",
+      "roofStyle": "canopy",
+      "widthScale": 1.02,
+      "signShort": "合歡刀削麵",
+      "signatureDishes": [
+        "番茄煮牛肉麵",
+        "酸白菜煮牛肉麵",
+        "大滷麵"
+      ],
+      "selectionReason": "南門市場二樓美食街排隊霸主，曾獲天下第一攤金賞與近四千則評論肯定，現削刀削麵筋道十足。",
+      "description": "座落於改建後的新南門市場二樓，師傅在開放廚房前俐落現削麵條入鍋。酸甜濃郁的番茄煮牛肉麵與開胃酸白菜牛肉麵份量豪邁、牛肉軟嫩，每逢午間便大排長龍，是中正紀念堂站最具代表性的市場庶民正餐。",
+      "address": "台北市中正區羅斯福路一段8號2樓",
+      "nearestExit": "中正紀念堂站 2 號出口步行 1 分鐘",
+      "phone": "02-2396-4592",
+      "hours": {
+        "sun": [
+          [
+            600,
+            1080
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            600,
+            1080
+          ]
+        ],
+        "wed": [
+          [
+            600,
+            1080
+          ]
+        ],
+        "thu": [
+          [
+            600,
+            1080
+          ]
+        ],
+        "fri": [
+          [
+            600,
+            1080
+          ]
+        ],
+        "sat": [
+          [
+            600,
+            1080
+          ]
+        ]
+      },
+      "tags": [
+        "南門市場",
+        "手工刀削麵",
+        "天下第一攤",
+        "番茄牛肉麵"
+      ],
+      "googleMapsQuery": "合歡刀削麵館 台北市中正區羅斯福路一段8號2樓",
+      "queueTip": {
+        "level": "high",
+        "label": "尖峰易排隊",
+        "tip": "11:30–13:30 排隊最長，建議 11:00 前或 14:00 後前往"
+      }
+    },
+    {
+      "id": "ck-02",
+      "slug": "hangzhou-xiaolongbao",
+      "name": "杭州小籠湯包（杭州南路本店）",
+      "enName": "Hangzhou Xiao Long Bao",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "小吃",
+      "cuisine": "米其林必比登小籠湯包・江浙麵點",
+      "priceTier": "$$",
+      "priceRange": "NT$200–380",
+      "rating": 4.1,
+      "reviewCount": "8,900+",
+      "accentColor": "#a84438",
+      "archetype": "shopfront",
+      "awningColor": "#c45b4a",
+      "roofStyle": "cutaway",
+      "widthScale": 1.18,
+      "signShort": "杭州小籠包",
+      "signatureDishes": [
+        "招牌小籠湯包",
+        "角瓜蝦仁湯包",
+        "三鮮鍋貼與酸辣湯"
+      ],
+      "selectionReason": "連年入選米其林必比登推介、累積近九千則評論，以平實價格提供現擀現蒸的皮薄爆汁湯包。",
+      "description": "位於中正紀念堂大孝門對側的杭州南路二段，從路邊攤起家至今成為海內外饕客必訪的湯包殿堂。現包蒸籠熱氣騰騰，原味與絲瓜蝦仁湯包鮮甜飽滿，再點份金黃酥脆的三鮮鍋貼與油豆腐細粉，午晚餐都滿足。",
+      "address": "台北市大安區杭州南路二段19號",
+      "nearestExit": "中正紀念堂站 5 號出口步行 6 分鐘",
+      "phone": "02-2393-1757",
+      "hours": {
+        "sun": [
+          [
+            660,
+            870
+          ],
+          [
+            990,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            870
+          ],
+          [
+            990,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            870
+          ],
+          [
+            990,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            870
+          ],
+          [
+            990,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            870
+          ],
+          [
+            990,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            870
+          ],
+          [
+            990,
+            1320
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            870
+          ],
+          [
+            990,
+            1320
+          ]
+        ]
+      },
+      "tags": [
+        "必比登推介",
+        "小籠湯包",
+        "現擀現蒸",
+        "聚餐名店"
+      ],
+      "googleMapsQuery": "杭州小籠湯包 台北市大安區杭州南路二段19號",
+      "queueTip": {
+        "level": "high",
+        "label": "尖峰易排隊",
+        "tip": "假日與晚餐常需候位 15–25 分鐘，開門前半小時到最穩"
+      }
+    },
+    {
+      "id": "ck-03",
+      "slug": "huanglongzhuang-dimsum",
+      "name": "黃龍莊",
+      "enName": "Huang Long Zhuang",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "麵飯",
+      "cuisine": "平價版鼎泰豐・小籠包與蛋炒飯",
+      "priceTier": "$$",
+      "priceRange": "NT$180–350",
+      "rating": 4.1,
+      "reviewCount": "3,500+",
+      "accentColor": "#8c5b3e",
+      "archetype": "shopfront",
+      "awningColor": "#a87454",
+      "roofStyle": "cutaway",
+      "widthScale": 1.12,
+      "signShort": "黃龍莊湯包",
+      "signatureDishes": [
+        "小籠湯包",
+        "蝦仁蛋炒飯",
+        "絲瓜蝦仁湯包佐元盅雞湯"
+      ],
+      "selectionReason": "牯嶺街與寧波西街口逾三千五百則評論的江浙麵點名店，免服務費且全天營業，被譽為平民版鼎泰豐。",
+      "description": "兩層樓明亮寬敞的江浙館子，以薄皮多汁的小籠湯包與粒粒分明的排骨、蝦仁蛋炒飯聞名。下午不休息的友善時段讓錯過正餐的上班族與居民隨時能喝到溫潤元盅雞湯、大啖熱炒麵點。",
+      "address": "台北市中正區牯嶺街43號",
+      "nearestExit": "中正紀念堂站 2 號出口步行 5 分鐘",
+      "phone": "02-2322-4295",
+      "hours": {
+        "sun": [
+          [
+            600,
+            1230
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            600,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            600,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            600,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            600,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            600,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "平民鼎泰豐",
+        "蛋炒飯",
+        "小籠湯包",
+        "免服務費"
+      ],
+      "googleMapsQuery": "黃龍莊 台北市中正區牯嶺街43號"
+    },
+    {
+      "id": "ck-04",
+      "slug": "ambassador-fried-rice-nanmen",
+      "name": "國賓炒飯麵",
+      "enName": "Ambassador Fried Rice & Noodles",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "麵飯",
+      "cuisine": "飯店主廚現炒蛋炒飯・秘製豆干",
+      "priceTier": "$",
+      "priceRange": "NT$100–160",
+      "rating": 4.4,
+      "reviewCount": "1,200+",
+      "accentColor": "#c97a2b",
+      "archetype": "stall",
+      "awningColor": "#de9545",
+      "roofStyle": "canopy",
+      "widthScale": 0.96,
+      "signShort": "國賓炒飯麵",
+      "signatureDishes": [
+        "XO醬牛肉炒飯",
+        "鮭魚蝦仁蛋炒飯",
+        "秘製手工滷豆干"
+      ],
+      "selectionReason": "由具國賓飯店與鼎泰豐資歷的主廚掌杓，在南門市場二樓以平價呈現五星級鑊氣炒飯。",
+      "description": "大火快炒出的蛋炒飯金黃鬆香、米粒分明，無論是鮮味十足的鮭魚蝦仁炒飯或微辣夠味的 XO 醬牛肉炒飯都水準在線。幾乎每盤必搭的秘製滷豆干孔洞吸滿滷汁，是南門市場另一座人氣排隊檔口。",
+      "address": "台北市中正區羅斯福路一段8號2樓",
+      "nearestExit": "中正紀念堂站 2 號出口步行 1 分鐘",
+      "phone": "0970-339-596",
+      "hours": {
+        "sun": [
+          [
+            630,
+            1140
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            630,
+            1140
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            1140
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            1140
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            1140
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            1140
+          ]
+        ]
+      },
+      "tags": [
+        "南門市場",
+        "飯店主廚",
+        "鑊氣炒飯",
+        "秘製豆干"
+      ],
+      "googleMapsQuery": "國賓炒飯麵 台北市中正區羅斯福路一段8號2樓",
+      "queueTip": {
+        "level": "fast",
+        "label": "現炒出餐快",
+        "tip": "午間號碼牌消化迅速，常伴隨合歡刀削麵分流人潮"
+      }
+    },
+    {
+      "id": "ck-05",
+      "slug": "nanmen-fuzhou-dry-noodles",
+      "name": "南門福州傻瓜乾麵",
+      "enName": "Nanmen Fuzhou Dry Noodles",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "小吃",
+      "cuisine": "福州傻瓜乾麵・紅糟炸排骨",
+      "priceTier": "$",
+      "priceRange": "NT$65–145",
+      "rating": 4.2,
+      "reviewCount": "1,600+",
+      "accentColor": "#9e5236",
+      "archetype": "shopfront",
+      "awningColor": "#ba6c4d",
+      "roofStyle": "cutaway",
+      "widthScale": 0.95,
+      "signShort": "福州傻瓜麵",
+      "signatureDishes": [
+        "招牌傻瓜乾麵",
+        "酥炸紅糟排骨",
+        "福州魚丸蛋包湯"
+      ],
+      "selectionReason": "藏身南昌路一段靜巷的在地老字號，破千則好評見證其烏醋拌麵配紅糟排骨的經典台味魅力。",
+      "description": "就在金峰魯肉飯後方巷弄內，簡單俐落的細白麵條拌上豬油蔥花，上桌後依個人喜好淋入烏醋、辣渣與辣油最對味。必配一塊外酥內嫩的現炸紅糟排骨與爆汁福州魚丸蛋包湯，是在地人百吃不膩的日常麵館。",
+      "address": "台北市中正區南昌路一段59巷32號",
+      "nearestExit": "中正紀念堂站 2 號出口步行 3 分鐘",
+      "phone": "02-2394-8108",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1230
+          ]
+        ],
+        "mon": [
+          [
+            1020,
+            1230
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "福州乾麵",
+        "紅糟排骨",
+        "巷弄老店",
+        "銅板正餐"
+      ],
+      "googleMapsQuery": "南門福州傻瓜乾麵 台北市中正區南昌路一段59巷32號"
+    },
+    {
+      "id": "ck-06",
+      "slug": "one-plus-one-roast-nanmen",
+      "name": "1+1 燒臘（原東門鴨莊南門店）",
+      "enName": "1+1 Cantonese Roast Meats",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "麵飯",
+      "cuisine": "港式燒臘便當・脆皮燒鵝與叉燒",
+      "priceTier": "$",
+      "priceRange": "NT$120–190",
+      "rating": 4.2,
+      "reviewCount": "900+",
+      "accentColor": "#a63b2d",
+      "archetype": "shopfront",
+      "awningColor": "#c45343",
+      "roofStyle": "canopy",
+      "widthScale": 1.0,
+      "signShort": "1+1燒臘",
+      "signatureDishes": [
+        "招牌港式三寶飯",
+        "蜜汁叉燒烤鴨雙拼",
+        "限量脆皮燒鵝飯"
+      ],
+      "selectionReason": "承襲東門鴨莊四十餘年燒臘功力的南昌路二代店，燒鴨皮脆肉嫩、油蔥醬香氣迷人，是周邊上班族便當首選。",
+      "description": "明爐吊掛著油亮焦香的烤鴨、叉燒與油雞，斬切俐落且肉量給得大方。白飯淋上鹹香滷汁與自製蔥油醬，搭配爽口三樣配菜，從經典三寶飯到限量脆皮燒鵝飯都深受中正區公家機關與上班族喜愛。",
+      "address": "台北市中正區南昌路一段40號",
+      "nearestExit": "中正紀念堂站 2 號出口步行 3 分鐘",
+      "phone": "02-2396-6217",
+      "hours": {
+        "sun": [
+          [
+            600,
+            870
+          ],
+          [
+            930,
+            1170
+          ]
+        ],
+        "mon": [
+          [
+            600,
+            870
+          ],
+          [
+            930,
+            1170
+          ]
+        ],
+        "tue": [
+          [
+            600,
+            870
+          ],
+          [
+            930,
+            1170
+          ]
+        ],
+        "wed": [
+          [
+            600,
+            870
+          ],
+          [
+            930,
+            1170
+          ]
+        ],
+        "thu": [
+          [
+            600,
+            870
+          ],
+          [
+            930,
+            1170
+          ]
+        ],
+        "fri": [
+          [
+            600,
+            870
+          ],
+          [
+            930,
+            1170
+          ]
+        ],
+        "sat": [
+          [
+            600,
+            870
+          ],
+          [
+            930,
+            1170
+          ]
+        ]
+      },
+      "tags": [
+        "港式燒臘",
+        "東門老字號",
+        "上班族便當",
+        "脆皮烤鴨"
+      ],
+      "googleMapsQuery": "1+1 燒臘 台北市中正區南昌路一段40號"
+    },
+    {
+      "id": "ck-07",
+      "slug": "laoxiong-beef-noodles",
+      "name": "老熊牛肉麵",
+      "enName": "Lao Xiong Beef Noodles",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "麵飯",
+      "cuisine": "重口味紅燒牛肉麵・半筋半肉",
+      "priceTier": "$$",
+      "priceRange": "NT$170–260",
+      "rating": 4.2,
+      "reviewCount": "1,000+",
+      "accentColor": "#7a3b2e",
+      "archetype": "shopfront",
+      "awningColor": "#965040",
+      "roofStyle": "cutaway",
+      "widthScale": 1.0,
+      "signShort": "老熊牛肉麵",
+      "signatureDishes": [
+        "紅燒半筋半肉牛肉麵",
+        "原汁紅燒牛肉麵",
+        "手工水餃與滷味拼盤"
+      ],
+      "selectionReason": "南海路與南昌路口累積千則好評的牛肉麵老店，以豪邁厚切牛肉塊與濃醇紅燒湯頭擄獲老饕。",
+      "description": "鄰近南門市場與中正紀念堂，一碗熱氣氤氳的紅燒半筋半肉牛肉麵湯頭濃郁不死鹹，牛筋燉煮至軟糯入味、牛腱紮實不柴。可自由挑選寬厚有嚼勁的家常麵或滑順細麵，再切盤豆干海帶就是極致滿足。",
+      "address": "台北市中正區南海路38之2號",
+      "nearestExit": "中正紀念堂站 2 號出口步行 3 分鐘",
+      "phone": "02-2395-7181",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            660,
+            1170
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1170
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1170
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1170
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1170
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1170
+          ]
+        ]
+      },
+      "tags": [
+        "紅燒牛肉麵",
+        "半筋半肉",
+        "家常寬麵",
+        "在地老店"
+      ],
+      "googleMapsQuery": "老熊牛肉麵 台北市中正區南海路38之2號"
+    },
+    {
+      "id": "ck-08",
+      "slug": "fukui-dough-noodles",
+      "name": "福井麵疙瘩",
+      "enName": "Fukui Handmade Dough Noodles",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "麵飯",
+      "cuisine": "手工現煮麵疙瘩・鮮甜海鮮湯頭",
+      "priceTier": "$",
+      "priceRange": "NT$95–150",
+      "rating": 4.4,
+      "reviewCount": "1,100+",
+      "accentColor": "#4c7066",
+      "archetype": "shopfront",
+      "awningColor": "#638a7e",
+      "roofStyle": "cutaway",
+      "widthScale": 0.96,
+      "signShort": "福井麵疙瘩",
+      "signatureDishes": [
+        "招牌海鮮麵疙瘩",
+        "鮮肉蔬菜麵疙瘩",
+        "番茄蛋花麵疙瘩"
+      ],
+      "selectionReason": "寧波西街 Google 4.4★ 高分人氣麵食館，手工厚實麵疙瘩搭配清爽甘甜的大量時蔬與海鮮湯頭。",
+      "description": "乾淨明亮的街角小館，主打手工揉製、口感彈牙有厚度的麵疙瘩。每碗均放入豐富蛤蜊、鮮蝦、花枝與青菜現點現煮，湯頭鮮美無負擔，是寧波西街居民與上班族午晚餐經常回訪的暖胃名單。",
+      "address": "台北市中正區寧波西街87-3號",
+      "nearestExit": "中正紀念堂站 2 號出口步行 6 分鐘",
+      "phone": "02-2351-9136",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "手工麵疙瘩",
+        "海鮮清湯",
+        "清爽正餐",
+        "高分小館"
+      ],
+      "googleMapsQuery": "福井麵疙瘩 台北市中正區寧波西街87-3號"
+    },
+    {
+      "id": "ck-09",
+      "slug": "buffalo-charcoal-steak",
+      "name": "水牛城美式碳烤牛排",
+      "enName": "Buffalo American Charcoal Steak",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "異國料理",
+      "cuisine": "美式碳烤熟成牛排・聚餐肉食天堂",
+      "priceTier": "$$$",
+      "priceRange": "NT$450–850",
+      "rating": 4.4,
+      "reviewCount": "2,100+",
+      "accentColor": "#8f3229",
+      "archetype": "bistro",
+      "awningColor": "#a8443a",
+      "roofStyle": "cutaway",
+      "widthScale": 1.2,
+      "signShort": "水牛城牛排",
+      "signatureDishes": [
+        "美國濕式熟成碳烤沙朗牛排",
+        "碳烤戰斧豬排",
+        "附餐自助咖哩飯與奶油餐包"
+      ],
+      "selectionReason": "杭州南路二段 Google 4.4★ 與逾兩千則評論的美式炭烤牛排館，大份量直火牛排與熱鬧氛圍深受聚餐族喜愛。",
+      "description": "走進充滿美式酒館氣息的空間，空氣中滿是炭火炙烤牛肉香氣。嚴選美國濕式熟成牛肉直火碳烤鎖住肉汁，點餐還附上可無限享用的香濃咖哩飯與飲品，無論單人排餐或多人分享大盎司牛排都過癮。",
+      "address": "台北市中正區杭州南路二段94號",
+      "nearestExit": "中正紀念堂站 3 號出口步行 7 分鐘",
+      "phone": "02-2351-7633",
+      "hours": {
+        "sun": [
+          [
+            690,
+            900
+          ],
+          [
+            1035,
+            1320
+          ]
+        ],
+        "mon": [
+          [
+            1050,
+            1320
+          ]
+        ],
+        "tue": [
+          [
+            1050,
+            1320
+          ]
+        ],
+        "wed": [
+          [
+            1050,
+            1320
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1320
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1350
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            900
+          ],
+          [
+            1035,
+            1350
+          ]
+        ]
+      },
+      "tags": [
+        "美式牛排",
+        "直火碳烤",
+        "大份量聚餐",
+        "高CP值"
+      ],
+      "googleMapsQuery": "水牛城美式碳烤牛排 台北市中正區杭州南路二段94號"
+    },
+    {
+      "id": "ck-10",
+      "slug": "jia-shokudo-nanchang",
+      "name": "家食堂",
+      "enName": "Jia Shokudo Home Kitchen",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "麵飯",
+      "cuisine": "暖心家常定食・養生個人小火鍋",
+      "priceTier": "$$",
+      "priceRange": "NT$260–380",
+      "rating": 4.4,
+      "reviewCount": "700+",
+      "accentColor": "#6b7d5c",
+      "archetype": "bistro",
+      "awningColor": "#849673",
+      "roofStyle": "cutaway",
+      "widthScale": 1.06,
+      "signShort": "家食堂定食",
+      "signatureDishes": [
+        "京醬肉絲定食",
+        "食蔬養生雞肉鍋",
+        "紅燒菲力家常套餐"
+      ],
+      "selectionReason": "隱身南昌路一段二樓的溫馨木質定食餐廳，主打無負擔家常主菜、豐富小菜與不限時舒適空間。",
+      "description": "推開老屋二樓木門彷彿回到自家餐桌，暖黃燈光與溫潤木桌營造出極度放鬆的用餐氣氛。每套定食皆附三樣手做家常配菜、熱湯與飲品，口味清爽不油膩，是中正紀念堂周邊想安靜好好吃頓飯的口袋首選。",
+      "address": "台北市中正區南昌路一段96號2樓",
+      "nearestExit": "中正紀念堂站 2 號出口步行 4 分鐘",
+      "phone": "02-2341-5684",
+      "hours": {
+        "sun": [],
+        "mon": [],
+        "tue": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "家常定食",
+        "養生鍋物",
+        "二樓秘境",
+        "舒服聚餐"
+      ],
+      "googleMapsQuery": "家食堂 台北市中正區南昌路一段96號2樓"
+    },
+    {
+      "id": "ck-11",
+      "slug": "youjian-gyoza-ningbo",
+      "name": "有煎餃子館（寧波館）",
+      "enName": "Youjian Crispy Gyoza House",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "小吃",
+      "cuisine": "日系文青冰花煎餃・創意水餃",
+      "priceTier": "$",
+      "priceRange": "NT$120–210",
+      "rating": 4.3,
+      "reviewCount": "850+",
+      "accentColor": "#b8823c",
+      "archetype": "shopfront",
+      "awningColor": "#d19b54",
+      "roofStyle": "cutaway",
+      "widthScale": 0.98,
+      "signShort": "有煎餃子館",
+      "signatureDishes": [
+        "金黃冰花鮮肉煎餃",
+        "鮮松露百蔬煎餃",
+        "剝皮辣椒雞湯與酸辣湯"
+      ],
+      "selectionReason": "緊鄰捷運 2 號出口的日系文青煎餃專賣店，脆口冰花麵衣與飽滿爆汁內餡兼顧質感與飽足感。",
+      "description": "木質簡約店裝顛覆傳統餃子館印象，每盤現煎上桌的冰花煎餃薄脆焦香、咬下鮮汁四溢。除了經典高麗菜與韭菜豬肉，也推出松露百蔬與鮮蝦等特色口味，搭配溫潤熱湯就是俐落有型的午晚餐。",
+      "address": "台北市中正區寧波西街7號",
+      "nearestExit": "中正紀念堂站 2 號出口步行 2 分鐘",
+      "phone": "02-2391-2120",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1200
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1200
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1200
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1200
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1200
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1200
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1200
+          ]
+        ]
+      },
+      "tags": [
+        "冰花煎餃",
+        "日系文青",
+        "出口即達",
+        "創意內餡"
+      ],
+      "googleMapsQuery": "有煎餃子館 台北市中正區寧波西街7號"
+    },
+    {
+      "id": "ck-12",
+      "slug": "douweihang-tempura-nanchang",
+      "name": "豆味行",
+      "enName": "Douweihang Taiwanese Oden",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "小吃",
+      "cuisine": "古早味手工甜不辣・雞捲與油粿",
+      "priceTier": "$",
+      "priceRange": "NT$75–150",
+      "rating": 4.3,
+      "reviewCount": "1,400+",
+      "accentColor": "#8c6d46",
+      "archetype": "stall",
+      "awningColor": "#a8875d",
+      "roofStyle": "canopy",
+      "widthScale": 0.94,
+      "signShort": "豆味行甜不辣",
+      "signatureDishes": [
+        "招牌綜合甜不辣",
+        "古早味炸雞捲",
+        "油粿配無限柴魚高湯"
+      ],
+      "selectionReason": "南昌路一段逾千則評論的經典老店，被老饕戲稱「被豆花耽誤的甜不辣名店」，魚漿紮實、醬香濃郁。",
+      "description": "走過南昌路總會被一鍋熱氣騰騰的甜不辣吸引。招牌甜不辣條、脆丸、菜頭與油豆腐煮得軟嫩入味，淋上獨門微甜味噌沾醬，吃完再把餘醬沖入自助無限取用的熱柴魚高湯，再配份酥香炸雞捲超滿足。",
+      "address": "台北市中正區南昌路一段64號",
+      "nearestExit": "中正紀念堂站 2 號出口步行 3 分鐘",
+      "phone": "02-2351-8939",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            675,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            675,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            675,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            675,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            675,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "古早味甜不辣",
+        "免費柴魚湯",
+        "在地老店",
+        "銅板小吃"
+      ],
+      "googleMapsQuery": "豆味行 台北市中正區南昌路一段64號"
+    },
+    {
+      "id": "ck-13",
+      "slug": "jinfeng-braised-pork-rice",
+      "name": "金峰魯肉飯",
+      "enName": "Jin Feng Braised Pork Rice",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "小吃",
+      "cuisine": "台北地標級魯肉飯・盅湯宵夜",
+      "priceTier": "$",
+      "priceRange": "NT$65–140",
+      "rating": 4.3,
+      "reviewCount": "14,000+",
+      "accentColor": "#a33c29",
+      "archetype": "shopfront",
+      "awningColor": "#c2513a",
+      "roofStyle": "cutaway",
+      "widthScale": 1.14,
+      "signShort": "金峰魯肉飯",
+      "signatureDishes": [
+        "招牌魯肉飯配醃蘿蔔",
+        "鳳梨苦瓜雞盅湯",
+        "滷鴨蛋與鼎邊趖"
+      ],
+      "selectionReason": "累積逾一萬四千則評論的台北魯肉飯指標，緊鄰南門市場並一路營業至凌晨 01:00，是中正區最具代表性的深夜台味。",
+      "description": "從午間一路熱鬧到凌晨一點的經典地標，手切肥瘦相間的黑金滷肉帶濃郁香菇與膠質香氣，拌著熱米飯與脆口醃蘿蔔令人停不下筷。深夜來一碗魯肉飯配熱騰騰鳳梨苦瓜雞湯，最能撫慰夜歸人心。",
+      "address": "台北市中正區羅斯福路一段10號",
+      "nearestExit": "中正紀念堂站 2 號出口步行 1 分鐘",
+      "phone": "02-2396-0808",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1380
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            660,
+            1500
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1500
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1500
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1500
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1500
+          ]
+        ]
+      },
+      "tags": [
+        "深夜宵夜",
+        "營業至01:00",
+        "台北魯肉飯地標",
+        "盅湯"
+      ],
+      "googleMapsQuery": "金峰魯肉飯 台北市中正區羅斯福路一段10號",
+      "queueTip": {
+        "level": "high",
+        "label": "尖峰易排隊",
+        "tip": "雖常見排隊但翻桌極快，內用通常 5–10 分鐘即可入座"
+      }
+    },
+    {
+      "id": "ck-14",
+      "slug": "dataipei-yonghe-soy-milk",
+      "name": "大台北永和豆漿大王",
+      "enName": "Da Taipei Yonghe Soy Milk",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "宵夜滷味",
+      "cuisine": "跨夜通宵中式熱食・現煎蛋餅與豆漿",
+      "priceTier": "$",
+      "priceRange": "NT$60–130",
+      "rating": 4.0,
+      "reviewCount": "1,500+",
+      "accentColor": "#c4842f",
+      "archetype": "shopfront",
+      "awningColor": "#db9d48",
+      "roofStyle": "canopy",
+      "widthScale": 1.06,
+      "signShort": "大台北豆漿",
+      "signatureDishes": [
+        "豆芽菜培根蛋餅",
+        "蛋包飯糰配熱米漿",
+        "爆汁豬肉餡餅與鹹豆漿"
+      ],
+      "selectionReason": "汀州路一段與南海路口醒目三角窗，從傍晚 18:30 一路營業至隔日 10:30 通宵不打烊，是中正區深夜最可靠的熱食據點。",
+      "description": "每當夜幕低垂便亮起溫暖燈火，現煎酥脆的豆芽菜蛋餅、包入老油條與嫩蛋的飯糰、熱氣蒸騰的鮮肉湯包與濃醇豆米漿一字排開。無論凌晨兩點加班回家或清晨出門，都能立刻吃上一頓熱呼呼中式熱食。",
+      "address": "台北市中正區汀州路一段97號",
+      "nearestExit": "中正紀念堂站 1 號出口步行 9 分鐘",
+      "phone": "02-2305-5788",
+      "hours": {
+        "sun": [
+          [
+            1110,
+            2070
+          ]
+        ],
+        "mon": [
+          [
+            1110,
+            2070
+          ]
+        ],
+        "tue": [
+          [
+            1110,
+            2070
+          ]
+        ],
+        "wed": [
+          [
+            1110,
+            2070
+          ]
+        ],
+        "thu": [
+          [
+            1110,
+            2070
+          ]
+        ],
+        "fri": [
+          [
+            1110,
+            2070
+          ]
+        ],
+        "sat": [
+          [
+            1110,
+            2070
+          ]
+        ]
+      },
+      "tags": [
+        "通宵宵夜",
+        "跨夜營業",
+        "現煎蛋餅",
+        "中式熱食"
+      ],
+      "googleMapsQuery": "大台北永和豆漿大王 台北市中正區汀州路一段97號"
+    },
+    {
+      "id": "ck-15",
+      "slug": "lanji-spicy-hotpot",
+      "name": "藍記麻辣火鍋",
+      "enName": "Lan Ji Spicy Hotpot",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "麵飯",
+      "cuisine": "台北老字號單點麻辣鍋・深夜鍋物",
+      "priceTier": "$$$",
+      "priceRange": "NT$650–1,000",
+      "rating": 4.1,
+      "reviewCount": "2,100+",
+      "accentColor": "#8c2824",
+      "archetype": "bistro",
+      "awningColor": "#a83832",
+      "roofStyle": "cutaway",
+      "widthScale": 1.15,
+      "signShort": "藍記麻辣鍋",
+      "signatureDishes": [
+        "溫潤中藥紅湯鴨血豆腐",
+        "現切大腸頭與牛肚",
+        "手工川丸子與蛋餃"
+      ],
+      "selectionReason": "屹立台北數十年的麻辣鍋傳奇老店，營業至凌晨 02:00，以濃郁溫潤的中藥紅湯與飽滿入味鴨血稱霸深夜鍋物圈。",
+      "description": "金山南路一段上的深夜麻辣鍋指標，不接受訂位卻總在深夜仍高朋滿座。獨特川味中藥湯頭香辣而不嗆喉，大塊滑嫩鴨血、吸汁板豆腐與手工川丸子涮起來極為過癮，是老饕寒夜續攤首選。",
+      "address": "台北市中正區金山南路一段19號",
+      "nearestExit": "中正紀念堂站 5 號出口步行 11 分鐘",
+      "phone": "02-2322-4523",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            1050,
+            1560
+          ]
+        ],
+        "tue": [
+          [
+            1050,
+            1560
+          ]
+        ],
+        "wed": [
+          [
+            1050,
+            1560
+          ]
+        ],
+        "thu": [
+          [
+            1050,
+            1560
+          ]
+        ],
+        "fri": [
+          [
+            1050,
+            1560
+          ]
+        ],
+        "sat": [
+          [
+            1050,
+            1560
+          ]
+        ]
+      },
+      "tags": [
+        "深夜麻辣鍋",
+        "營業至02:00",
+        "傳奇老店",
+        "現場候位"
+      ],
+      "googleMapsQuery": "藍記麻辣火鍋 台北市中正區金山南路一段19號",
+      "queueTip": {
+        "level": "high",
+        "label": "現場候位",
+        "tip": "不接受電話訂位且須全員到齊入座，深夜 23:00 後較易直接入座"
+      }
+    },
+    {
+      "id": "ck-16",
+      "slug": "xiajiucai-izakaya",
+      "name": "下酒菜串燒居酒屋",
+      "enName": "Xiajiucai Yakitori Izakaya",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "異國料理",
+      "cuisine": "日式老宅炭火串燒・深夜食堂",
+      "priceTier": "$$$",
+      "priceRange": "NT$500–850",
+      "rating": 4.5,
+      "reviewCount": "750+",
+      "accentColor": "#404d66",
+      "archetype": "bistro",
+      "awningColor": "#546582",
+      "roofStyle": "cutaway",
+      "widthScale": 1.04,
+      "signShort": "下酒菜居酒",
+      "signatureDishes": [
+        "蔥鹽雞腿肉串",
+        "明太子雞肉丸",
+        "酒蒸蛤蜊與鹽烤酪梨豬肉捲"
+      ],
+      "selectionReason": "Google 4.5★ 高分溫馨日式串燒居酒屋，營業至凌晨 01:00，氛圍宛如東京巷弄深夜食堂。",
+      "description": "鄰近中正紀念堂東側與金山南路，木質吧台與暖色燈籠營造出自在微醺的夜色氛圍。師傅精準掌控炭火火候，現烤蔥鹽雞腿串、明太子雞肉丸與酒蒸蛤蜊道道下酒又飽足，是下班深夜小酌覓食的療癒去處。",
+      "address": "台北市中正區金山南路一段81-1號",
+      "nearestExit": "中正紀念堂站 5 號出口步行 9 分鐘",
+      "phone": "02-3322-5557",
+      "hours": {
+        "sun": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "wed": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "thu": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "fri": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "sat": [
+          [
+            1080,
+            1500
+          ]
+        ]
+      },
+      "tags": [
+        "日式居酒屋",
+        "營業至01:00",
+        "炭火串燒",
+        "深夜食堂"
+      ],
+      "googleMapsQuery": "下酒菜串燒居酒屋 台北市中正區金山南路一段81-1號"
+    },
+    {
+      "id": "ck-17",
+      "slug": "daka-seafood-roosevelt",
+      "name": "打咔生猛活海鮮",
+      "enName": "Da Ka Live Seafood & Stir-Fry",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "宵夜滷味",
+      "cuisine": "台式熱炒・生猛海鮮・宵夜聚餐",
+      "priceTier": "$$",
+      "priceRange": "NT$350–650",
+      "rating": 4.3,
+      "reviewCount": "1,400+",
+      "accentColor": "#c9402e",
+      "awningColor": "#9e2e20",
+      "archetype": "bistro",
+      "roofStyle": "cutaway",
+      "widthScale": 1.15,
+      "signShort": "打咔熱炒",
+      "signatureDishes": [
+        "金沙軟絲",
+        "蔥爆牛肉",
+        "三杯中卷"
+      ],
+      "selectionReason": "中正紀念堂站 3 號出口對面超高人氣台式熱炒，營業至凌晨 02:00，鍋氣十足、白飯吃到飽，是羅斯福路一段深夜聚餐首選。",
+      "description": "座落於羅斯福路一段與南昌路交界、南門市場斜對面的熱鬧台式熱炒店，現撈海鮮與百元快炒選擇豐富，從下班聚餐一路熱鬧到凌晨兩點。",
+      "address": "台北市中正區羅斯福路一段43號",
+      "nearestExit": "中正紀念堂站 3 號出口步行 2 分鐘",
+      "phone": "02-3322-5589",
+      "hours": {
+        "sun": [
+          [
+            960,
+            1560
+          ]
+        ],
+        "mon": [
+          [
+            960,
+            1560
+          ]
+        ],
+        "tue": [
+          [
+            960,
+            1560
+          ]
+        ],
+        "wed": [
+          [
+            960,
+            1560
+          ]
+        ],
+        "thu": [
+          [
+            960,
+            1560
+          ]
+        ],
+        "fri": [
+          [
+            960,
+            1560
+          ]
+        ],
+        "sat": [
+          [
+            960,
+            1560
+          ]
+        ]
+      },
+      "tags": [
+        "台式熱炒",
+        "深夜宵夜",
+        "凌晨兩點",
+        "聚餐小酌",
+        "南門市場周邊"
+      ],
+      "googleMapsQuery": "打咔生猛活海鮮 羅斯福路一段43號",
+      "queueTip": {
+        "level": "high",
+        "label": "晚間熱門",
+        "tip": "週五六晚間與宵夜時段桌位搶手，四人以上建議先電話訂位。"
+      }
+    },
+    {
+      "id": "ck-18",
+      "slug": "nanjichang-24h-heibaiqie",
+      "name": "南機場24小時黑白切",
+      "enName": "Nanjichang 24H Noodles & Pork Offal",
+      "phase": 1,
+      "zoneId": "cksm",
+      "category": "宵夜滷味",
+      "cuisine": "24H古早味乾麵・銅板黑白切",
+      "priceTier": "$",
+      "priceRange": "NT$50–120",
+      "rating": 4.2,
+      "reviewCount": "2,400+",
+      "accentColor": "#b85d3b",
+      "archetype": "stall",
+      "awningColor": "#d17a54",
+      "roofStyle": "canopy",
+      "widthScale": 0.96,
+      "signShort": "24H黑白切",
+      "signatureDishes": [
+        "古早味乾意麵與米粉湯",
+        "嘴邊肉與大腸頭黑白切",
+        "豬皮與脆管切盤"
+      ],
+      "selectionReason": "中正區南機場傳奇級 24 小時不打烊銅板麵攤，逾兩千則評論盛讚其台北物價奇蹟與全年無休深夜美味。",
+      "description": "沿南海路散步或騎車即達的 24 小時深夜傳奇，無論凌晨幾點爐火始終沸騰。一碗古早味油蔥乾麵搭配鮮嫩無腥味的嘴邊肉、脆管、大腸黑白切，沾上蒜蓉醬油膏，百元內即可在中正區深夜大快朵頤。",
+      "address": "台北市中正區中華路二段311巷28號",
+      "nearestExit": "中正紀念堂站 1 號出口騎車 4 分鐘",
+      "phone": "02-2305-0700",
+      "hours": {
+        "sun": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "mon": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "tue": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            0,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "24小時營業",
+        "銅板黑白切",
+        "深夜麵攤",
+        "全年無休"
+      ],
+      "googleMapsQuery": "24小時黑白切 台北市中正區中華路二段311巷28號"
+    },
     {
       "id": "gt-01",
       "slug": "tongan-st-vermicelli",
@@ -1159,6 +2707,513 @@
         "兩千則好評"
       ],
       "googleMapsQuery": "泰和樓 台北市大安區杭州南路二段61-20號"
+    },
+    {
+      "id": "gt-13",
+      "slug": "zhanan-bistro-guting",
+      "name": "渣男 Taiwan Bistro《古亭四渣》",
+      "enName": "Zha Nan Taiwan Bistro (Guting)",
+      "phase": 1,
+      "zoneId": "guting",
+      "category": "宵夜滷味",
+      "cuisine": "台式文青滷味・乾拌麵・深夜餐酒食堂",
+      "priceTier": "$$",
+      "priceRange": "NT$250–480",
+      "rating": 4.4,
+      "reviewCount": "1,600+",
+      "accentColor": "#8c3b2f",
+      "archetype": "bistro",
+      "awningColor": "#a84e3f",
+      "roofStyle": "cutaway",
+      "widthScale": 1.08,
+      "signShort": "渣男古亭四渣",
+      "signatureDishes": [
+        "招牌滷味大拼盤（牛肚・牛筋・豆干）",
+        "麻辣拌麵與銷魂乾麵",
+        "酥炸黑輪片佐台味特調"
+      ],
+      "selectionReason": "古亭站人氣最高的台式深夜滷味餐酒館，每日營業至凌晨 01:30，把庶民滷味與麵食端進復古霓虹空間。",
+      "description": "座落和平西路一段的台式深夜小酒館，以溫潤木作與復古磚牆營造微醺自在的宵夜氛圍。老滷汁慢燉入味的牛腱、鴨翅與滷大腸香氣四溢，配上一碗熱呼呼的麻辣乾拌麵與台灣精釀啤酒，是上班族下班續攤到凌晨一點半的首選。",
+      "address": "台北市中正區和平西路一段62號1樓",
+      "nearestExit": "古亭站 8 號出口步行 3 分鐘",
+      "phone": "02-2365-3353",
+      "hours": {
+        "sun": [
+          [
+            1050,
+            1530
+          ]
+        ],
+        "mon": [
+          [
+            1050,
+            1530
+          ]
+        ],
+        "tue": [
+          [
+            1050,
+            1530
+          ]
+        ],
+        "wed": [
+          [
+            1050,
+            1530
+          ]
+        ],
+        "thu": [
+          [
+            1050,
+            1530
+          ]
+        ],
+        "fri": [
+          [
+            1050,
+            1530
+          ]
+        ],
+        "sat": [
+          [
+            1050,
+            1530
+          ]
+        ]
+      },
+      "tags": [
+        "營業至01:30",
+        "台式滷味",
+        "深夜食堂",
+        "微醺小酌"
+      ],
+      "googleMapsQuery": "渣男 Taiwan Bistro 古亭四渣 台北市中正區和平西路一段62號1樓",
+      "queueTip": {
+        "level": "high",
+        "label": "週末易客滿",
+        "tip": "週五六 21:00 後常滿座，建議提前線上訂位，餐點最後加點至 00:30"
+      }
+    },
+    {
+      "id": "gt-14",
+      "slug": "wagyushabu-roosevelt-guting",
+      "name": "和牛涮 日式鍋物放題（台北羅斯福店）",
+      "enName": "Wagyu Shabu Hotpot Buffet (Roosevelt)",
+      "phase": 1,
+      "zoneId": "guting",
+      "category": "麵飯",
+      "cuisine": "日式和牛涮涮鍋吃到飽・炙燒和牛壽司・和牛黑咖哩",
+      "priceTier": "$$$",
+      "priceRange": "NT$500–850",
+      "rating": 4.5,
+      "reviewCount": "4,500+",
+      "accentColor": "#9e332c",
+      "archetype": "bistro",
+      "awningColor": "#b8443b",
+      "roofStyle": "gable",
+      "widthScale": 1.18,
+      "signShort": "和牛涮鍋物",
+      "signatureDishes": [
+        "極上和牛霜降與雪花吃到飽",
+        "現點炙燒和牛壽司",
+        "極上和牛黑咖哩飯與鯛魚燒"
+      ],
+      "selectionReason": "王品旗下高口碑和牛鍋物吃到飽，逾四千五百則高分好評，週五六更一路營業至凌晨 01:30，滿足深夜大口吃肉的渴望。",
+      "description": "緊鄰古亭站六號出口的寬敞日式鍋物放題，主打油花細緻的美國極上和牛無限續盤，搭配鮮熬干貝昆布與九州蒜味味噌雙湯底。自助吧提供和牛黑咖哩飯、新鮮野菜與現做鯛魚燒霜淇淋，平日營業至 23:30、週末跨夜至 01:30。",
+      "address": "台北市大安區羅斯福路二段27號",
+      "nearestExit": "古亭站 6 號出口步行 2 分鐘",
+      "phone": "02-2391-0269",
+      "hours": {
+        "sun": [
+          [
+            690,
+            1410
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            1410
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            1410
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            1410
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            1410
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            1530
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1530
+          ]
+        ]
+      },
+      "tags": [
+        "週末至01:30",
+        "和牛吃到飽",
+        "深夜鍋物",
+        "炙燒壽司"
+      ],
+      "googleMapsQuery": "和牛涮 日式鍋物放題 台北羅斯福店 台北市大安區羅斯福路二段27號",
+      "queueTip": {
+        "level": "high",
+        "label": "宵夜熱門",
+        "tip": "週末 21:30 後的宵夜場也常客滿，建議提前透過 inline 訂位"
+      }
+    },
+    {
+      "id": "gt-15",
+      "slug": "chaojipai-tingzhou-guting",
+      "name": "潮雞派鹹酥雞專門店（中正汀州店）",
+      "enName": "Chao Ji Pai Taiwanese Fried Chicken",
+      "phase": 1,
+      "zoneId": "guting",
+      "category": "宵夜滷味",
+      "cuisine": "脫油無骨鹹酥雞・獨家醃苦瓜・深夜炸物",
+      "priceTier": "$",
+      "priceRange": "NT$80–220",
+      "rating": 4.5,
+      "reviewCount": "450+",
+      "accentColor": "#c97a2b",
+      "archetype": "stall",
+      "awningColor": "#de9240",
+      "roofStyle": "canopy",
+      "widthScale": 0.94,
+      "signShort": "潮雞派炸物",
+      "signatureDishes": [
+        "招牌脫油無骨鹹酥雞",
+        "爽口涼拌醃苦瓜配蒜碎",
+        "酥炸魷魚腳與手工甜不辣"
+      ],
+      "selectionReason": "汀州路二段少數營業至凌晨 01:00 的高評價炸物專賣店，以俐落脫油工序與特色醃苦瓜配菜成為古亭夜貓族私藏口袋名單。",
+      "description": "位於汀州路二段的文青感鹹酥雞專門店，堅持每日換油並以高速脫油機甩去多餘油脂，外皮酥脆卻爽口不膩。點餐可自由搭配生蒜碎、洋蔥與招牌酸甜醃苦瓜解膩，週二至週日一路賣到凌晨一點，是古亭住戶深夜解饞的心頭好。",
+      "address": "台北市中正區汀州路二段82號",
+      "nearestExit": "古亭站 8 號出口步行 6 分鐘",
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "wed": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "thu": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "fri": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "sat": [
+          [
+            1020,
+            1500
+          ]
+        ]
+      },
+      "tags": [
+        "營業至01:00",
+        "脫油鹹酥雞",
+        "獨家醃苦瓜",
+        "古亭宵夜"
+      ],
+      "googleMapsQuery": "潮雞派鹹酥雞專門店 台北市中正區汀州路二段82號",
+      "queueTip": {
+        "level": "fast",
+        "label": "現點現炸",
+        "tip": "22:00–23:30 宵夜尖峰約等 10–15 分鐘，可先加官方 LINE 預訂自取"
+      }
+    },
+    {
+      "id": "gt-16",
+      "slug": "jiaotangfeng-tongan-guting",
+      "name": "焦糖楓串燒（古亭同安店）",
+      "enName": "Jiao Tang Feng Herbal Skewers (Guting)",
+      "phase": 1,
+      "zoneId": "guting",
+      "category": "宵夜滷味",
+      "cuisine": "漢方無煙炭烤串燒・日式甘口醬汁・宵夜烤物",
+      "priceTier": "$",
+      "priceRange": "NT$120–300",
+      "rating": 4.4,
+      "reviewCount": "650+",
+      "accentColor": "#b84f2c",
+      "archetype": "stall",
+      "awningColor": "#d1653f",
+      "roofStyle": "canopy",
+      "widthScale": 0.96,
+      "signShort": "焦糖楓串燒",
+      "signatureDishes": [
+        "漢方無煙烤雞腿排與雞皮",
+        "蔥肉捲與培根番茄串",
+        "炭烤甜不辣與杏鮑菇"
+      ],
+      "selectionReason": "同安街巷口營業至凌晨 00:30 的人氣無煙串燒店，堅持全程現烤不油炸，以獨特漢方甘甜撒粉擄獲古亭宵夜族群。",
+      "description": "鄰近古亭站二號出口的同安街串燒專門店，以紅外線無煙烤爐現點現烤，鎖住肉串多汁口感。刷上淡雅回甘的日式醬汁再撒上十多種中藥材調配的漢方烤肉粉，鹹甜交織越吃越涮嘴，無論外帶配劇或宵夜加菜都恰到好處。",
+      "address": "台北市中正區同安街38號",
+      "nearestExit": "古亭站 2 號出口步行 3 分鐘",
+      "phone": "0966-782-518",
+      "hours": {
+        "sun": [
+          [
+            930,
+            1470
+          ]
+        ],
+        "mon": [
+          [
+            990,
+            1470
+          ]
+        ],
+        "tue": [
+          [
+            990,
+            1470
+          ]
+        ],
+        "wed": [
+          [
+            990,
+            1470
+          ]
+        ],
+        "thu": [
+          [
+            990,
+            1470
+          ]
+        ],
+        "fri": [
+          [
+            930,
+            1470
+          ]
+        ],
+        "sat": [
+          [
+            930,
+            1470
+          ]
+        ]
+      },
+      "tags": [
+        "營業至00:30",
+        "無煙現烤",
+        "漢方串燒",
+        "銅板宵夜"
+      ],
+      "googleMapsQuery": "焦糖楓串燒 古亭同安店 台北市中正區同安街38號",
+      "queueTip": {
+        "level": "fast",
+        "label": "可線上預訂",
+        "tip": "現烤約需 10–15 分鐘，建議先以 iCHEF 線上點餐免現場久候"
+      }
+    },
+    {
+      "id": "gt-17",
+      "slug": "sugar-man-cafe-guting",
+      "name": "Sugar Man Cafe（深夜水餃食堂）",
+      "enName": "Sugar Man Late-Night Cafe & Dumplings",
+      "phase": 1,
+      "zoneId": "guting",
+      "category": "小吃",
+      "cuisine": "凌晨四點手工水餃・日式炒麵・昭和老宅深夜食堂",
+      "priceTier": "$$",
+      "priceRange": "NT$150–320",
+      "rating": 4.3,
+      "reviewCount": "1,400+",
+      "accentColor": "#6e4e37",
+      "archetype": "shopfront",
+      "awningColor": "#876348",
+      "roofStyle": "cutaway",
+      "widthScale": 1.04,
+      "signShort": "SugarMan深夜",
+      "signatureDishes": [
+        "手工高麗菜豬肉水餃佐靈魂辣醬",
+        "深夜熱炒日式炒麵",
+        "招牌厚片吐司與冰釀咖啡"
+      ],
+      "selectionReason": "和平東路一段屹立多年的傳奇凌晨四點深夜據點，不限時且端得出熱騰騰手工水餃與日式炒麵，是台北夜貓子最安心的避風港。",
+      "description": "藏身和平東路一段巷口的昭和復古風深夜咖啡食堂，店內滿牆漫畫、昏黃燈光與不限時座位總在半夜座無虛席。最為老饕津津樂道的不是甜點，而是凌晨兩三點依然熱氣騰騰的手工水餃配特製辣醬與日式炒麵，暖胃又撫慰熬夜靈魂。",
+      "address": "台北市大安區和平東路一段87-1號",
+      "nearestExit": "古亭站 5 號出口步行 4 分鐘",
+      "phone": "02-2396-9980",
+      "hours": {
+        "sun": [
+          [
+            840,
+            1680
+          ]
+        ],
+        "mon": [
+          [
+            840,
+            1680
+          ]
+        ],
+        "tue": [
+          [
+            840,
+            1680
+          ]
+        ],
+        "wed": [
+          [
+            840,
+            1680
+          ]
+        ],
+        "thu": [
+          [
+            840,
+            1680
+          ]
+        ],
+        "fri": [
+          [
+            840,
+            1680
+          ]
+        ],
+        "sat": [
+          [
+            840,
+            1680
+          ]
+        ]
+      },
+      "tags": [
+        "營業至04:00",
+        "深夜手工水餃",
+        "日式炒麵",
+        "不限時老宅"
+      ],
+      "googleMapsQuery": "Sugar Man Cafe 台北市大安區和平東路一段87-1號",
+      "queueTip": {
+        "level": "fast",
+        "label": "深夜不限時",
+        "tip": "凌晨 00:00 後仍有穩定人潮但多半有位，水餃與炒麵供應至打烊前"
+      }
+    },
+    {
+      "id": "gt-18",
+      "slug": "dark-corner-cafe-guting",
+      "name": "暗角咖啡（深夜水餃食堂）",
+      "enName": "Dark Corner Late-Night Cafe",
+      "phase": 1,
+      "zoneId": "guting",
+      "category": "宵夜滷味",
+      "cuisine": "深夜食堂・水餃・貓飯",
+      "priceTier": "$$",
+      "priceRange": "NT$180–320",
+      "rating": 4.4,
+      "reviewCount": "1,100+",
+      "accentColor": "#3d4c5c",
+      "awningColor": "#28333e",
+      "archetype": "bistro",
+      "roofStyle": "cutaway",
+      "widthScale": 1.0,
+      "signShort": "暗角深夜",
+      "signatureDishes": [
+        "手工水餃",
+        "柴魚醬油貓飯",
+        "黑糖拿鐵"
+      ],
+      "selectionReason": "古亭站廈門街口營業至凌晨 04:00 的人氣深夜食堂咖啡館，半夜吃得到熱騰騰手工水餃與柴魚貓飯，夜貓族避風港。",
+      "description": "靜靜亮燈在廈門街口的沉穩工業風深夜據點，每日營業至凌晨四點，提供不限時座位與暖胃水餃、貓飯與各式飲品，陪伴古亭夜歸人度過每個午夜。",
+      "address": "台北市中正區廈門街1號",
+      "nearestExit": "古亭站 9 號出口步行 6 分鐘",
+      "phone": "02-2351-9907",
+      "hours": {
+        "sun": [
+          [
+            840,
+            1680
+          ]
+        ],
+        "mon": [
+          [
+            840,
+            1680
+          ]
+        ],
+        "tue": [
+          [
+            1080,
+            1680
+          ]
+        ],
+        "wed": [
+          [
+            1080,
+            1680
+          ]
+        ],
+        "thu": [
+          [
+            1080,
+            1680
+          ]
+        ],
+        "fri": [
+          [
+            840,
+            1680
+          ]
+        ],
+        "sat": [
+          [
+            840,
+            1680
+          ]
+        ]
+      },
+      "tags": [
+        "深夜食堂",
+        "營業至凌晨四點",
+        "水餃宵夜",
+        "古亭宵夜",
+        "夜貓首選"
+      ],
+      "googleMapsQuery": "暗角咖啡 台北市中正區廈門街1號"
     },
     {
       "id": "tp-01",
@@ -2326,6 +4381,526 @@
       "googleMapsQuery": "貳樓餐廳 師大店 台北市大安區師大路24號"
     },
     {
+      "id": "tp-13",
+      "slug": "yonghe-soymilk-roosevelt-240",
+      "name": "永和豆漿（羅斯福路三段240巷店）",
+      "enName": "Yonghe Soy Milk (Taipower 24H)",
+      "phase": 1,
+      "zoneId": "taipower",
+      "category": "小吃",
+      "cuisine": "24 小時傳統豆漿・燒餅油條・手工小籠湯包",
+      "priceTier": "$",
+      "priceRange": "NT$60–150",
+      "rating": 4.1,
+      "reviewCount": "950+",
+      "accentColor": "#c28538",
+      "archetype": "shopfront",
+      "awningColor": "#d99c4e",
+      "roofStyle": "cutaway",
+      "widthScale": 1.0,
+      "signShort": "永和豆漿24H",
+      "signatureDishes": [
+        "酥脆燒餅油條配溫熱濃豆漿",
+        "現蒸手工小籠湯包",
+        "起司蛋餅與古早味紫米飯糰"
+      ],
+      "selectionReason": "緊鄰台電大樓站一號出口的 24 小時傳統豆漿宵夜熱食站，無論凌晨兩點趕報告或清晨早起，永遠有熱騰騰的燒餅蛋餅與豆漿。",
+      "description": "藏身羅斯福路三段 240 巷的經典 24 小時永和豆漿，是台電大樓與師大、公館交界夜貓族的深夜糧倉。現煎金黃蛋餅、飽滿飯糰、熱騰騰手工湯包與帶點豆香的溫熱豆漿全天候供應，銅板價就能吃得暖心又飽足。",
+      "address": "台北市中正區羅斯福路三段240巷11號1樓",
+      "nearestExit": "台電大樓站 1 號出口步行 2 分鐘",
+      "phone": "02-2364-3733",
+      "hours": {
+        "sun": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "mon": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "tue": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            0,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "24小時營業",
+        "永和豆漿",
+        "燒餅蛋餅",
+        "銅板宵夜"
+      ],
+      "googleMapsQuery": "永和豆漿 台北市中正區羅斯福路三段240巷11號1樓",
+      "queueTip": {
+        "level": "fast",
+        "label": "全天候現做",
+        "tip": "凌晨 00:00–03:00 學生與夜班族多，現煎出餐快速無須久候"
+      }
+    },
+    {
+      "id": "tp-14",
+      "slug": "late-night-eatery-tingzhou",
+      "name": "深夜未歸（公館汀州店）",
+      "enName": "Late Night Eatery (Tingzhou 24H)",
+      "phase": 1,
+      "zoneId": "taipower",
+      "category": "小吃",
+      "cuisine": "24 小時宵夜早午餐・炒泡麵・脆皮蛋餅・厚片吐司",
+      "priceTier": "$",
+      "priceRange": "NT$75–180",
+      "rating": 4.2,
+      "reviewCount": "700+",
+      "accentColor": "#4f627a",
+      "archetype": "shopfront",
+      "awningColor": "#667c96",
+      "roofStyle": "cutaway",
+      "widthScale": 1.0,
+      "signShort": "深夜未歸24H",
+      "signatureDishes": [
+        "邪惡起司豬排炒泡麵",
+        "酥脆蔥抓餅與薯餅起司蛋餅",
+        "花生醬培根吐司與鮮奶茶"
+      ],
+      "selectionReason": "汀州路三段 24 小時全天候營業的學生系宵夜餐館，把台式早餐的蛋餅、吐司與炒泡麵帶進凌晨三點，是熬夜趕作業的救星。",
+      "description": "介於台電大樓與公館之間的 24 小時全時段宵夜早午餐店，店名直接說出夜貓族的心聲。凌晨兩三點想吃香氣撲鼻的沙茶炒泡麵、牽絲薯餅起司蛋餅或是夾滿嫩蛋的吐司都能現點現做，份量實在且價格親民。",
+      "address": "台北市中正區汀州路三段125號",
+      "nearestExit": "台電大樓站 1 號出口步行 6 分鐘",
+      "phone": "02-2368-7257",
+      "hours": {
+        "sun": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "mon": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "tue": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            0,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "24小時營業",
+        "炒泡麵",
+        "宵夜蛋餅",
+        "學生最愛"
+      ],
+      "googleMapsQuery": "深夜未歸 台北市中正區汀州路三段125號",
+      "queueTip": {
+        "level": "fast",
+        "label": "24H不打烊",
+        "tip": "凌晨時段外送單量較多，內用點餐約 8–12 分鐘上桌"
+      }
+    },
+    {
+      "id": "tp-15",
+      "slug": "he-washoku-sake-ntnu",
+      "name": "禾｜和食・酒",
+      "enName": "He Washoku & Sake Izakaya",
+      "phase": 1,
+      "zoneId": "taipower",
+      "category": "異國料理",
+      "cuisine": "師大靜巷質感居酒屋・板前刺身・果香味噌燉牛舌",
+      "priceTier": "$$$",
+      "priceRange": "NT$550–950",
+      "rating": 4.7,
+      "reviewCount": "450+",
+      "accentColor": "#4e5d4c",
+      "archetype": "bistro",
+      "awningColor": "#667863",
+      "roofStyle": "gable",
+      "widthScale": 1.1,
+      "signShort": "禾和食酒",
+      "signatureDishes": [
+        "果香味噌慢燉軟嫩牛舌",
+        "季節板前綜合生魚片盛合",
+        "直火炭烤雞肉串與鮭魚卵釜飯"
+      ],
+      "selectionReason": "藏身師大本部對面和平東路靜巷的高分日式和食居酒屋，週五六營業至午夜 00:00，以細膩私廚手藝端出驚豔燉牛舌與釜飯。",
+      "description": "位於和平東路一段 141 巷的溫潤木質居酒屋，由擁有日法料理背景的團隊掌杓。招牌果香味噌燉牛舌入口即化，搭配鮮度極佳的板前刺身、炙燒串燒與熱騰騰日式釜飯，為師大周邊帶來一處安靜優雅的深夜大人味食堂。",
+      "address": "台北市大安區和平東路一段141巷7之2號1樓",
+      "nearestExit": "古亭站 5 號出口步行 7 分鐘（師大本部步行 3 分鐘）",
+      "phone": "02-2391-9729",
+      "hours": {
+        "sun": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "mon": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "tue": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "wed": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "thu": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "fri": [
+          [
+            1020,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            1020,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "週末至00:00",
+        "質感居酒屋",
+        "味噌燉牛舌",
+        "師大靜巷"
+      ],
+      "googleMapsQuery": "禾 和食 酒 台北市大安區和平東路一段141巷7之2號1樓",
+      "queueTip": {
+        "level": "high",
+        "label": "板前席次有限",
+        "tip": "週五六晚間與宵夜場建議提前透過 inline 訂位"
+      }
+    },
+    {
+      "id": "tp-16",
+      "slug": "rebirth-cafe-wenzhou",
+      "name": "Rebirth Cafe & Restaurant",
+      "enName": "Rebirth Late-Night Private Kitchen",
+      "phase": 1,
+      "zoneId": "taipower",
+      "category": "異國料理",
+      "cuisine": "溫州街黑板私廚家常菜・凌晨兩點深夜食堂・微醺小酌",
+      "priceTier": "$$",
+      "priceRange": "NT$280–520",
+      "rating": 4.4,
+      "reviewCount": "1,100+",
+      "accentColor": "#59483b",
+      "archetype": "bistro",
+      "awningColor": "#735f4f",
+      "roofStyle": "cutaway",
+      "widthScale": 1.06,
+      "signShort": "Rebirth食堂",
+      "signatureDishes": [
+        "每日黑板限定私廚手路主餐",
+        "慢燉香料牛肉飯與紅酒燉肉",
+        "深夜限定手作甜點與特調"
+      ],
+      "selectionReason": "溫州街傳奇解憂深夜食堂，每日營業至凌晨 02:00，傍晚起依當日採買食材寫在黑板上的無固定私廚料理深受台大、師大老饕推崇。",
+      "description": "隱身溫州街 48 巷內的個性老宅餐館，推開門是溫暖微暗的木質空間與滿屋飯菜香。沒有制式菜單，晚間六點後所有現做創意家常菜與主食全寫在牆面黑板上，從燉肉飯、煎烤海鮮到下酒小菜皆極具水準，陪伴無數台北夜貓度過凌晨時光。",
+      "address": "台北市大安區溫州街48巷2號",
+      "nearestExit": "台電大樓站 2 號出口步行 5 分鐘",
+      "phone": "02-2366-0985",
+      "hours": {
+        "sun": [
+          [
+            840,
+            1560
+          ]
+        ],
+        "mon": [
+          [
+            840,
+            1560
+          ]
+        ],
+        "tue": [
+          [
+            840,
+            1560
+          ]
+        ],
+        "wed": [
+          [
+            840,
+            1560
+          ]
+        ],
+        "thu": [
+          [
+            840,
+            1560
+          ]
+        ],
+        "fri": [
+          [
+            840,
+            1560
+          ]
+        ],
+        "sat": [
+          [
+            840,
+            1560
+          ]
+        ]
+      },
+      "tags": [
+        "營業至02:00",
+        "黑板無菜單",
+        "溫州街深夜食堂",
+        "私廚家常菜"
+      ],
+      "googleMapsQuery": "Rebirth Cafe Restaurant 台北市大安區溫州街48巷2號",
+      "queueTip": {
+        "level": "high",
+        "label": "晚間熱食人氣高",
+        "tip": "黑板私廚主餐約 18:00 後供應，熱門菜色深夜可能完售，建議早點卡位"
+      }
+    },
+    {
+      "id": "tp-17",
+      "slug": "little-island-cafe-bar-shida",
+      "name": "小島 Little Island CAFE & BAR",
+      "enName": "Little Island Cafe & Bar",
+      "phase": 1,
+      "zoneId": "taipower",
+      "category": "異國料理",
+      "cuisine": "捷運出口深夜餐酒館・熟成咖哩・義麵與下酒炸物",
+      "priceTier": "$$",
+      "priceRange": "NT$240–450",
+      "rating": 4.6,
+      "reviewCount": "400+",
+      "accentColor": "#3d6b68",
+      "archetype": "bistro",
+      "awningColor": "#528582",
+      "roofStyle": "cutaway",
+      "widthScale": 1.04,
+      "signShort": "小島餐酒館",
+      "signatureDishes": [
+        "慢熬香料熟成咖哩飯",
+        "松露奶油野菇義大利麵",
+        "蒜香炸雞翅與精釀啤酒"
+      ],
+      "selectionReason": "台電大樓站 4 號出口旁步行 1 分鐘的質感深夜餐酒館，平日營業至凌晨 01:00、週五六至 02:00，輕鬆吃飽又能自在小酌。",
+      "description": "緊鄰台電大樓站四號出口的都市小綠洲，白天是明亮咖啡廳，入夜後搖身一變為暖光微醺的深夜餐酒食堂。餐點從濃郁香料咖哩飯、義式麵食到現炸下酒小點一應俱全，不收過高門檻即可享受自在放鬆的凌晨餐酒時光。",
+      "address": "台北市中正區師大路132號",
+      "nearestExit": "台電大樓站 4 號出口步行 1 分鐘",
+      "phone": "02-2367-5540",
+      "hours": {
+        "sun": [
+          [
+            600,
+            1500
+          ]
+        ],
+        "mon": [
+          [
+            1050,
+            1500
+          ]
+        ],
+        "tue": [
+          [
+            1050,
+            1500
+          ]
+        ],
+        "wed": [
+          [
+            600,
+            1500
+          ]
+        ],
+        "thu": [
+          [
+            600,
+            1500
+          ]
+        ],
+        "fri": [
+          [
+            600,
+            960
+          ],
+          [
+            1080,
+            1560
+          ]
+        ],
+        "sat": [
+          [
+            600,
+            1560
+          ]
+        ]
+      },
+      "tags": [
+        "營業至02:00",
+        "出站1分鐘",
+        "深夜咖哩",
+        "輕鬆餐酒館"
+      ],
+      "googleMapsQuery": "小島 Little Island CAFE & BAR 台北市中正區師大路132號",
+      "queueTip": {
+        "level": "fast",
+        "label": "氛圍放鬆",
+        "tip": "週五六 22:00 後較熱鬧，多人聚餐建議先致電預約"
+      }
+    },
+    {
+      "id": "tp-18",
+      "slug": "long-fried-chicken-shida",
+      "name": "龍鹽酥雞（台北師大店）",
+      "enName": "Long Taiwanese Fried Chicken (Shida)",
+      "phase": 1,
+      "zoneId": "taipower",
+      "category": "宵夜滷味",
+      "cuisine": "凌晨兩點無骨鹽酥雞・香酥雞排・蒜香炸物",
+      "priceTier": "$",
+      "priceRange": "NT$80–200",
+      "rating": 4.3,
+      "reviewCount": "500+",
+      "accentColor": "#c95f2b",
+      "archetype": "stall",
+      "awningColor": "#de7742",
+      "roofStyle": "canopy",
+      "widthScale": 0.92,
+      "signShort": "龍鹽酥雞",
+      "signatureDishes": [
+        "招牌無骨鹽酥雞佐洋蔥蒜末",
+        "脆皮香酥厚切雞排",
+        "酥炸三角骨與百頁豆腐"
+      ],
+      "selectionReason": "師大路少數一路開到凌晨 02:00 的人氣品牌鹽酥雞，當多數夜市攤位打烊後依然熱鍋飄香，接棒守護凌晨一兩點的炸物胃。",
+      "description": "坐落師大路主幹道上的深夜炸物據點，每日傍晚六點起一路營業至凌晨兩點。精選去骨雞肉高溫鎖汁，起鍋後拌入爽脆生洋蔥、蒜頭與九層塔，搭配胡椒鹽與獨門辣粉香氣四溢，是半夜想吃酥脆雞排與三角骨的穩定選擇。",
+      "address": "台北市大安區師大路45之2號",
+      "nearestExit": "台電大樓站 3 號出口步行 4 分鐘",
+      "phone": "02-2362-9179",
+      "hours": {
+        "sun": [
+          [
+            1080,
+            1560
+          ]
+        ],
+        "mon": [
+          [
+            1080,
+            1560
+          ]
+        ],
+        "tue": [
+          [
+            1080,
+            1560
+          ]
+        ],
+        "wed": [
+          [
+            1080,
+            1560
+          ]
+        ],
+        "thu": [
+          [
+            1080,
+            1560
+          ]
+        ],
+        "fri": [
+          [
+            1080,
+            1560
+          ]
+        ],
+        "sat": [
+          [
+            1080,
+            1560
+          ]
+        ]
+      },
+      "tags": [
+        "營業至02:00",
+        "無骨鹽酥雞",
+        "厚切雞排",
+        "深夜炸物"
+      ],
+      "googleMapsQuery": "龍鹽酥雞 師大店 台北市大安區師大路45之2號",
+      "queueTip": {
+        "level": "fast",
+        "label": "深夜出餐快",
+        "tip": "凌晨 00:30 後師大夜市多數攤販已收，這裡依然現點現炸"
+      }
+    },
+    {
       "id": "gg-01",
       "slug": "lan-jia-guabao",
       "name": "藍家割包",
@@ -3438,6 +6013,3839 @@
         "label": "出餐翻桌快",
         "tip": "店內空間寬敞座位多，尖峰也較容易有位免久候"
       }
+    },
+    {
+      "id": "gg-13",
+      "slug": "mala-hotpot-gongguan",
+      "name": "馬辣頂級麻辣鴛鴦火鍋（公館店）",
+      "enName": "Mala Spicy Hotpot Buffet (Gongguan)",
+      "phase": 1,
+      "zoneId": "gongguan",
+      "category": "麵飯",
+      "cuisine": "凌晨兩點麻辣鴛鴦鍋吃到飽・潮吧調酒牆・哈根達斯",
+      "priceTier": "$$$",
+      "priceRange": "NT$700–950",
+      "rating": 4.4,
+      "reviewCount": "5,200+",
+      "accentColor": "#a82824",
+      "archetype": "bistro",
+      "awningColor": "#c23b36",
+      "roofStyle": "gable",
+      "widthScale": 1.2,
+      "signShort": "馬辣麻辣鍋",
+      "signatureDishes": [
+        "招牌四川麻辣與膠原蛋白鴛鴦鍋",
+        "美國 Prime 級牛肉與天使紅蝦吃到飽",
+        "6 公尺潮吧調酒牆與哈根達斯無限享用"
+      ],
+      "selectionReason": "公館商圈最具代表性的跨夜麻辣鍋旗艦老店，破五千則評論且每日營業至凌晨 02:00，台大學生慶功與夜貓吃鍋的不敗首選。",
+      "description": "坐落汀州路三段核心地段的經典麻辣鍋吃到飽，麻香醇厚的川味紅鍋與溫潤白鍋深受學生與上班族喜愛。現切高級肉品、海鮮與豐富蔬食自助吧全數無限供應，公館店更獨設 6 公尺「潮吧 16」調酒暢飲牆，營業至凌晨兩點熱鬧不打烊。",
+      "address": "台北市中正區汀州路三段94號1樓",
+      "nearestExit": "公館站 4 號出口步行 4 分鐘",
+      "phone": "02-2365-7625",
+      "hours": {
+        "sun": [
+          [
+            690,
+            1560
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            1560
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            1560
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            1560
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            1560
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            1560
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1560
+          ]
+        ]
+      },
+      "tags": [
+        "營業至02:00",
+        "麻辣鍋吃到飽",
+        "潮吧調酒牆",
+        "公館地標"
+      ],
+      "googleMapsQuery": "馬辣頂級麻辣鴛鴦火鍋 公館店 台北市中正區汀州路三段94號1樓",
+      "queueTip": {
+        "level": "high",
+        "label": "最後入場24:00",
+        "tip": "每日最後入場時間為 24:00，宵夜時段建議先線上訂位"
+      }
+    },
+    {
+      "id": "gg-14",
+      "slug": "xindian-hotpot-gongguan",
+      "name": "辛殿麻辣鍋（公館店）",
+      "enName": "Xin Dian Spicy Hotpot (Gongguan)",
+      "phase": 1,
+      "zoneId": "gongguan",
+      "category": "麵飯",
+      "cuisine": "老屋質感麻辣鍋吃到飽・Prime 級牛肉・精緻冰品",
+      "priceTier": "$$$",
+      "priceRange": "NT$750–900",
+      "rating": 4.3,
+      "reviewCount": "3,100+",
+      "accentColor": "#7a2c2c",
+      "archetype": "bistro",
+      "awningColor": "#963d3d",
+      "roofStyle": "gable",
+      "widthScale": 1.18,
+      "signShort": "辛殿麻辣鍋",
+      "signatureDishes": [
+        "中藥材慢熬辛殿麻辣紅鍋與蒜香白鍋",
+        "Prime 無骨牛小排與手工蝦滑",
+        "老油條・大腸頭與哈根達斯甜點"
+      ],
+      "selectionReason": "藏身台鐵舊宿舍老屋改建空間的質感麻辣鍋名店，每日營業至凌晨 01:30，憑藉溫潤不燥的藥膳麻辣湯底累積逾三千則高分好評。",
+      "description": "座落羅斯福路三段 316 巷內的摩登老屋麻辣鍋，挑高水泥與溫潤木質空間跳脫傳統火鍋店的嘈雜感。紅鍋以數十種中藥材與豆瓣慢炒熬煮、香麻溫順，白鍋以大量蒜頭與蔬果燉出甘甜，搭配現切 Prime 牛肉與彈牙牛筋，是深夜質感吃鍋首選。",
+      "address": "台北市中正區羅斯福路三段316巷9弄1號",
+      "nearestExit": "公館站 4 號出口步行 3 分鐘",
+      "phone": "02-7733-7667",
+      "hours": {
+        "sun": [
+          [
+            690,
+            1530
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            1530
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            1530
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            1530
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            1530
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            1530
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1530
+          ]
+        ]
+      },
+      "tags": [
+        "營業至01:30",
+        "老屋麻辣鍋",
+        "Prime牛肉",
+        "深夜聚餐"
+      ],
+      "googleMapsQuery": "辛殿麻辣鍋 公館店 台北市中正區羅斯福路三段316巷9弄1號",
+      "queueTip": {
+        "level": "high",
+        "label": "建議預約",
+        "tip": "最後入場時間為 23:30，平日宵夜較容易訂到座位"
+      }
+    },
+    {
+      "id": "gg-15",
+      "slug": "laowang-fried-grill-gongguan",
+      "name": "老王炸烤（公館店）",
+      "enName": "Lao Wang Fried & Charcoal Skewers",
+      "phase": 1,
+      "zoneId": "gongguan",
+      "category": "宵夜滷味",
+      "cuisine": "平價炭烤串燒・鹹酥雞炸物・獨門秘製烤醬",
+      "priceTier": "$",
+      "priceRange": "NT$100–250",
+      "rating": 4.4,
+      "reviewCount": "600+",
+      "accentColor": "#bf5428",
+      "archetype": "stall",
+      "awningColor": "#d96c3d",
+      "roofStyle": "canopy",
+      "widthScale": 0.94,
+      "signShort": "老王炸烤",
+      "signatureDishes": [
+        "先炸後烤醬燒無骨鹹酥雞",
+        "酥炸皮蛋與脆皮肥腸串",
+        "蜜汁炭烤豆干・米血與牛肉蔥捲"
+      ],
+      "selectionReason": "公館夜市巷內營業至凌晨 01:00 的人氣炸烤專門店，一次滿足鹹酥雞與炭烤串燒雙重慾望，銅板價位深受台大生宵夜推崇。",
+      "description": "藏身羅斯福路四段 136 巷的深夜人氣炸烤舖，食材整齊陳列於冷藏櫃內乾淨衛生。招牌採先高溫逼油酥炸再上爐刷秘製醬汁炭烤的雙重工法，外層帶著迷人焦香與鹹甜烤醬，無論炸皮蛋、甜不辣或肉串都超涮嘴，一路開到凌晨一點。",
+      "address": "台北市中正區羅斯福路四段136巷12號",
+      "nearestExit": "公館站 1 號出口步行 3 分鐘",
+      "phone": "0968-632-681",
+      "hours": {
+        "sun": [
+          [
+            1050,
+            1500
+          ]
+        ],
+        "mon": [
+          [
+            1050,
+            1500
+          ]
+        ],
+        "tue": [
+          [
+            1050,
+            1500
+          ]
+        ],
+        "wed": [
+          [
+            1050,
+            1500
+          ]
+        ],
+        "thu": [
+          [
+            1050,
+            1500
+          ]
+        ],
+        "fri": [
+          [
+            1050,
+            1500
+          ]
+        ],
+        "sat": [
+          [
+            1050,
+            1500
+          ]
+        ]
+      },
+      "tags": [
+        "營業至01:00",
+        "先炸後烤",
+        "公館宵夜",
+        "銅板串燒"
+      ],
+      "googleMapsQuery": "老王炸烤 公館店 台北市中正區羅斯福路四段136巷12號",
+      "queueTip": {
+        "level": "fast",
+        "label": "可線上點餐",
+        "tip": "22:00 後外帶排隊人潮多，建議先透過 iCHEF 線上點餐再取餐"
+      }
+    },
+    {
+      "id": "gg-16",
+      "slug": "misanthrope-society-gongguan",
+      "name": "The Misanthrope Society 厭世會社",
+      "enName": "The Misanthrope Society Bistro",
+      "phase": 1,
+      "zoneId": "gongguan",
+      "category": "異國料理",
+      "cuisine": "地下室藝文深夜餐酒館・香料咖哩・燉飯與調酒",
+      "priceTier": "$$",
+      "priceRange": "NT$260–480",
+      "rating": 4.4,
+      "reviewCount": "1,500+",
+      "accentColor": "#4c4361",
+      "archetype": "bistro",
+      "awningColor": "#645a7d",
+      "roofStyle": "cutaway",
+      "widthScale": 1.08,
+      "signShort": "厭世會社",
+      "signatureDishes": [
+        "招牌濃郁紅酒燉牛肉飯",
+        "炙燒明太子奶油義大利麵",
+        "厭世系創意調酒與下酒炸物"
+      ],
+      "selectionReason": "公館極具代表性的地下室獨立書店風深夜餐酒館，平日營業至 01:00、週末至 01:30，以高水準熱食正餐與獨特氛圍成為夜貓聚點。",
+      "description": "走進羅斯福路四段巷弄的獨立書牆與昏黃燈光，厭世會社結合咖啡、餐酒與藝文選書，是台大師生深夜最愛窩著的秘密基地。餐點誠意十足，紅酒燉牛肉飯、香料咖哩與奶油義麵在午夜過後依舊吃得到，配上一杯特調把一天煩惱全數消化。",
+      "address": "台北市中正區羅斯福路四段40巷1-2號",
+      "nearestExit": "公館站 4 號出口步行 2 分鐘",
+      "phone": "02-2365-4535",
+      "hours": {
+        "sun": [
+          [
+            900,
+            1500
+          ]
+        ],
+        "mon": [
+          [
+            900,
+            1500
+          ]
+        ],
+        "tue": [
+          [
+            900,
+            1500
+          ]
+        ],
+        "wed": [
+          [
+            900,
+            1500
+          ]
+        ],
+        "thu": [
+          [
+            900,
+            1500
+          ]
+        ],
+        "fri": [
+          [
+            900,
+            1530
+          ]
+        ],
+        "sat": [
+          [
+            900,
+            1530
+          ]
+        ]
+      },
+      "tags": [
+        "營業至01:30",
+        "藝文餐酒館",
+        "深夜熱食",
+        "公館地標"
+      ],
+      "googleMapsQuery": "厭世會社 The Misanthrope Society 台北市中正區羅斯福路四段40巷1-2號",
+      "queueTip": {
+        "level": "high",
+        "label": "週末熱門",
+        "tip": "週五六晚間至深夜常客滿，建議提前線上或電話訂位"
+      }
+    },
+    {
+      "id": "gg-17",
+      "slug": "89-loop-sports-bar-gongguan",
+      "name": "89 LOOP Sports Bar（美式運動餐酒館）",
+      "enName": "89 LOOP Sports Bar & Diner",
+      "phase": 1,
+      "zoneId": "gongguan",
+      "category": "異國料理",
+      "cuisine": "凌晨四點美式餐酒・炸雞漢堡・披薩與運動轉播",
+      "priceTier": "$$",
+      "priceRange": "NT$300–550",
+      "rating": 4.4,
+      "reviewCount": "1,200+",
+      "accentColor": "#2f5778",
+      "archetype": "bistro",
+      "awningColor": "#426f94",
+      "roofStyle": "cutaway",
+      "widthScale": 1.14,
+      "signShort": "89LOOP凌晨4點",
+      "signatureDishes": [
+        "美式水牛城辣雞翅與炸物大拼盤",
+        "厚切牛肉起司漢堡佐脆薯",
+        "薄脆瑪格麗特披薩與生啤酒"
+      ],
+      "selectionReason": "公館商圈少數一路狂歡至凌晨 04:00 的超大型美式運動餐酒館，半夜三點依然點得到現炸辣雞翅、漢堡與披薩。",
+      "description": "坐落公館站一號出口旁二樓的寬敞美式運動餐酒空間，大螢幕轉播各大運動賽事並備有飛鏢與 Beer Pong 機台。廚房深夜照常運作，端出香辣多汁的水牛城雞翅、美式漢堡、披薩與澎湃炸物拼盤，是公館深夜續攤與看球吃宵夜的不夜城。",
+      "address": "台北市中正區羅斯福路四段134號2樓",
+      "nearestExit": "公館站 1 號出口步行 2 分鐘",
+      "phone": "02-2365-6597",
+      "hours": {
+        "sun": [
+          [
+            1140,
+            1680
+          ]
+        ],
+        "mon": [
+          [
+            1140,
+            1680
+          ]
+        ],
+        "tue": [
+          [
+            1140,
+            1680
+          ]
+        ],
+        "wed": [
+          [
+            1140,
+            1680
+          ]
+        ],
+        "thu": [
+          [
+            1140,
+            1680
+          ]
+        ],
+        "fri": [
+          [
+            1140,
+            1680
+          ]
+        ],
+        "sat": [
+          [
+            1140,
+            1680
+          ]
+        ]
+      },
+      "tags": [
+        "營業至04:00",
+        "美式炸雞漢堡",
+        "運動轉播",
+        "深夜續攤"
+      ],
+      "googleMapsQuery": "89 LOOP Sports Bar 台北市中正區羅斯福路四段134號2樓",
+      "queueTip": {
+        "level": "fast",
+        "label": "空間寬敞",
+        "tip": "座位數多，遇重要球賽轉播夜或週末 23:00 後建議先預約"
+      }
+    },
+    {
+      "id": "gg-18",
+      "slug": "fight-yakiniku-gongguan",
+      "name": "戰醬燒肉（公館店）",
+      "enName": "Fight Yakiniku BBQ Buffet (Gongguan)",
+      "phase": 1,
+      "zoneId": "gongguan",
+      "category": "異國料理",
+      "cuisine": "日式炭火燒肉吃到飽・和牛・生蠔天使紅蝦",
+      "priceTier": "$$$",
+      "priceRange": "NT$600–950",
+      "rating": 4.4,
+      "reviewCount": "2,400+",
+      "accentColor": "#9e3c24",
+      "archetype": "bistro",
+      "awningColor": "#b84e34",
+      "roofStyle": "gable",
+      "widthScale": 1.16,
+      "signShort": "戰醬燒肉",
+      "signatureDishes": [
+        "炭火炙烤澳洲和牛與厚切牛舌",
+        "帶殼鮮生蠔與巨無霸天使紅蝦",
+        "日式烤麻糬與冰淇淋吃到飽"
+      ],
+      "selectionReason": "公館巷內逾兩千四百則好評的炭火燒肉吃到飽，每日營業至午夜 00:00 且為寵物友善餐廳，是晚下課或加班後大口烤肉的熱血去處。",
+      "description": "位於羅斯福路三段 316 巷的直火炭烤燒肉名店，以高 CP 值肉品與澎湃海鮮吃到飽聞名公館學區。炭火香氣襯托厚切牛排、伊比利豬與飽滿天使紅蝦的鮮甜，加上貼心代烤服務與營業至午夜十二點的彈性時段，聚餐氛圍超熱絡。",
+      "address": "台北市中正區羅斯福路三段316巷7-3號",
+      "nearestExit": "公館站 4 號出口步行 3 分鐘",
+      "phone": "02-2365-9719",
+      "hours": {
+        "sun": [
+          [
+            720,
+            1440
+          ]
+        ],
+        "mon": [
+          [
+            720,
+            1440
+          ]
+        ],
+        "tue": [
+          [
+            720,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            720,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            720,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            720,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            720,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "營業至00:00",
+        "炭火燒肉吃到飽",
+        "海鮮生蠔",
+        "寵物友善"
+      ],
+      "googleMapsQuery": "戰醬燒肉 公館店 台北市中正區羅斯福路三段316巷7-3號",
+      "queueTip": {
+        "level": "high",
+        "label": "晚場熱門",
+        "tip": "21:00 後宵夜場仍常有學生聚餐，建議提前電話訂位"
+      }
+    },
+    {
+      "id": "wl-01",
+      "slug": "qunba-hotpot-wanlong",
+      "name": "滾吧 Qunba 鍋物（萬隆店）",
+      "enName": "Qunba Hot Pot Wanlong",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "麵飯",
+      "cuisine": "台式爆炒石頭鍋・個人涮涮鍋",
+      "priceTier": "$$",
+      "priceRange": "NT$320–580",
+      "rating": 4.5,
+      "reviewCount": "1,600+",
+      "accentColor": "#a83c32",
+      "archetype": "bistro",
+      "awningColor": "#c95b48",
+      "roofStyle": "cutaway",
+      "widthScale": 1.18,
+      "signShort": "滾吧鍋物",
+      "signatureDishes": [
+        "麻雕爆炒花雕雞鍋",
+        "極品霜降牛個人鍋",
+        "獨門手作沙茶醬佐時蔬"
+      ],
+      "selectionReason": "緊鄰萬隆站 2 號出口的人氣個人鍋物指標，以現炒麻油花雕雞湯底與自家炒製沙茶醬穩居文山區高分鍋物名單。",
+      "description": "出捷運站步行一分鐘即達的明亮鍋物館，主打桌邊爆炒香氣四溢的麻雕鍋，先以麻油老薑炒香去骨雞腿再沖入高湯，配上手工炒製清香不死鹹的獨門沙茶醬與豐富自助吧，是萬隆上班族與家庭晚餐聚餐首選。",
+      "address": "台北市文山區羅斯福路五段247號",
+      "nearestExit": "萬隆站 2 號出口步行 1 分鐘",
+      "phone": "02-2933-9600",
+      "hours": {
+        "sun": [
+          [
+            690,
+            1320
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            1320
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            1320
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            1320
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            1320
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            1320
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1320
+          ]
+        ]
+      },
+      "tags": [
+        "麻雕爆炒鍋",
+        "手作沙茶醬",
+        "捷運出口旁",
+        "家庭聚餐"
+      ],
+      "googleMapsQuery": "滾吧 Qunba 鍋物 萬隆店 台北市文山區羅斯福路五段247號",
+      "queueTip": {
+        "level": "high",
+        "label": "晚餐易客滿",
+        "tip": "平日 18:30 後與週末尖峰建議先訂位，離峰時段入座較快"
+      }
+    },
+    {
+      "id": "wl-02",
+      "slug": "wanlong-cantonese-roast",
+      "name": "萬隆燒臘便當",
+      "enName": "Wanlong Cantonese Roast Meats",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "麵飯",
+      "cuisine": "港式燒臘便當・廣式炒飯炒河",
+      "priceTier": "$",
+      "priceRange": "NT$105–155",
+      "rating": 4.2,
+      "reviewCount": "700+",
+      "accentColor": "#8c3b2b",
+      "archetype": "shopfront",
+      "awningColor": "#c4633e",
+      "roofStyle": "canopy",
+      "widthScale": 1.0,
+      "signShort": "萬隆燒臘",
+      "signatureDishes": [
+        "限量脆皮鴨腿飯",
+        "招牌金牌雙拼飯",
+        "港式乾炒牛河"
+      ],
+      "selectionReason": "深耕羅斯福路五段多年的在地人氣燒臘名店，皮脆肉嫩的鴨腿飯與雙拼金牌飯每逢餐期必排長龍。",
+      "description": "鄰近萬隆站 4 號出口與台北花木市場的老字號燒臘店，櫥窗高掛油亮烤鴨、叉燒與脆皮燒肉。招牌鴨腿飯皮香多汁常開賣不久便完售，一次囊括烤雞腿與叉燒的金牌飯與鑊氣十足的乾炒牛河同樣深受通勤族推崇。",
+      "address": "台北市文山區羅斯福路五段204號1樓",
+      "nearestExit": "萬隆站 4 號出口步行 2 分鐘",
+      "phone": "02-2935-3402",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            660,
+            840
+          ],
+          [
+            960,
+            1230
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            840
+          ],
+          [
+            960,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            840
+          ],
+          [
+            960,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            840
+          ],
+          [
+            960,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            840
+          ],
+          [
+            960,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            840
+          ],
+          [
+            960,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "在地老字號",
+        "限量鴨腿飯",
+        "港式燒臘",
+        "上班族便當"
+      ],
+      "googleMapsQuery": "萬隆燒臘便當 台北市文山區羅斯福路五段204號",
+      "queueTip": {
+        "level": "high",
+        "label": "鴨腿易完售",
+        "tip": "想吃鴨腿飯建議 11:45 前或 17:15 前到店購買"
+      }
+    },
+    {
+      "id": "wl-03",
+      "slug": "yue-lai-yue-pho",
+      "name": "越來越 PHO",
+      "enName": "Yue Lai Yue Vietnamese Pho",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "異國料理",
+      "cuisine": "文青越式河粉・涼拌米線",
+      "priceTier": "$$",
+      "priceRange": "NT$140–240",
+      "rating": 4.4,
+      "reviewCount": "900+",
+      "accentColor": "#2f6b55",
+      "archetype": "bistro",
+      "awningColor": "#538d73",
+      "roofStyle": "cutaway",
+      "widthScale": 1.04,
+      "signShort": "越來越河粉",
+      "signatureDishes": [
+        "牛五花生牛河粉",
+        "涼拌香茅雞肉米線",
+        "手作酥炸越式春捲"
+      ],
+      "selectionReason": "萬隆站 2 號出口步行一分鐘的人氣文青越式小館，清甜牛骨高湯與爽口米線口碑穩定，長居萬隆異國料理首選。",
+      "description": "溫潤木質調裝潢顛覆傳統越式小吃印象，主打大骨慢熬清甜不膩的生牛肉河粉，現沖熱湯讓牛肉片維持粉嫩口感；夏季人氣的涼拌雞肉米線與包入飽滿餡料的手工炸春捲，更是附近居民與師大分部學生的常點組合。",
+      "address": "台北市文山區羅斯福路五段281號1樓",
+      "nearestExit": "萬隆站 2 號出口步行 1 分鐘",
+      "phone": "02-2933-5103",
+      "hours": {
+        "sun": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "越式生牛河粉",
+        "文青小館",
+        "手工春捲",
+        "捷運出口旁"
+      ],
+      "googleMapsQuery": "越來越 PHO 台北市文山區羅斯福路五段281號",
+      "queueTip": {
+        "level": "high",
+        "label": "尖峰易客滿",
+        "tip": "店內座位精巧，午晚餐尖峰常需候位 10–15 分鐘"
+      }
+    },
+    {
+      "id": "wl-04",
+      "slug": "ntnu-branch-stinky-tofu",
+      "name": "師大分部神之臭豆腐（台北本店）",
+      "enName": "NTNU Branch Crispy Stinky Tofu",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "小吃",
+      "cuisine": "台式雙炸酥脆臭豆腐",
+      "priceTier": "$",
+      "priceRange": "NT$80–160",
+      "rating": 4.3,
+      "reviewCount": "1,400+",
+      "accentColor": "#b86b27",
+      "archetype": "shopfront",
+      "awningColor": "#d99242",
+      "roofStyle": "canopy",
+      "widthScale": 0.96,
+      "signShort": "神之臭豆腐",
+      "signatureDishes": [
+        "招牌雙炸酥脆臭豆腐",
+        "柚香醃蘿蔔配台式泡菜",
+        "特製朝天椒蒜泥辣味"
+      ],
+      "selectionReason": "從傳說深夜發財車蛻變為羅斯福路五段實體店面，獲 500 碗美食推介，雙重油炸工藝成就台北指標級臭豆腐。",
+      "description": "承襲師大分部深夜神秘攤車傳奇，實體店面配備完善油煙淨化與冷氣座位。天然發酵臭豆腐先整塊預炸再對剪回鍋二次搶酥，外殼酥響、內裡保水多汁，搭配解膩柚香蘿蔔絲與朝天椒辣醬，一吃難忘。",
+      "address": "台北市文山區羅斯福路五段87號",
+      "nearestExit": "萬隆站 4 號出口步行 7 分鐘",
+      "phone": "0972-231-911",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            840,
+            1200
+          ]
+        ],
+        "tue": [
+          [
+            840,
+            1200
+          ]
+        ],
+        "wed": [
+          [
+            840,
+            1200
+          ]
+        ],
+        "thu": [
+          [
+            840,
+            1200
+          ]
+        ],
+        "fri": [
+          [
+            840,
+            1200
+          ]
+        ],
+        "sat": [
+          [
+            840,
+            1200
+          ]
+        ]
+      },
+      "tags": [
+        "500碗推薦",
+        "雙重酥炸",
+        "柚香蘿蔔絲",
+        "師大分部名店"
+      ],
+      "googleMapsQuery": "師大分部神之臭豆腐 台北市文山區羅斯福路五段87號",
+      "queueTip": {
+        "level": "high",
+        "label": "午後排隊熱點",
+        "tip": "傍晚下班時段需抽號等候，售完會提早打烊"
+      }
+    },
+    {
+      "id": "wl-05",
+      "slug": "baodao-meatball",
+      "name": "寶島肉圓店",
+      "enName": "Baodao Steamed & Fried Meatball",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "小吃",
+      "cuisine": "清蒸油炸雙拼肉圓・四神湯",
+      "priceTier": "$",
+      "priceRange": "NT$75–150",
+      "rating": 4.3,
+      "reviewCount": "1,100+",
+      "accentColor": "#a64d36",
+      "archetype": "shopfront",
+      "awningColor": "#cf7655",
+      "roofStyle": "canopy",
+      "widthScale": 0.96,
+      "signShort": "寶島肉圓店",
+      "signatureDishes": [
+        "清蒸油炸雙拼肉圓",
+        "大甲芋頭鮮肉肉圓",
+        "古早味四神湯"
+      ],
+      "selectionReason": "曾奪第一屆台灣肉圓盟主擂台賽冠軍並入選 500 碗，罕見提供清蒸與油炸一次雙拼的羅斯福路五段代表老店。",
+      "description": "坐落羅斯福路五段上的冠軍肉圓專門店，以一份兩顆供應竹筍與芋頭兩種內餡，且能自由混搭清蒸與油炸吃法。清蒸外皮軟糯滑口、油炸外皮 Q 彈帶焦香，搭上一碗料實清香的四神湯，正餐與午後解饞皆相宜。",
+      "address": "台北市文山區羅斯福路五段136號",
+      "nearestExit": "萬隆站 4 號出口步行 5 分鐘",
+      "phone": "02-2930-5768",
+      "hours": {
+        "sun": [
+          [
+            690,
+            1170
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            690,
+            1170
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            1170
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            1170
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            1170
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1170
+          ]
+        ]
+      },
+      "tags": [
+        "肉圓盟主冠軍",
+        "500碗推薦",
+        "清蒸油炸雙拼",
+        "芋頭肉圓"
+      ],
+      "googleMapsQuery": "寶島肉圓店 台北市文山區羅斯福路五段136號",
+      "queueTip": {
+        "level": "fast",
+        "label": "翻桌迅速",
+        "tip": "餐期人潮不斷但出餐快，內用外帶多於 5 分鐘內取得"
+      }
+    },
+    {
+      "id": "wl-06",
+      "slug": "forno-e-stufa",
+      "name": "爐子煮賣所 Forno & Stufa",
+      "enName": "Forno & Stufa Bistro",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "異國料理",
+      "cuisine": "手作歐陸家常菜・無國界義麵",
+      "priceTier": "$$$",
+      "priceRange": "NT$350–650",
+      "rating": 4.4,
+      "reviewCount": "450+",
+      "accentColor": "#59684a",
+      "archetype": "bistro",
+      "awningColor": "#7f8f6b",
+      "roofStyle": "cutaway",
+      "widthScale": 1.12,
+      "signShort": "爐子煮賣所",
+      "signatureDishes": [
+        "土耳其香料肉醬手工麵",
+        "歐陸慢燉肉佐手作酸種麵包",
+        "季節無國界主廚濃湯"
+      ],
+      "selectionReason": "藏身師大分部與萬年公園對面的質感兩人小餐館，隨旅行靈感不定期更換歐陸與地中海手作菜單，獨樹一幟。",
+      "description": "店名源自義大利文「烤箱與火爐」，低調座落汀州路四段靜巷邊。由兩位主理人以慢火細作手作義大利麵、異國燉肉與現烤麵包，融合義大利、土耳其與歐陸家常風味，是萬隆一帶極具溫度的約會聚餐秘境。",
+      "address": "台北市文山區汀州路四段132號",
+      "nearestExit": "萬隆站 4 號出口步行 6 分鐘",
+      "phone": "02-8931-9822",
+      "hours": {
+        "sun": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1230
+          ]
+        ],
+        "mon": [],
+        "tue": [],
+        "wed": [
+          [
+            690,
+            870
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "無國界料理",
+        "手作義麵",
+        "師大分部旁",
+        "約會小餐館"
+      ],
+      "googleMapsQuery": "爐子煮賣所 台北市文山區汀州路四段132號",
+      "queueTip": {
+        "level": "high",
+        "label": "座位有限需預約",
+        "tip": "兩人小店席次不多，建議提前透過粉專或電話訂位"
+      }
+    },
+    {
+      "id": "wl-07",
+      "slug": "zhu-sushi-wanlong",
+      "name": "竹壽司",
+      "enName": "Zhu Japanese Sushi",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "異國料理",
+      "cuisine": "厚切握壽司・平價日式料理",
+      "priceTier": "$$",
+      "priceRange": "NT$260–550",
+      "rating": 4.0,
+      "reviewCount": "1,200+",
+      "accentColor": "#2c4a63",
+      "archetype": "bistro",
+      "awningColor": "#486b87",
+      "roofStyle": "cutaway",
+      "widthScale": 1.1,
+      "signShort": "竹壽司日料",
+      "signatureDishes": [
+        "炙燒鮭魚腹握壽司",
+        "綜合厚切生魚片丼",
+        "炙燒比目魚緣側佐鮮魚味噌湯"
+      ],
+      "selectionReason": "緊鄰萬隆站 1 號出口的高 CP 值日料老店，以份量霸氣的厚切生魚片與入口即化炙燒握壽司聞名文山區。",
+      "description": "自景美發跡後深耕萬隆站口多年的平價日式壽司館，主打比醋飯大上一截的豪邁生魚片切盤與各式炙燒握壽司。無論單點鮭魚、干貝、比目魚緣側，或點一碗豐盛生魚片丼配料多鮮魚味噌湯，都能吃得過癮滿足。",
+      "address": "台北市文山區羅斯福路六段9號",
+      "nearestExit": "萬隆站 1 號出口步行 2 分鐘",
+      "phone": "02-2935-6346",
+      "hours": {
+        "sun": [
+          [
+            690,
+            870
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            690,
+            870
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            870
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            870
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            870
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            870
+          ],
+          [
+            1020,
+            1320
+          ]
+        ]
+      },
+      "tags": [
+        "厚切生魚片",
+        "炙燒握壽司",
+        "高CP值日料",
+        "捷運站旁"
+      ],
+      "googleMapsQuery": "竹壽司 台北市文山區羅斯福路六段9號",
+      "queueTip": {
+        "level": "high",
+        "label": "晚餐常客滿",
+        "tip": "週末與平日晚間 18:30 後建議先行致電訂位"
+      }
+    },
+    {
+      "id": "wl-08",
+      "slug": "mkk-ramen-wanlong",
+      "name": "麵匡匡拉麵食堂（台北萬隆店）",
+      "enName": "Mian Kuang Kuang Ramen Wanlong",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "異國料理",
+      "cuisine": "台式風味日式拉麵・明太子叉燒飯",
+      "priceTier": "$",
+      "priceRange": "NT$150–260",
+      "rating": 4.7,
+      "reviewCount": "250+",
+      "accentColor": "#2d3b4e",
+      "archetype": "shopfront",
+      "awningColor": "#536880",
+      "roofStyle": "canopy",
+      "widthScale": 1.02,
+      "signShort": "麵匡匡拉麵",
+      "signatureDishes": [
+        "招牌豚骨拉麵",
+        "鹹蛋黃金沙雞白湯拉麵",
+        "炙燒明太子叉燒飯"
+      ],
+      "selectionReason": "藏身羅斯福路五段 218 巷的高分平價拉麵食堂，不死鹹的順口湯頭與親民百元價位深受學生與上班族喜愛。",
+      "description": "走清爽溫潤路線的社區型日式拉麵店，湯底調整至台灣人喜愛的適口鹹度，除了經典豚骨與醬油湯頭，獨創鹹蛋黃金沙雞白湯更帶有濃郁鹹香。麵條軟硬可客製，搭點炙燒明太子叉燒飯與唐揚雞便是飽足一餐。",
+      "address": "台北市文山區羅斯福路五段218巷17號",
+      "nearestExit": "萬隆站 3 號出口步行 3 分鐘",
+      "phone": "02-2931-5271",
+      "hours": {
+        "sun": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "平價拉麵",
+        "雞白湯",
+        "218巷美食",
+        "一人友善"
+      ],
+      "googleMapsQuery": "麵匡匡拉麵食堂 台北萬隆店 台北市文山區羅斯福路五段218巷17號",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐快速",
+        "tip": "吧檯與雙人席翻桌快，平日午晚餐多免久候"
+      }
+    },
+    {
+      "id": "wl-09",
+      "slug": "huapinxuan-porkchop-wanlong",
+      "name": "華品軒排骨飯（萬隆店）",
+      "enName": "Huapinxuan Pork Chop Bento",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "麵飯",
+      "cuisine": "台式厚切排骨飯・古早味便當",
+      "priceTier": "$",
+      "priceRange": "NT$105–150",
+      "rating": 4.2,
+      "reviewCount": "200+",
+      "accentColor": "#8f542e",
+      "archetype": "shopfront",
+      "awningColor": "#bd7c4d",
+      "roofStyle": "canopy",
+      "widthScale": 0.98,
+      "signShort": "華品軒排骨",
+      "signatureDishes": [
+        "古早味厚切炸排骨飯",
+        "香酥大雞腿飯",
+        "控肉便當（四樣自選配菜）"
+      ],
+      "selectionReason": "羅斯福路五段 218 巷的人氣台式便當名店，厚實入味的炸排骨搭配四樣自選配菜與內用湯飲暢飲，CP 值出眾。",
+      "description": "承襲大同區創始店手藝的台式便當館，主打醃漬入味、外酥內嫩的古早味厚切排骨與酥炸大雞腿，每份便當皆可從每日現炒菜色中任選四樣配菜，內用附熱湯與冰紅茶無限取用，是萬隆居民日常外食的可靠選擇。",
+      "address": "台北市文山區羅斯福路五段218巷13號",
+      "nearestExit": "萬隆站 3 號出口步行 2 分鐘",
+      "phone": "02-2935-0259",
+      "hours": {
+        "sun": [
+          [
+            630,
+            840
+          ],
+          [
+            990,
+            1200
+          ]
+        ],
+        "mon": [
+          [
+            630,
+            840
+          ],
+          [
+            990,
+            1200
+          ]
+        ],
+        "tue": [
+          [
+            630,
+            840
+          ],
+          [
+            990,
+            1200
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            840
+          ],
+          [
+            990,
+            1200
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            840
+          ],
+          [
+            990,
+            1200
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            840
+          ],
+          [
+            990,
+            1200
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            840
+          ],
+          [
+            990,
+            1200
+          ]
+        ]
+      },
+      "tags": [
+        "厚切排骨飯",
+        "自選四配菜",
+        "內用湯飲暢飲",
+        "218巷美食"
+      ],
+      "googleMapsQuery": "華品軒排骨飯 萬隆店 台北市文山區羅斯福路五段218巷13號",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐極快",
+        "tip": "午間外帶排隊消化快，約 3–5 分鐘即可取餐"
+      }
+    },
+    {
+      "id": "wl-10",
+      "slug": "wanlong-beef-noodles",
+      "name": "萬隆原汁牛肉麵",
+      "enName": "Wanlong Braised Beef Noodles",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "麵飯",
+      "cuisine": "紅燒清燉牛肉麵・自助豆漿紅茶",
+      "priceTier": "$",
+      "priceRange": "NT$130–220",
+      "rating": 4.2,
+      "reviewCount": "300+",
+      "accentColor": "#7d3228",
+      "archetype": "shopfront",
+      "awningColor": "#ab5243",
+      "roofStyle": "canopy",
+      "widthScale": 1.04,
+      "signShort": "萬隆牛肉麵",
+      "signatureDishes": [
+        "招牌紅燒半筋半肉麵",
+        "清燉原汁牛肉麵",
+        "麻辣牛肉麵佐滷味拼盤"
+      ],
+      "selectionReason": "坐落萬隆站 3 號出口旁的明亮牛肉麵館，大塊燉煮牛腱肉與內用豆漿、紅茶無限暢飲深受通勤族與學生歡迎。",
+      "description": "緊鄰捷運出口的寬敞麵食館，提供紅燒、清燉與麻辣三種原汁湯頭，可依喜好挑選家常寬麵或細麵。牛肉燉煮軟嫩帶筋、湯頭醇厚回甘，搭配豐富小菜櫃與免費無限暢飲的冰紅茶和濃豆漿，簡單吃飽最划算。",
+      "address": "台北市文山區羅斯福路五段215號1樓",
+      "nearestExit": "萬隆站 3 號出口步行 1 分鐘",
+      "phone": "0928-181-767",
+      "hours": {
+        "sun": [
+          [
+            630,
+            870
+          ],
+          [
+            990,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            630,
+            870
+          ],
+          [
+            990,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            630,
+            870
+          ],
+          [
+            990,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            870
+          ],
+          [
+            990,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            870
+          ],
+          [
+            990,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            870
+          ],
+          [
+            990,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            870
+          ],
+          [
+            990,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "原汁牛肉麵",
+        "豆漿紅茶暢飲",
+        "捷運出口旁",
+        "平價飽足"
+      ],
+      "googleMapsQuery": "萬隆原汁牛肉麵 台北市文山區羅斯福路五段215號",
+      "queueTip": {
+        "level": "fast",
+        "label": "座位寬敞",
+        "tip": "店內席次多、翻桌流暢，午晚餐尖峰多免久候"
+      }
+    },
+    {
+      "id": "wl-11",
+      "slug": "agan-noodle-shop",
+      "name": "阿泔麵店",
+      "enName": "A-Gan Traditional Noodle Shop",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "麵飯",
+      "cuisine": "台式古早味乾麵・赤肉魷魚羹",
+      "priceTier": "$",
+      "priceRange": "NT$50–130",
+      "rating": 3.9,
+      "reviewCount": "400+",
+      "accentColor": "#965d32",
+      "archetype": "shopfront",
+      "awningColor": "#c28855",
+      "roofStyle": "canopy",
+      "widthScale": 0.96,
+      "signShort": "阿泔麵店",
+      "signatureDishes": [
+        "古早味肉燥乾麵",
+        "赤肉魷魚綜合羹麵",
+        "紅油抄手配三包湯"
+      ],
+      "selectionReason": "紮根景隆街口多年的在地台式麵館，品項齊全、價格親民，從早午餐一路供應至晚間，是在地人的日常廚房。",
+      "description": "位於萬隆站 2 號出口轉入景隆街即見的經典社區麵店，菜單涵蓋麻醬麵、肉燥乾麵、紅油抄手與各式赤肉羹、魷魚羹，湯頭甘醇勾芡適中。點碗乾麵配上滿滿一盤平價黑白切滷味與三包湯，是最樸實的萬隆日常味。",
+      "address": "台北市文山區景隆街3號",
+      "nearestExit": "萬隆站 2 號出口步行 2 分鐘",
+      "phone": "02-2935-7130",
+      "hours": {
+        "sun": [
+          [
+            600,
+            870
+          ],
+          [
+            960,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            600,
+            870
+          ],
+          [
+            960,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            600,
+            870
+          ],
+          [
+            960,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            600,
+            870
+          ],
+          [
+            960,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            600,
+            870
+          ],
+          [
+            960,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            600,
+            870
+          ],
+          [
+            960,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            600,
+            870
+          ],
+          [
+            960,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "景隆街老店",
+        "銅板乾麵",
+        "綜合羹湯",
+        "日常小吃"
+      ],
+      "googleMapsQuery": "阿泔麵店 台北市文山區景隆街3號",
+      "queueTip": {
+        "level": "fast",
+        "label": "上菜迅速",
+        "tip": "社區型麵店翻桌快速，外帶內用皆無須久候"
+      }
+    },
+    {
+      "id": "wl-12",
+      "slug": "fuli-vegetarian-restaurant",
+      "name": "福利餐廳（開心素食）",
+      "enName": "Fuli Vegetarian Chinese Restaurant",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "麵飯",
+      "cuisine": "中式素食熱炒・川味蔬食合菜",
+      "priceTier": "$$",
+      "priceRange": "NT$200–450",
+      "rating": 4.2,
+      "reviewCount": "650+",
+      "accentColor": "#467042",
+      "archetype": "bistro",
+      "awningColor": "#6d9968",
+      "roofStyle": "cutaway",
+      "widthScale": 1.16,
+      "signShort": "福利開心素",
+      "signatureDishes": [
+        "塔香三杯猴頭菇",
+        "川味麻辣素臭豆腐",
+        "素食客家小炒"
+      ],
+      "selectionReason": "創立逾三十年的興隆路一段老字號餐館，轉型無五辛中式熱炒與蔬食合菜後鑊氣依舊，連葷食客都讚不絕口。",
+      "description": "民國八十年起家於文山區的資深餐館，轉型為純素與蛋奶素中式熱炒餐廳，以精湛火候重現三杯猴頭菇、客家小炒與麻辣臭豆腐等經典台川名菜。環境寬敞適合家庭長輩與同事聚餐，顛覆素食清淡刻板印象。",
+      "address": "台北市文山區興隆路一段167號1樓",
+      "nearestExit": "萬隆站 2 號出口步行 6 分鐘",
+      "phone": "02-2935-6298",
+      "hours": {
+        "sun": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "tue": [],
+        "wed": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "三十年老店",
+        "蔬食熱炒",
+        "合菜聚餐",
+        "興隆路一段"
+      ],
+      "googleMapsQuery": "福利餐廳 開心素食 台北市文山區興隆路一段167號",
+      "queueTip": {
+        "level": "fast",
+        "label": "桌數充足",
+        "tip": "平日多可直接入座，週末家庭聚餐建議提前訂桌"
+      }
+    },
+    {
+      "id": "wl-13",
+      "slug": "chicken-boss-wanlong",
+      "name": "雞老闆桶仔雞（萬隆店）",
+      "enName": "Chicken Boss Izakaya Wanlong",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "宵夜滷味",
+      "cuisine": "台式桶仔雞・深夜串燒居酒屋",
+      "priceTier": "$$",
+      "priceRange": "NT$350–650",
+      "rating": 4.6,
+      "reviewCount": "1,500+",
+      "accentColor": "#8f2c24",
+      "archetype": "bistro",
+      "awningColor": "#bd4b3e",
+      "roofStyle": "cutaway",
+      "widthScale": 1.2,
+      "signShort": "雞老闆烤雞",
+      "signatureDishes": [
+        "現烤藥膳脆皮桶仔雞",
+        "炭火明太子雞肉串燒",
+        "麻油雞湯泡飯"
+      ],
+      "selectionReason": "萬隆一帶最具代表性的深夜食堂，營業至凌晨 02:30 且內用不限時，現烤桶仔雞與平價串燒熱炒是夜貓聚餐首選。",
+      "description": "坐落羅斯福路五段鄰近師大分部的台日式居酒屋，招牌桶仔雞以中藥醃漬現烤出爐，外皮金黃酥脆、雞肉鮮嫩多汁。除了烤雞外亦供應數十種炭火串燒、熱炒與溫補雞湯，還設有免費 KTV 歡唱空間，一路熱鬧到凌晨兩點半。",
+      "address": "台北市文山區羅斯福路五段69號",
+      "nearestExit": "萬隆站 3 號出口步行 6 分鐘",
+      "phone": "02-2933-0520",
+      "hours": {
+        "sun": [
+          [
+            1020,
+            1590
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            1020,
+            1590
+          ]
+        ],
+        "wed": [
+          [
+            1020,
+            1590
+          ]
+        ],
+        "thu": [
+          [
+            1020,
+            1590
+          ]
+        ],
+        "fri": [
+          [
+            1020,
+            1590
+          ]
+        ],
+        "sat": [
+          [
+            1020,
+            1590
+          ]
+        ]
+      },
+      "tags": [
+        "營業至02:30",
+        "現烤桶仔雞",
+        "深夜串燒",
+        "聚餐小酌"
+      ],
+      "googleMapsQuery": "雞老闆桶仔雞 萬隆店 台北市文山區羅斯福路五段69號",
+      "queueTip": {
+        "level": "high",
+        "label": "週末夜易客滿",
+        "tip": "桶仔雞現烤需候約 30 分鐘，五六晚間建議提前訂位"
+      }
+    },
+    {
+      "id": "wl-14",
+      "slug": "campus-gate-late-night",
+      "name": "校門口對面那家",
+      "enName": "Across the Campus Gate Late Night",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "宵夜滷味",
+      "cuisine": "深夜滷肉飯・關東煮拌麵",
+      "priceTier": "$",
+      "priceRange": "NT$60–150",
+      "rating": 4.4,
+      "reviewCount": "60+",
+      "accentColor": "#6e4b32",
+      "archetype": "stall",
+      "awningColor": "#9c704e",
+      "roofStyle": "canopy",
+      "widthScale": 0.92,
+      "signShort": "校門口那家",
+      "signatureDishes": [
+        "古早味手切滷肉飯",
+        "油蔥豬油拌麵",
+        "高湯關東煮蘿蔔黑輪拼盤"
+      ],
+      "selectionReason": "師大分部校門口對面的學生口袋深夜宵夜，平日一路營業至凌晨 01:00，銅板價就能吃到熱騰騰拌飯與關東煮。",
+      "description": "專為夜讀學生與晚歸通勤族點燈的深夜小吃攤，主打香氣撲鼻的滷肉飯、豬油拌飯與油蔥拌麵，搭配滾著柴魚高湯的關東煮白蘿蔔、黃金豆腐與煙燻豬耳朵。百元出頭就能暖胃飽餐，是平日深夜最親切的熱食補給站。",
+      "address": "台北市文山區羅斯福路五段25號",
+      "nearestExit": "萬隆站 4 號出口步行 8 分鐘",
+      "phone": "",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "tue": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "wed": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "thu": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "fri": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "sat": []
+      },
+      "tags": [
+        "營業至01:00",
+        "師大分部宵夜",
+        "滷肉飯關東煮",
+        "銅板熱食"
+      ],
+      "googleMapsQuery": "校門口對面那家 台北市文山區羅斯福路五段25號",
+      "queueTip": {
+        "level": "fast",
+        "label": "深夜免久候",
+        "tip": "22:00 後學生宵夜時段人較多，出餐迅速"
+      }
+    },
+    {
+      "id": "wl-15",
+      "slug": "mcdonalds-xinglong-24h",
+      "name": "麥當勞（台北興隆店）",
+      "enName": "McDonald's Taipei Xinglong",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "宵夜滷味",
+      "cuisine": "24小時速食・漢堡炸雞・深夜補給",
+      "priceTier": "$",
+      "priceRange": "NT$120–250",
+      "rating": 4.0,
+      "reviewCount": "2,600+",
+      "accentColor": "#d92b2b",
+      "awningColor": "#a81d1d",
+      "archetype": "shopfront",
+      "roofStyle": "cutaway",
+      "widthScale": 1.12,
+      "signShort": "興隆麥當勞",
+      "signatureDishes": [
+        "大麥克套餐",
+        "勁辣雞腿堡",
+        "麥克雞塊宵夜組"
+      ],
+      "selectionReason": "文山區萬隆・興隆路沿線最穩定的 24 小時深夜亮燈補給站，無論凌晨一點或三點都能吃到熱騰騰漢堡薯條。",
+      "description": "座落於興隆路三段主幹道的 24 小時門市，明亮寬敞且出餐快速，是萬隆與文山區夜班族、趕報告學生午夜肚子餓時最可靠的深夜去處。",
+      "address": "台北市文山區興隆路三段54號",
+      "nearestExit": "萬隆站轉乘興隆路約 6 分鐘",
+      "phone": "02-2934-5525",
+      "hours": {
+        "sun": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "mon": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "tue": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            0,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "24小時營業",
+        "萬隆宵夜",
+        "深夜補給",
+        "快速出餐"
+      ],
+      "googleMapsQuery": "麥當勞 台北興隆店 台北市文山區興隆路三段54號",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐快速",
+        "tip": "24小時營業（凌晨約03:45–04:45清潔維護可能僅限部分品項），宵夜時段自助點餐機免久候。"
+      }
+    },
+    {
+      "id": "wl-16",
+      "slug": "218-boneless-fried-chicken",
+      "name": "218無骨鹽酥雞（萬隆創始店）",
+      "enName": "218 Boneless Fried Chicken",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "宵夜滷味",
+      "cuisine": "里肌無骨鹽酥雞・在地老字號宵夜",
+      "priceTier": "$",
+      "priceRange": "NT$90–200",
+      "rating": 4.7,
+      "reviewCount": "500+",
+      "accentColor": "#b5482a",
+      "archetype": "stall",
+      "awningColor": "#de6d49",
+      "roofStyle": "canopy",
+      "widthScale": 0.94,
+      "signShort": "218鹽酥雞",
+      "signatureDishes": [
+        "嚴選里肌無骨鹽酥雞",
+        "酥炸手工甜不辣",
+        "九層塔蒜香炸四季豆"
+      ],
+      "selectionReason": "羅斯福路五段 218 巷口經營多年的萬隆創始老攤，嚴選無骨雞里肌搭脫油機工藝，營業至凌晨 00:30 口碑極佳。",
+      "description": "萬隆在地人從小吃到大的深夜炸物地標，堅持採用去骨里肌肉塊醃製，現炸後經離心機徹底脫油，入口外酥內嫩不顯油膩。價格平實、食材新鮮乾淨，每到宵夜時段門口總聚集等餐熟客。",
+      "address": "台北市文山區羅斯福路五段218巷7號1樓",
+      "nearestExit": "萬隆站 3 號出口步行 2 分鐘",
+      "phone": "02-2935-9004",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            990,
+            1470
+          ]
+        ],
+        "tue": [
+          [
+            990,
+            1470
+          ]
+        ],
+        "wed": [
+          [
+            990,
+            1470
+          ]
+        ],
+        "thu": [
+          [
+            990,
+            1470
+          ]
+        ],
+        "fri": [
+          [
+            990,
+            1470
+          ]
+        ],
+        "sat": [
+          [
+            990,
+            1470
+          ]
+        ]
+      },
+      "tags": [
+        "營業至00:30",
+        "萬隆創始店",
+        "離心脫油",
+        "218巷宵夜"
+      ],
+      "googleMapsQuery": "218無骨鹽酥雞 台北市文山區羅斯福路五段218巷7號",
+      "queueTip": {
+        "level": "high",
+        "label": "熱門常排隊",
+        "tip": "熟客多會提前致電預訂，現場點餐約需等 10–15 分鐘"
+      }
+    },
+    {
+      "id": "wl-17",
+      "slug": "gujia-sishen-soup",
+      "name": "谷家四神湯",
+      "enName": "Gujia Sishen Herbal Soup",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "宵夜滷味",
+      "cuisine": "乳白四神湯・古早味控肉飯刈包",
+      "priceTier": "$",
+      "priceRange": "NT$70–160",
+      "rating": 4.7,
+      "reviewCount": "1,000+",
+      "accentColor": "#7a5b3e",
+      "archetype": "shopfront",
+      "awningColor": "#a8835e",
+      "roofStyle": "canopy",
+      "widthScale": 0.98,
+      "signShort": "谷家四神湯",
+      "signatureDishes": [
+        "四神綜合豬腸豬肚湯",
+        "古早味肥瘦控肉飯",
+        "招牌花生粉控肉刈包"
+      ],
+      "selectionReason": "興隆路一段從午間一路營業至凌晨 01:00 的高分暖胃熱食店，無腥味乳白四神湯配刈包與滷肉飯深受夜貓族推崇。",
+      "description": "全天候不斷電供應至凌晨一點的台式傳統小吃店，招牌四神綜合湯將豬腸與豬肚處理得乾淨軟彈、毫無腥味，湯頭乳白溫潤帶淡淡酒香。再配上一份肥嫩控肉飯、刈包或乾麵滷味，深夜想喝熱湯吃飽飯最對味。",
+      "address": "台北市文山區興隆路一段283號1樓",
+      "nearestExit": "萬隆站 2 號出口步行 9 分鐘",
+      "phone": "0905-983-283",
+      "hours": {
+        "sun": [
+          [
+            690,
+            1500
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            1500
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            1500
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            1500
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            1500
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            1500
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1500
+          ]
+        ]
+      },
+      "tags": [
+        "營業至01:00",
+        "全天候熱湯",
+        "四神綜合湯",
+        "控肉飯刈包"
+      ],
+      "googleMapsQuery": "谷家四神湯 台北市文山區興隆路一段283號",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐快速",
+        "tip": "下午與深夜皆不斷電，外帶內用多於 5 分鐘內上桌"
+      }
+    },
+    {
+      "id": "wl-18",
+      "slug": "shochu-late-night-diner",
+      "name": "燒酒深夜食堂",
+      "enName": "Shochu Late-Night Izakaya",
+      "phase": 1,
+      "zoneId": "wanlong",
+      "category": "宵夜滷味",
+      "cuisine": "日式居酒屋・串燒・丼飯宵夜",
+      "priceTier": "$$",
+      "priceRange": "NT$350–650",
+      "rating": 4.4,
+      "reviewCount": "450+",
+      "accentColor": "#8c3b2b",
+      "awningColor": "#5e261b",
+      "archetype": "bistro",
+      "roofStyle": "cutaway",
+      "widthScale": 1.05,
+      "signShort": "燒酒食堂",
+      "signatureDishes": [
+        "鹽焗烤魚",
+        "明太子雞肉串",
+        "綜合生魚片丼"
+      ],
+      "selectionReason": "文山區興隆路高口碑日式深夜食堂，營業至凌晨 02:00，現烤串燒、鹽焗魚與刺身丼飯一次滿足。",
+      "description": "藏身興隆路巷內的溫馨日式深夜食堂，木質吧台搭配炭火串燒與澎湃海鮮料理，一路開到凌晨兩點，是萬隆與文山居民下班小酌宵夜的口袋名店。",
+      "address": "台北市文山區興隆路三段36巷3號1樓",
+      "nearestExit": "萬隆站轉乘興隆路約 6 分鐘",
+      "phone": "02-2931-2067",
+      "hours": {
+        "sun": [
+          [
+            1050,
+            1560
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            1050,
+            1560
+          ]
+        ],
+        "wed": [
+          [
+            1050,
+            1560
+          ]
+        ],
+        "thu": [
+          [
+            1050,
+            1560
+          ]
+        ],
+        "fri": [
+          [
+            1050,
+            1560
+          ]
+        ],
+        "sat": [
+          [
+            1050,
+            1560
+          ]
+        ]
+      },
+      "tags": [
+        "日式居酒屋",
+        "深夜食堂",
+        "凌晨兩點",
+        "串燒小酌",
+        "文山宵夜"
+      ],
+      "googleMapsQuery": "燒酒深夜食堂 台北市文山區興隆路三段36巷3號"
+    },
+    {
+      "id": "jm-01",
+      "slug": "yi-xing-lou",
+      "name": "義興樓",
+      "enName": "Yi Xing Lou Taiwanese Banquet",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "小吃",
+      "cuisine": "百年老字號古早味台菜・酒家菜",
+      "priceTier": "$$",
+      "priceRange": "NT$250–550",
+      "rating": 3.8,
+      "reviewCount": "1,400+",
+      "accentColor": "#9c3d28",
+      "archetype": "bistro",
+      "awningColor": "#c4623e",
+      "roofStyle": "cutaway",
+      "widthScale": 1.18,
+      "signShort": "義興樓台菜",
+      "signatureDishes": [
+        "金錢蝦餅",
+        "五香雞捲",
+        "蛋酥冬粉湯"
+      ],
+      "selectionReason": "創立逾八十年的景美傳奇老台菜館，曾獲米其林必比登推介，完整保留金錢蝦餅與酒家手路菜。",
+      "description": "佇立景文街超過八十載，是台北少數仍保有老式台菜與酒家菜韻味的經典餐館。手工現炸的金錢蝦餅酥香厚實、五香雞捲扎實入味，再點一鍋蛋酥冬粉湯或傳統卜肉，無論家庭聚餐或帶長輩回味古早味都極具代表性。",
+      "address": "台北市文山區景文街121號",
+      "nearestExit": "景美站 1 號出口步行 3 分鐘",
+      "phone": "02-2931-3966",
+      "hours": {
+        "sun": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "米其林必比登",
+        "八十年老店",
+        "古早味台菜",
+        "家庭聚餐"
+      ],
+      "googleMapsQuery": "義興樓 台北市文山區景文街121號",
+      "queueTip": {
+        "level": "high",
+        "label": "假日建議訂位",
+        "tip": "週末午晚餐圓桌易客滿，建議提前去電預約，僅收現金"
+      }
+    },
+    {
+      "id": "jm-02",
+      "slug": "goose-mama-noodles",
+      "name": "鵝媽媽鵝肉切仔麵",
+      "enName": "Goose Mama Cut Noodles",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "麵飯",
+      "cuisine": "米其林推薦煙燻鵝肉・切仔麵",
+      "priceTier": "$",
+      "priceRange": "NT$70–220",
+      "rating": 4.2,
+      "reviewCount": "1,200+",
+      "accentColor": "#a85232",
+      "archetype": "shopfront",
+      "awningColor": "#d17e47",
+      "roofStyle": "cutaway",
+      "widthScale": 1.05,
+      "signShort": "鵝媽媽切仔麵",
+      "signatureDishes": [
+        "煙燻鵝肉切盤",
+        "古早味切仔麵",
+        "鵝油拌飯"
+      ],
+      "selectionReason": "連年獲米其林指南推介的景美代表性名店，遷至景後街新店面後環境更舒適，午晚餐人潮依舊絡繹不絕。",
+      "description": "從景美夜市攤位起家並搬遷至景後街寬敞店面，以肉質鮮嫩多汁、毫無腥味的煙燻與白切鵝肉打響名號。切一盤油亮帶甜的鵝肉，配上一碗清甜大骨湯頭切仔麵或淋滿油蔥的鵝油拌飯，是在地人吃不膩的台式正餐。",
+      "address": "台北市文山區景後街129號1樓",
+      "nearestExit": "景美站 2 號出口步行 4 分鐘",
+      "phone": "0981-089-096",
+      "hours": {
+        "sun": [
+          [
+            720,
+            1350
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            720,
+            1350
+          ]
+        ],
+        "wed": [
+          [
+            720,
+            1350
+          ]
+        ],
+        "thu": [
+          [
+            720,
+            1350
+          ]
+        ],
+        "fri": [
+          [
+            720,
+            1350
+          ]
+        ],
+        "sat": [
+          [
+            720,
+            1350
+          ]
+        ]
+      },
+      "tags": [
+        "米其林推介",
+        "煙燻鵝肉",
+        "切仔麵",
+        "午晚不斷電"
+      ],
+      "googleMapsQuery": "鵝媽媽鵝肉切仔麵 台北市文山區景後街129號1樓",
+      "queueTip": {
+        "level": "high",
+        "label": "晚餐易排隊",
+        "tip": "傍晚 6 點後內用與外帶人潮多，建議避開尖峰或提前點切盤"
+      }
+    },
+    {
+      "id": "jm-03",
+      "slug": "gao-double-tube-sishen-soup",
+      "name": "高雙管四神湯",
+      "enName": "Gao Double-Tube Sishen Soup",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "小吃",
+      "cuisine": "五十年雙管四神湯・油飯・蚵仔麵線",
+      "priceTier": "$",
+      "priceRange": "NT$55–140",
+      "rating": 4.2,
+      "reviewCount": "2,400+",
+      "accentColor": "#8c4a2f",
+      "archetype": "stall",
+      "awningColor": "#c97a40",
+      "roofStyle": "canopy",
+      "widthScale": 0.96,
+      "signShort": "高雙管四神湯",
+      "signatureDishes": [
+        "雙管四神湯",
+        "古早味油飯",
+        "綜合蚵仔麵線"
+      ],
+      "selectionReason": "創立於 1966 年的景美夜市鎮市老攤，獨門「小腸套小腸」雙管工法與油飯組合累積逾兩千則好評。",
+      "description": "深耕景美街超過半世紀，招牌雙管四神湯費工將豬小腸層層相套，清理得潔淨無腥味，入口雙倍脆彈有嚼勁，搭配薏仁香氣濃郁的藥膳湯頭極為暖胃。老饕標配必再點一碗粒粒分明的古早味油飯或蚵仔麵線，一餐飽足又過癮。",
+      "address": "台北市文山區景美街139號",
+      "nearestExit": "景美站 1 號出口步行 4 分鐘",
+      "phone": "0989-208-246",
+      "hours": {
+        "sun": [
+          [
+            930,
+            1350
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            930,
+            1350
+          ]
+        ],
+        "wed": [
+          [
+            930,
+            1350
+          ]
+        ],
+        "thu": [
+          [
+            930,
+            1350
+          ]
+        ],
+        "fri": [
+          [
+            930,
+            1350
+          ]
+        ],
+        "sat": [
+          [
+            930,
+            1350
+          ]
+        ]
+      },
+      "tags": [
+        "五十年老店",
+        "景美夜市必吃",
+        "雙管四神湯",
+        "古早味油飯"
+      ],
+      "googleMapsQuery": "高雙管四神湯 台北市文山區景美街139號",
+      "queueTip": {
+        "level": "fast",
+        "label": "排隊但出餐快",
+        "tip": "點餐動線順暢翻桌快，通常 5–10 分鐘內即可入座"
+      }
+    },
+    {
+      "id": "jm-04",
+      "slug": "jingmei-ancestral-beef-noodles",
+      "name": "景美祖傳牛肉麵",
+      "enName": "Jingmei Ancestral Beef Noodles",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "麵飯",
+      "cuisine": "五十年市場川味牛肉麵・手工餛飩",
+      "priceTier": "$",
+      "priceRange": "NT$90–180",
+      "rating": 4.0,
+      "reviewCount": "260+",
+      "accentColor": "#7a3424",
+      "archetype": "stall",
+      "awningColor": "#b85c3a",
+      "roofStyle": "canopy",
+      "widthScale": 0.94,
+      "signShort": "祖傳牛肉麵",
+      "signatureDishes": [
+        "紅燒牛肉麵",
+        "牛肉湯餛飩麵",
+        "半筋半肉麵"
+      ],
+      "selectionReason": "藏身景文街傳統市場逾五十年的老字號麵攤，濃郁蒜香川味湯底搭手工餛飩是在地熟客的私房正餐。",
+      "description": "走進景美市場轉角就能聞到陣陣紅燒牛油與蔥蒜香氣，這家傳承近一甲子的牛肉麵攤沒有華麗門面，卻以溫潤帶豆瓣微辣的湯頭與燉得軟嫩入味的牛腱擄獲在地老饕。內行吃法必點牛肉麵加手工自包餛飩，午餐到晚餐一路不斷電供應。",
+      "address": "台北市文山區景文街133號",
+      "nearestExit": "景美站 1 號出口步行 3 分鐘",
+      "phone": "0932-395-806",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1230
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1230
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "五十年老店",
+        "川味紅燒",
+        "市場隱藏美食",
+        "午晚不斷電"
+      ],
+      "googleMapsQuery": "景美祖傳牛肉麵 台北市文山區景文街133號"
+    },
+    {
+      "id": "jm-05",
+      "slug": "rian-curry-jingmei",
+      "name": "利庵咖哩（景美店）",
+      "enName": "Rian Spice Curry",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "異國料理",
+      "cuisine": "北海道職人歐風熟成咖哩・手打漢堡排",
+      "priceTier": "$$",
+      "priceRange": "NT$200–340",
+      "rating": 4.7,
+      "reviewCount": "450+",
+      "accentColor": "#8f5b28",
+      "archetype": "bistro",
+      "awningColor": "#c98b3e",
+      "roofStyle": "cutaway",
+      "widthScale": 1.02,
+      "signShort": "利庵咖哩",
+      "signatureDishes": [
+        "手打漢堡排歐風咖哩",
+        "香料熟成牛肉咖哩",
+        "炙燒起司咖哩飯"
+      ],
+      "selectionReason": "北海道札幌老闆親手熬煮的限量熟成咖哩，以 4.7★ 高評價成為景美與世新學區最具質感的日式正餐。",
+      "description": "隱身景興路靜巷內、圖書館景新分館對面，每日手工熬製限量約 50 份的香料歐風熟成咖哩，層次厚實且不死鹹。搭配現煎多汁的手打漢堡排與土鍋炊煮的白飯，內用還可無限續味噌湯與麥茶，是景美巷弄裡極具溫度的職人食堂。",
+      "address": "台北市文山區景興路282巷3號",
+      "nearestExit": "景美站 2 號出口步行 5 分鐘",
+      "phone": "02-2932-5700",
+      "hours": {
+        "sun": [
+          [
+            660,
+            900
+          ],
+          [
+            1020,
+            1200
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            680,
+            870
+          ],
+          [
+            1020,
+            1200
+          ]
+        ],
+        "wed": [
+          [
+            680,
+            870
+          ],
+          [
+            1020,
+            1200
+          ]
+        ],
+        "thu": [
+          [
+            680,
+            870
+          ],
+          [
+            1020,
+            1200
+          ]
+        ],
+        "fri": [
+          [
+            680,
+            870
+          ],
+          [
+            1020,
+            1200
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            900
+          ],
+          [
+            1020,
+            1200
+          ]
+        ]
+      },
+      "tags": [
+        "日本職人",
+        "限量熟成咖哩",
+        "手打漢堡排",
+        "Google高分"
+      ],
+      "googleMapsQuery": "利庵咖哩 台北市文山區景興路282巷3號",
+      "queueTip": {
+        "level": "high",
+        "label": "每日限量售完為止",
+        "tip": "咖哩每日限量約 50 份，建議開門後早點抵達，僅收現金"
+      }
+    },
+    {
+      "id": "jm-06",
+      "slug": "mint-pasta-jingmei",
+      "name": "MINT PASTA 綠薄荷麵食坊",
+      "enName": "Mint Pasta",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "異國料理",
+      "cuisine": "世新二十年人氣平價義大利麵・焗烤",
+      "priceTier": "$",
+      "priceRange": "NT$145–240",
+      "rating": 4.4,
+      "reviewCount": "5,000+",
+      "accentColor": "#3d7a64",
+      "archetype": "bistro",
+      "awningColor": "#5fa389",
+      "roofStyle": "cutaway",
+      "widthScale": 1.15,
+      "signShort": "綠薄荷義麵",
+      "signatureDishes": [
+        "粉紅醬起司雞肉麵",
+        "奶油燻鮭魚義大利麵",
+        "酥皮濃湯"
+      ],
+      "selectionReason": "深耕景美與世新學區逾二十年、累積破五千則評論的國民義大利麵名店，平價飽足且不收服務費。",
+      "description": "從世新學生到在地家庭都熟知的巷弄人氣義麵館，寬敞明亮的空間內總瀰漫著濃郁奶香與蒜香。招牌粉紅醬雞肉麵醬汁濃稠滑順、份量大方且可免費加麵，搭配一碗酥皮濃湯就是百元級的高滿足正餐，午晚餐幾乎座無虛席。",
+      "address": "台北市文山區景興路274之2號",
+      "nearestExit": "景美站 2 號出口步行 4 分鐘",
+      "phone": "02-2933-0811",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "五千則好評",
+        "世新必吃",
+        "高CP值義麵",
+        "可免費加麵"
+      ],
+      "googleMapsQuery": "MINT PASTA 綠薄荷麵食坊 台北市文山區景興路274之2號",
+      "queueTip": {
+        "level": "high",
+        "label": "尖峰常客滿",
+        "tip": "內用座位多但翻桌快，僅收現金且供餐至 21:00"
+      }
+    },
+    {
+      "id": "jm-07",
+      "slug": "jingmei-vietnamese-eatery",
+      "name": "景美越南小吃",
+      "enName": "Jingmei Vietnamese Pho & Rolls",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "異國料理",
+      "cuisine": "道地越式生牛肉河粉・生春捲・法國麵包",
+      "priceTier": "$",
+      "priceRange": "NT$90–180",
+      "rating": 4.4,
+      "reviewCount": "4,000+",
+      "accentColor": "#3e6e48",
+      "archetype": "shopfront",
+      "awningColor": "#63966d",
+      "roofStyle": "cutaway",
+      "widthScale": 1.06,
+      "signShort": "景美越南小吃",
+      "signatureDishes": [
+        "生牛肉河粉",
+        "鮮蝦越式生春捲",
+        "酥脆越式法國麵包"
+      ],
+      "selectionReason": "累積四千則以上評論的景美夜市人氣越菜館，出餐飛快且有冷氣內用區，是夏天清爽正餐的首選。",
+      "description": "位在景美街與景後街交會處的熱鬧店面，無論午餐或晚餐都可見熟客大口吸著清爽牛骨湯頭的生牛肉河粉。薄透米紙包進整尾鮮蝦與米線的生春捲蘸魚露酸甜開胃，搭配烤得外酥內軟的越式法國麵包，平價又道地。",
+      "address": "台北市文山區景美街75號",
+      "nearestExit": "景美站 1 號出口步行 4 分鐘",
+      "phone": "0938-490-165",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1345
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            900
+          ],
+          [
+            960,
+            1345
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            900
+          ],
+          [
+            960,
+            1345
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            900
+          ],
+          [
+            960,
+            1345
+          ]
+        ],
+        "thu": [],
+        "fri": [
+          [
+            660,
+            900
+          ],
+          [
+            960,
+            1345
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1345
+          ]
+        ]
+      },
+      "tags": [
+        "四千則好評",
+        "生牛肉河粉",
+        "鮮蝦生春捲",
+        "出餐迅速"
+      ],
+      "googleMapsQuery": "景美越南小吃 台北市文山區景美街75號",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐快翻桌快",
+        "tip": "用餐尖峰人多但店員手腳俐落，入座後很快就能上菜"
+      }
+    },
+    {
+      "id": "jm-08",
+      "slug": "thai-boat-house",
+      "name": "泰船屋",
+      "enName": "Thai Boat House (บ้านเรือไทย)",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "異國料理",
+      "cuisine": "曼谷道地泰式船麵・酸辣湯麵・泰奶",
+      "priceTier": "$",
+      "priceRange": "NT$120–220",
+      "rating": 4.7,
+      "reviewCount": "320+",
+      "accentColor": "#a6562e",
+      "archetype": "shopfront",
+      "awningColor": "#d6824b",
+      "roofStyle": "cutaway",
+      "widthScale": 0.95,
+      "signShort": "泰船屋船麵",
+      "signatureDishes": [
+        "招牌濃郁牛肉船麵",
+        "泰式酸辣冬蔭功湯麵",
+        "手標泰式奶茶"
+      ],
+      "selectionReason": "羅斯福路六段少見的道地泰國船麵專賣店，進口香料現熬濃郁湯頭拿下 4.7★ 高口碑。",
+      "description": "隱身羅斯福路六段巷弄後棟的特色小店，專賣在台北難得一見的曼谷街頭船麵。以多種泰國進口香料慢火熬出的深褐色湯底濃醇回甘，配上彈牙細米線、軟嫩肉片與酥脆炸豬皮，再來一杯濃香冰泰奶，一秒直飛曼谷街頭。",
+      "address": "台北市文山區羅斯福路六段319號後棟1樓",
+      "nearestExit": "景美站 2 號出口步行 3 分鐘",
+      "phone": "0906-213-737",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "泰式船麵",
+        "道地香料湯頭",
+        "巷弄隱藏店",
+        "Google高分"
+      ],
+      "googleMapsQuery": "泰船屋 台北市文山區羅斯福路六段319號後棟1樓"
+    },
+    {
+      "id": "jm-09",
+      "slug": "ishikawa-japanese-dining",
+      "name": "石川日式食堂（文山景華店）",
+      "enName": "Ishikawa Japanese Dining",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "異國料理",
+      "cuisine": "三十年在地日本料理・現流刺身・定食",
+      "priceTier": "$$",
+      "priceRange": "NT$220–520",
+      "rating": 4.4,
+      "reviewCount": "1,200+",
+      "accentColor": "#2e4d66",
+      "archetype": "bistro",
+      "awningColor": "#4f7494",
+      "roofStyle": "cutaway",
+      "widthScale": 1.12,
+      "signShort": "石川日本料理",
+      "signatureDishes": [
+        "鮭魚毛毛蟲壽司",
+        "綜合刺身生魚片丼",
+        "鹽烤松阪豬定食"
+      ],
+      "selectionReason": "深耕景華公園對面三十年的高口碑日式食堂，本港現流漁獲新鮮且不收服務費，聚餐與平日定食皆宜。",
+      "description": "在地人從小吃到大的老字號日料餐館，白天主打高性價比的日式定食、厚切綜合生魚片丼與粒粒分明的鮭魚炒飯，晚間則洋溢溫馨的家庭食堂氛圍。招牌炙燒鮭魚毛毛蟲壽司香氣四溢，是景美少數兼顧鮮度與荷包的質感日料。",
+      "address": "台北市文山區景華街60號",
+      "nearestExit": "景美站 2 號出口步行 6 分鐘",
+      "phone": "02-2934-5970",
+      "hours": {
+        "sun": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "三十年老店",
+        "現流生魚片",
+        "高CP值定食",
+        "免服務費"
+      ],
+      "googleMapsQuery": "石川日式食堂 台北市文山區景華街60號",
+      "queueTip": {
+        "level": "high",
+        "label": "假日易客滿",
+        "tip": "店內座位有限且在地回頭客多，週末用餐建議提前致電訂位"
+      }
+    },
+    {
+      "id": "jm-10",
+      "slug": "alley-rice-noodle-soup",
+      "name": "巷仔內米粉湯",
+      "enName": "Alley Rice Noodle Soup",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "小吃",
+      "cuisine": "三十年古早味米粉湯・炸紅燒肉・黑白切",
+      "priceTier": "$",
+      "priceRange": "NT$60–150",
+      "rating": 4.1,
+      "reviewCount": "1,600+",
+      "accentColor": "#965434",
+      "archetype": "shopfront",
+      "awningColor": "#c97d4b",
+      "roofStyle": "canopy",
+      "widthScale": 0.98,
+      "signShort": "巷仔內米粉湯",
+      "signatureDishes": [
+        "古早味粗米粉湯",
+        "現炸酥香紅燒肉",
+        "手工炸豆腐與黑白切"
+      ],
+      "selectionReason": "景美夜市傳承逾三十年的排隊米粉湯名店，遷入景美街新店面後環境明亮，銅板價還可免費續大骨湯。",
+      "description": "從舊市場鐵皮屋一路紅到景美街新店面，始終維持銅板價與暖心人情味。粗米粉吸飽濃郁鮮甜的大骨熬煮湯頭，內用還能免費續湯；再切上一盤外酥內嫩的現炸紅燒肉、炸豆腐、糯米腸與各式黑白切，是逛夜市最療癒的晚餐風景。",
+      "address": "台北市文山區景美街80號",
+      "nearestExit": "景美站 1 號出口步行 4 分鐘",
+      "phone": "0920-252-369",
+      "hours": {
+        "sun": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "mon": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "tue": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "wed": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "thu": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "fri": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "sat": [
+          [
+            1020,
+            1380
+          ]
+        ]
+      },
+      "tags": [
+        "三十年老店",
+        "免費續湯",
+        "黑白切炸物",
+        "銅板晚餐"
+      ],
+      "googleMapsQuery": "巷仔內米粉湯 台北市文山區景美街80號",
+      "queueTip": {
+        "level": "fast",
+        "label": "翻桌速度極快",
+        "tip": "晚餐尖峰雖常排隊但上菜神速，稍候片刻即可入座"
+      }
+    },
+    {
+      "id": "jm-11",
+      "slug": "yang-handmade-dumplings",
+      "name": "楊家手工水餃",
+      "enName": "Yang's Handmade Dumplings",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "麵飯",
+      "cuisine": "三十年現包手工水餃・酸辣湯",
+      "priceTier": "$",
+      "priceRange": "NT$75–140",
+      "rating": 4.1,
+      "reviewCount": "1,300+",
+      "accentColor": "#87432a",
+      "archetype": "stall",
+      "awningColor": "#bd6b42",
+      "roofStyle": "canopy",
+      "widthScale": 0.95,
+      "signShort": "楊家手工水餃",
+      "signatureDishes": [
+        "高麗菜鮮肉水餃",
+        "韭菜鮮肉水餃",
+        "古早味酸辣湯"
+      ],
+      "selectionReason": "世新大學學生與在地人共同的宵夜與晚餐記憶，三十年來專注現包高麗菜與韭菜兩種水餃，皮薄多汁。",
+      "description": "藏身景後街與景美市場交界的傳奇水餃店，每逢傍晚開賣便大排長龍。只賣高麗菜與韭菜兩款口味卻屹立逾三十年，水餃皮薄透有嚼勁、內餡飽滿噴汁，韭菜清香不嗆口，配一碗料多微酸的酸辣湯就是簡單卻極致滿足的一餐。",
+      "address": "台北市文山區景後街176號",
+      "nearestExit": "景美站 1 號出口步行 5 分鐘",
+      "phone": "0910-111-640",
+      "hours": {
+        "sun": [
+          [
+            1020,
+            1410
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            1020,
+            1410
+          ]
+        ],
+        "wed": [
+          [
+            1020,
+            1410
+          ]
+        ],
+        "thu": [
+          [
+            1020,
+            1410
+          ]
+        ],
+        "fri": [
+          [
+            1020,
+            1410
+          ]
+        ],
+        "sat": [
+          [
+            1020,
+            1410
+          ]
+        ]
+      },
+      "tags": [
+        "三十年老店",
+        "現包水餃",
+        "世新學生最愛",
+        "銅板正餐"
+      ],
+      "googleMapsQuery": "楊家手工水餃 台北市文山區景後街176號",
+      "queueTip": {
+        "level": "high",
+        "label": "尖峰須抽號碼牌",
+        "tip": "傍晚 6–8 點排隊人潮多，內用有最低顆數限制，建議早點到"
+      }
+    },
+    {
+      "id": "jm-12",
+      "slug": "cai-stir-fry-lamb",
+      "name": "蔡家炒羊肉",
+      "enName": "Cai's Stir-Fried Lamb",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "麵飯",
+      "cuisine": "景美夜市鐵板沙茶炒羊肉・炒麵飯",
+      "priceTier": "$",
+      "priceRange": "NT$100–190",
+      "rating": 4.2,
+      "reviewCount": "950+",
+      "accentColor": "#a14626",
+      "archetype": "stall",
+      "awningColor": "#d16d3b",
+      "roofStyle": "canopy",
+      "widthScale": 0.97,
+      "signShort": "蔡家炒羊肉",
+      "signatureDishes": [
+        "沙茶羊肉炒麵",
+        "鐵板羊肉蛋炒飯",
+        "薑絲羊肉清湯"
+      ],
+      "selectionReason": "景美夜市最具代表性的大火快炒羊肉攤，份量豪邁、鑊氣十足，晚餐到深夜前皆座無虛席。",
+      "description": "位在景美市場後段入口第一攤，遠遠就能聽見鐵板快炒的滋滋聲響與撲鼻沙茶香。大火爆炒的羊肉片鮮嫩不羶，拌入青菜與油麵或粒粒分明的蛋炒飯，再搭一碗鮮甜薑絲羊肉清湯，是下班下課想大口扒飯吃飽的夜市首選。",
+      "address": "台北市文山區景美街123-1號",
+      "nearestExit": "景美站 1 號出口步行 4 分鐘",
+      "phone": "0936-084-081",
+      "hours": {
+        "sun": [
+          [
+            990,
+            1410
+          ]
+        ],
+        "mon": [
+          [
+            990,
+            1410
+          ]
+        ],
+        "tue": [
+          [
+            990,
+            1410
+          ]
+        ],
+        "wed": [
+          [
+            990,
+            1410
+          ]
+        ],
+        "thu": [],
+        "fri": [
+          [
+            990,
+            1410
+          ]
+        ],
+        "sat": [
+          [
+            990,
+            1410
+          ]
+        ]
+      },
+      "tags": [
+        "鐵板鑊氣",
+        "沙茶炒羊肉",
+        "景美夜市招牌",
+        "高CP值"
+      ],
+      "googleMapsQuery": "蔡家炒羊肉 台北市文山區景美街123-1號"
+    },
+    {
+      "id": "jm-13",
+      "slug": "chicken-boss-jingmei",
+      "name": "雞老闆桶仔雞（景美店）",
+      "enName": "Chicken Boss Barrel Chicken",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "宵夜滷味",
+      "cuisine": "深夜現烤桶仔雞・串燒居酒屋・熱炒",
+      "priceTier": "$$",
+      "priceRange": "NT$300–600",
+      "rating": 4.3,
+      "reviewCount": "280+",
+      "accentColor": "#b54924",
+      "archetype": "bistro",
+      "awningColor": "#de6e3a",
+      "roofStyle": "cutaway",
+      "widthScale": 1.14,
+      "signShort": "雞老闆桶仔雞",
+      "signatureDishes": [
+        "藥膳現烤桶仔雞",
+        "明太子馬鈴薯串燒",
+        "台式麻油雞湯"
+      ],
+      "selectionReason": "景文街上營業至凌晨 02:30 的人氣深夜聚餐據點，現烤桶仔雞搭配串燒與熱炒，免服務費且不限時。",
+      "description": "緊鄰捷運景美站出口的深夜熱鬧據點，以獨家藥膳醃製並現場高溫悶烤的桶仔雞聞名，外皮金黃酥脆、撕開肉汁四溢。除了整隻烤雞，更供應多款居酒屋風炭烤串燒、炸物與熱湯，一路營業至凌晨兩點半，是夜貓族揪團吃肉小酌的首選。",
+      "address": "台北市文山區景文街27號",
+      "nearestExit": "景美站 2 號出口步行 2 分鐘",
+      "phone": "02-8931-6888",
+      "hours": {
+        "sun": [
+          [
+            1020,
+            1590
+          ]
+        ],
+        "mon": [
+          [
+            1020,
+            1590
+          ]
+        ],
+        "tue": [
+          [
+            1020,
+            1590
+          ]
+        ],
+        "wed": [
+          [
+            1020,
+            1590
+          ]
+        ],
+        "thu": [
+          [
+            1020,
+            1590
+          ]
+        ],
+        "fri": [
+          [
+            1020,
+            1590
+          ]
+        ],
+        "sat": [
+          [
+            1020,
+            1590
+          ]
+        ]
+      },
+      "tags": [
+        "營業至02:30",
+        "現烤桶仔雞",
+        "深夜串燒",
+        "免服務費"
+      ],
+      "googleMapsQuery": "雞老闆桶仔雞（景美店） 台北市文山區景文街27號",
+      "queueTip": {
+        "level": "high",
+        "label": "烤雞須現烤等候",
+        "tip": "桶仔雞現烤約需 40 分鐘，建議訂位時提前預訂烤雞"
+      }
+    },
+    {
+      "id": "jm-14",
+      "slug": "rododo-hotpot-jingmei",
+      "name": "肉多多火鍋（台北景美店）",
+      "enName": "Rododo Hot Pot Jingmei",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "宵夜滷味",
+      "cuisine": "深夜大份量肉盤鍋物・蔬食自助吧",
+      "priceTier": "$$",
+      "priceRange": "NT$350–650",
+      "rating": 4.5,
+      "reviewCount": "2,700+",
+      "accentColor": "#a82d2d",
+      "archetype": "bistro",
+      "awningColor": "#d14d43",
+      "roofStyle": "cutaway",
+      "widthScale": 1.2,
+      "signShort": "肉多多火鍋",
+      "signatureDishes": [
+        "爆炒招牌石頭鍋",
+        "大肉盤雪花牛鍋",
+        "無限蔬食與霜淇淋吧"
+      ],
+      "selectionReason": "累積逾兩千七百則 4.5★ 好評的景美深夜鍋物霸主，全週營業至凌晨 02:00，加班後也能大口涮肉。",
+      "description": "就在捷運景美站 1 號出口步行一分鐘處，主打現場爆炒出迷人香氣的招牌石頭鍋與超澎湃肉盤，搭配近四十種時蔬、火鍋料、滷肉飯與飲料冰品無限享用的自助吧。無論平日或假日皆營業至凌晨兩點，是景美夜貓族暖胃吃鍋的頭號據點。",
+      "address": "台北市文山區景文街42號2樓",
+      "nearestExit": "景美站 1 號出口步行 1 分鐘",
+      "phone": "02-2933-2212",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1560
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            930
+          ],
+          [
+            1050,
+            1560
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            930
+          ],
+          [
+            1050,
+            1560
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            930
+          ],
+          [
+            1050,
+            1560
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            930
+          ],
+          [
+            1050,
+            1560
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            930
+          ],
+          [
+            1050,
+            1560
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1560
+          ]
+        ]
+      },
+      "tags": [
+        "營業至02:00",
+        "爆炒石頭鍋",
+        "蔬食自助吧",
+        "兩千七百則好評"
+      ],
+      "googleMapsQuery": "肉多多火鍋（台北景美店） 台北市文山區景文街42號2樓",
+      "queueTip": {
+        "level": "high",
+        "label": "晚餐與宵夜熱門",
+        "tip": "最後點餐至凌晨 01:00，週末晚間建議線上先訂位"
+      }
+    },
+    {
+      "id": "jm-15",
+      "slug": "laojiuba-izakaya-jingmei",
+      "name": "老酒霸居酒屋（景美店）",
+      "enName": "Laojiuba Izakaya Jingmei",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "宵夜滷味",
+      "cuisine": "日式炭火串燒・炒烏龍・深夜小酌",
+      "priceTier": "$$",
+      "priceRange": "NT$350–650",
+      "rating": 4.8,
+      "reviewCount": "4,600+",
+      "accentColor": "#364559",
+      "archetype": "bistro",
+      "awningColor": "#5c708a",
+      "roofStyle": "cutaway",
+      "widthScale": 1.1,
+      "signShort": "老酒霸居酒屋",
+      "signatureDishes": [
+        "培根麻糬串燒",
+        "和風明太子炒烏龍",
+        "鹽烤松阪豬與鮭魚炒飯"
+      ],
+      "selectionReason": "羅斯福路六段巷內累積破四千六百則 4.8★ 好評的超高人氣居酒屋，全週營業至凌晨 01:00。",
+      "description": "走進羅斯福路六段巷弄裡暖黃燈光映照的日式酒場，耳邊流瀉輕鬆日本樂曲，氣氛自在不拘束。除了炭香十足的培根麻糬、鹽烤松阪豬等串燒，也提供鍋氣滿分的鮭魚炒飯與和風炒烏龍當正餐主食，營業到凌晨一點，是下班微醺聚餐的絕佳去處。",
+      "address": "台北市文山區羅斯福路六段455巷23號",
+      "nearestExit": "景美站 1 號出口步行 4 分鐘",
+      "phone": "02-2933-8880",
+      "hours": {
+        "sun": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "mon": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "tue": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "wed": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "thu": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "fri": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "sat": [
+          [
+            1080,
+            1500
+          ]
+        ]
+      },
+      "tags": [
+        "營業至01:00",
+        "四千六百則好評",
+        "日式串燒",
+        "深夜聚餐"
+      ],
+      "googleMapsQuery": "老酒霸居酒屋（景美店） 台北市文山區羅斯福路六段455巷23號",
+      "queueTip": {
+        "level": "high",
+        "label": "週五六常客滿",
+        "tip": "週末晚間與宵夜時段座位搶手，建議提前訂位"
+      }
+    },
+    {
+      "id": "jm-16",
+      "slug": "kouxuanpin-spicy-tofu-jingmei",
+      "name": "口吅品麻辣臭豆腐（景美店）",
+      "enName": "Kouxuanpin Spicy Stinky Tofu",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "宵夜滷味",
+      "cuisine": "深夜中藥麻辣臭豆腐・鴨血・腸旺細粉",
+      "priceTier": "$",
+      "priceRange": "NT$95–180",
+      "rating": 4.3,
+      "reviewCount": "1,100+",
+      "accentColor": "#9e2f24",
+      "archetype": "shopfront",
+      "awningColor": "#cc503d",
+      "roofStyle": "cutaway",
+      "widthScale": 1.0,
+      "signShort": "口吅品麻辣",
+      "signatureDishes": [
+        "招牌麻辣鴨血臭豆腐",
+        "麻辣腸旺細粉",
+        "百香果泡菜與酸梅湯"
+      ],
+      "selectionReason": "景美夜市少數設有內用座位且營業至凌晨 01:00 的熱騰騰宵夜名店，中藥香麻辣湯頭深受夜歸族喜愛。",
+      "description": "當景美夜市多數攤位在晚間十一點陸續收攤時，景美街上的口吅品仍亮著溫暖燈火。濃郁帶中藥與肉臊香氣的麻辣湯底將臭豆腐與滑嫩鴨血滷得極為入味，加點一份腸旺細粉或王子麵配酸甜百香果泡菜，是午夜時分最過癮的熱湯宵夜。",
+      "address": "台北市文山區景美街125號",
+      "nearestExit": "景美站 1 號出口步行 4 分鐘",
+      "phone": "02-8931-3887",
+      "hours": {
+        "sun": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "mon": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "tue": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "wed": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "thu": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "fri": [
+          [
+            1020,
+            1500
+          ]
+        ],
+        "sat": [
+          [
+            1020,
+            1500
+          ]
+        ]
+      },
+      "tags": [
+        "營業至01:00",
+        "麻辣鴨血臭豆腐",
+        "夜市深夜內用",
+        "腸旺細粉"
+      ],
+      "googleMapsQuery": "口吅品麻辣臭豆腐（景美店） 台北市文山區景美街125號"
+    },
+    {
+      "id": "jm-17",
+      "slug": "yoshinoya-jingmei",
+      "name": "吉野家（景美店）",
+      "enName": "Yoshinoya Jingmei",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "麵飯",
+      "cuisine": "深夜日式牛丼・豚丼・咖哩定食",
+      "priceTier": "$",
+      "priceRange": "NT$120–230",
+      "rating": 3.3,
+      "reviewCount": "800+",
+      "accentColor": "#d46422",
+      "archetype": "shopfront",
+      "awningColor": "#e6853c",
+      "roofStyle": "cutaway",
+      "widthScale": 1.04,
+      "signShort": "吉野家牛丼",
+      "signatureDishes": [
+        "招牌日式牛丼",
+        "翠玉子雙寶丼",
+        "和風照燒雞腿丼"
+      ],
+      "selectionReason": "週二至週六營業至清晨 04:00 的景文街深夜明燈，讓凌晨下班或熬夜趕報告的學生隨時吃得到熱騰騰丼飯。",
+      "description": "位在景文街核心幹道上，是景美商圈少數跨夜營業至凌晨四點的連鎖正餐據點。經典秘製醬汁燉煮的軟嫩牛肉片鋪滿熱騰騰白飯，搭配半熟溫泉蛋與熱味噌湯，出餐快速且獨食友善，無論深夜加班返家或清晨出門都能安心飽餐一頓。",
+      "address": "台北市文山區景文街99號",
+      "nearestExit": "景美站 1 號出口步行 2 分鐘",
+      "phone": "02-8932-1011",
+      "hours": {
+        "sun": [
+          [
+            300,
+            1320
+          ]
+        ],
+        "mon": [
+          [
+            600,
+            1320
+          ]
+        ],
+        "tue": [
+          [
+            600,
+            1680
+          ]
+        ],
+        "wed": [
+          [
+            300,
+            1680
+          ]
+        ],
+        "thu": [
+          [
+            300,
+            1680
+          ]
+        ],
+        "fri": [
+          [
+            300,
+            1680
+          ]
+        ],
+        "sat": [
+          [
+            300,
+            1680
+          ]
+        ]
+      },
+      "tags": [
+        "營業至04:00",
+        "日式牛丼",
+        "獨食友善",
+        "深夜熱食"
+      ],
+      "googleMapsQuery": "吉野家（景美店） 台北市文山區景文街99號"
+    },
+    {
+      "id": "jm-18",
+      "slug": "ahua-stir-fry-jingmei",
+      "name": "景美阿華熱炒",
+      "enName": "Jingmei Ahua Late-Night Stir-Fry",
+      "phase": 1,
+      "zoneId": "jingmei",
+      "category": "小吃",
+      "cuisine": "數十年市場深夜熱炒・沙茶炒牛・蚵仔煎",
+      "priceTier": "$",
+      "priceRange": "NT$90–200",
+      "rating": 4.1,
+      "reviewCount": "420+",
+      "accentColor": "#8f3f26",
+      "archetype": "stall",
+      "awningColor": "#bf613b",
+      "roofStyle": "canopy",
+      "widthScale": 0.96,
+      "signShort": "阿華熱炒",
+      "signatureDishes": [
+        "沙茶炒牛肉",
+        "古早味肉絲炒飯",
+        "現煎脆皮蚵仔煎"
+      ],
+      "selectionReason": "景美市場內傳承數十年的深夜平價熱炒攤，全週營業至凌晨 00:30，老闆免寫單的好記性與滿分鑊氣遠近馳名。",
+      "description": "盤踞景美街市場入口處數十年，每到深夜仍見爐火猛烈、鍋鏟翻飛。不必劃單就能記住滿場客人點菜的老闆功力了得，大火快炒出的沙茶牛肉、肉絲炒飯與焦香蚵仔煎價格親民又夠味，一路供應到半夜十二點半，是景美最具煙火氣的深夜熱炒正餐。",
+      "address": "台北市文山區景美街13號",
+      "nearestExit": "景美站 1 號出口步行 3 分鐘",
+      "phone": "0972-992-315",
+      "hours": {
+        "sun": [
+          [
+            960,
+            1470
+          ]
+        ],
+        "mon": [
+          [
+            960,
+            1470
+          ]
+        ],
+        "tue": [
+          [
+            960,
+            1470
+          ]
+        ],
+        "wed": [
+          [
+            960,
+            1470
+          ]
+        ],
+        "thu": [
+          [
+            960,
+            1470
+          ]
+        ],
+        "fri": [
+          [
+            960,
+            1470
+          ]
+        ],
+        "sat": [
+          [
+            960,
+            1470
+          ]
+        ]
+      },
+      "tags": [
+        "營業至00:30",
+        "市場老字號",
+        "平價熱炒",
+        "深夜鑊氣"
+      ],
+      "googleMapsQuery": "景美阿華熱炒 台北市文山區景美街13號"
     },
     {
       "id": "nu-01",
@@ -4598,6 +11006,512 @@
         "商務聚餐"
       ],
       "googleMapsQuery": "水粵香 粵菜餐廳 台北市大安區和平東路一段129-1號B1"
+    },
+    {
+      "id": "nu-13",
+      "slug": "dataipei-luwei-ntnu",
+      "name": "大台北平價滷味",
+      "enName": "Da Taipei Braised Luwei (Shida)",
+      "phase": 2,
+      "zoneId": "ntnu",
+      "category": "宵夜滷味",
+      "cuisine": "三十年老字號加熱滷味・藥膳滷汁・招牌辣醬",
+      "priceTier": "$",
+      "priceRange": "NT$90–200",
+      "rating": 4.2,
+      "reviewCount": "2,100+",
+      "accentColor": "#8c462b",
+      "archetype": "stall",
+      "awningColor": "#a85a3b",
+      "roofStyle": "canopy",
+      "widthScale": 1.0,
+      "signShort": "大台北滷味",
+      "signatureDishes": [
+        "藥膳滷汁王子麵與手工水晶餃",
+        "入味鴨血・大腸與百頁豆腐",
+        "獨門勁辣酸菜佐當季青菜"
+      ],
+      "selectionReason": "龍泉街屹立逾三十年的師大宵夜老字號，營業至凌晨 01:30，是師大夜市裡開得最晚、陪伴無數校友挑燈夜戰的熱滷味霸主。",
+      "description": "與燈籠滷味齊名的師大龍泉街經典熱滷味，攤位上數十種滷料任君挑選。清香不死鹹的淡雅中藥滷汁煮進王子麵、鴨血、脆腸與各類時蔬，起鍋必加一匙靈魂酸菜與特製辣醬，店內附設座位區，一路熱呼呼賣到凌晨一點半。",
+      "address": "台北市大安區龍泉街54號",
+      "nearestExit": "台電大樓站 3 號出口步行 5 分鐘",
+      "phone": "02-3365-1863",
+      "hours": {
+        "sun": [
+          [
+            960,
+            1530
+          ]
+        ],
+        "mon": [
+          [
+            960,
+            1530
+          ]
+        ],
+        "tue": [
+          [
+            960,
+            1530
+          ]
+        ],
+        "wed": [
+          [
+            960,
+            1530
+          ]
+        ],
+        "thu": [
+          [
+            960,
+            1530
+          ]
+        ],
+        "fri": [
+          [
+            960,
+            1530
+          ]
+        ],
+        "sat": [
+          [
+            960,
+            1530
+          ]
+        ]
+      },
+      "tags": [
+        "營業至01:30",
+        "三十年老店",
+        "藥膳熱滷味",
+        "師大宵夜"
+      ],
+      "googleMapsQuery": "大台北平價滷味 台北市大安區龍泉街54號",
+      "queueTip": {
+        "level": "high",
+        "label": "宵夜排隊名店",
+        "tip": "22:00–00:30 宵夜人潮最多，但出餐速度俐落約等 10 分鐘"
+      }
+    },
+    {
+      "id": "nu-14",
+      "slug": "shiyuan-fried-chicken-ntnu",
+      "name": "師園蒜味鹽酥雞（師大總店）",
+      "enName": "Shiyuan Garlic Fried Chicken (Shida Flagship)",
+      "phase": 2,
+      "zoneId": "ntnu",
+      "category": "宵夜滷味",
+      "cuisine": "1984 創始蒜味鹽酥雞・內用咖哩飯・深夜炸物",
+      "priceTier": "$",
+      "priceRange": "NT$100–240",
+      "rating": 4.2,
+      "reviewCount": "4,600+",
+      "accentColor": "#c46c2b",
+      "archetype": "shopfront",
+      "awningColor": "#db8340",
+      "roofStyle": "cutaway",
+      "widthScale": 1.04,
+      "signShort": "師園鹽酥雞",
+      "signatureDishes": [
+        "招牌爆量生蒜末無骨鹽酥雞",
+        "酥炸魷魚・雞皮與四季豆",
+        "鹽酥雞咖哩飯內用套餐"
+      ],
+      "selectionReason": "創立於 1984 年、累積逾四千六百則評論的台北蒜味鹽酥雞祖師爺，每日營業至凌晨 00:30 且設有舒適內用區與咖哩飯正餐。",
+      "description": "走進師大路 39 巷遠遠就能聞到那股霸氣濃郁的現炸蒜香。起鍋瞬間拌入滿滿新鮮生蒜末與酥脆九層塔，讓無骨鹽酥雞、炸魷魚與甜不辣香氣直衝腦門；店內更設有冷氣內用區並供應鹽酥雞咖哩飯，讓宵夜也能坐著優雅大快朵頤。",
+      "address": "台北市大安區師大路39巷14號",
+      "nearestExit": "台電大樓站 3 號出口步行 5 分鐘",
+      "phone": "02-2363-3999",
+      "hours": {
+        "sun": [
+          [
+            720,
+            1470
+          ]
+        ],
+        "mon": [
+          [
+            720,
+            1470
+          ]
+        ],
+        "tue": [
+          [
+            720,
+            1470
+          ]
+        ],
+        "wed": [
+          [
+            720,
+            1470
+          ]
+        ],
+        "thu": [
+          [
+            720,
+            1470
+          ]
+        ],
+        "fri": [
+          [
+            720,
+            1470
+          ]
+        ],
+        "sat": [
+          [
+            720,
+            1470
+          ]
+        ]
+      },
+      "tags": [
+        "營業至00:30",
+        "四十年創始店",
+        "爆量蒜香",
+        "可內用吃飯"
+      ],
+      "googleMapsQuery": "師園鹽酥雞 師大總店 台北市大安區師大路39巷14號",
+      "queueTip": {
+        "level": "high",
+        "label": "高人氣排隊",
+        "tip": "點餐叫號制，21:30–23:30 尖峰約需候餐 15 分鐘"
+      }
+    },
+    {
+      "id": "nu-15",
+      "slug": "wuliushou-izakaya-lishui",
+      "name": "吳留手串燒居酒屋（麗水店）",
+      "enName": "Wu Liu Shou Charcoal Izakaya (Lishui)",
+      "phase": 2,
+      "zoneId": "ntnu",
+      "category": "宵夜滷味",
+      "cuisine": "老宅炭火日式串燒・明太子雞肉串・深夜居酒屋",
+      "priceTier": "$$$",
+      "priceRange": "NT$550–900",
+      "rating": 4.4,
+      "reviewCount": "2,800+",
+      "accentColor": "#7d3528",
+      "archetype": "bistro",
+      "awningColor": "#964637",
+      "roofStyle": "gable",
+      "widthScale": 1.12,
+      "signShort": "吳留手居酒屋",
+      "signatureDishes": [
+        "招牌明太子白醬雞肉串",
+        "培根捲鮮干貝與鹽烤松阪豬",
+        "明太子白醬炒烏龍與午仔魚一夜干"
+      ],
+      "selectionReason": "台北串燒界指標名店，距離師大本部步行僅 6 分鐘，每日營業至凌晨 01:00，在濃郁昭和木造老宅裡享受一流炭火烤功。",
+      "description": "藏身麗水街靜巷的經典日式木屋居酒屋，推開拉門即見板前師傅專注翻烤串燒的炭火光影。招牌明太子雞肉串飽滿多汁、培根干貝鮮嫩噴香，再點一盤濃郁明太子炒烏龍與冰涼生啤酒，是師大與永康生活圈深夜質感聚餐的不二之選。",
+      "address": "台北市大安區麗水街5-9號",
+      "nearestExit": "古亭站 5 號出口步行 9 分鐘（師大本部步行 6 分鐘）",
+      "phone": "02-2396-0680",
+      "hours": {
+        "sun": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "mon": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "tue": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "wed": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "thu": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "fri": [
+          [
+            1080,
+            1500
+          ]
+        ],
+        "sat": [
+          [
+            1080,
+            1500
+          ]
+        ]
+      },
+      "tags": [
+        "營業至01:00",
+        "炭火串燒名店",
+        "明太子烏龍麵",
+        "日式老宅"
+      ],
+      "googleMapsQuery": "吳留手串燒居酒屋 麗水店 台北市大安區麗水街5-9號",
+      "queueTip": {
+        "level": "high",
+        "label": "一位難求",
+        "tip": "餐點最後加點為 23:30，平日與週末均強烈建議提前 inline 訂位"
+      }
+    },
+    {
+      "id": "nu-16",
+      "slug": "sihai-soymilk-jinshan-ntnu",
+      "name": "台北四海豆漿（金山南路店）",
+      "enName": "Sihai Soy Milk (Jinshan S. Rd.)",
+      "phase": 2,
+      "zoneId": "ntnu",
+      "category": "小吃",
+      "cuisine": "跨夜豆漿熱食・手工小籠包・煎餃・蘿蔔糕",
+      "priceTier": "$",
+      "priceRange": "NT$55–140",
+      "rating": 4.1,
+      "reviewCount": "1,100+",
+      "accentColor": "#b87a35",
+      "archetype": "shopfront",
+      "awningColor": "#d1924b",
+      "roofStyle": "cutaway",
+      "widthScale": 1.0,
+      "signShort": "四海豆漿宵夜",
+      "signatureDishes": [
+        "現煎脆底鍋貼與酥皮蛋餅",
+        "熱騰騰手工小籠包與蘿蔔糕",
+        "古早味鹹豆漿配燒餅油條"
+      ],
+      "selectionReason": "和平東路與金山南路口鄰近師大本部的跨夜豆漿老字號，每日晚間 19:00 一路通宵營業至隔日 11:30，凌晨三四點照樣熱氣騰騰。",
+      "description": "從師大本部沿和平東路轉進金山南路即可看見這盞亮徹通宵的招牌燈火。每晚七點起鍋鏟與蒸籠聲不絕於耳，現煎金黃蛋餅、皮薄多汁的小籠包、焦香蘿蔔糕與溫醇豆漿一路供應到隔天上午，是師大人熬夜趕圖與晨起覓食的共同記憶。",
+      "address": "台北市大安區金山南路二段232號",
+      "nearestExit": "古亭站 5 號出口步行 6 分鐘（師大本部步行 6 分鐘）",
+      "phone": "02-2395-8858",
+      "hours": {
+        "sun": [
+          [
+            1140,
+            2130
+          ]
+        ],
+        "mon": [
+          [
+            1140,
+            2130
+          ]
+        ],
+        "tue": [
+          [
+            1140,
+            2130
+          ]
+        ],
+        "wed": [
+          [
+            1140,
+            2130
+          ]
+        ],
+        "thu": [
+          [
+            1140,
+            2130
+          ]
+        ],
+        "fri": [
+          [
+            1140,
+            2130
+          ]
+        ],
+        "sat": [
+          [
+            1140,
+            2130
+          ]
+        ]
+      },
+      "tags": [
+        "通宵至隔日11:30",
+        "中式熱食宵夜",
+        "手工小籠包",
+        "師大宵夜記憶"
+      ],
+      "googleMapsQuery": "四海豆漿 台北市大安區金山南路二段232號",
+      "queueTip": {
+        "level": "fast",
+        "label": "翻桌極快",
+        "tip": "凌晨 00:00–02:00 宵夜客絡繹不絕，內用外帶出餐都很快"
+      }
+    },
+    {
+      "id": "nu-17",
+      "slug": "bistro-o-shida-ntnu",
+      "name": "Bistro O 避世所",
+      "enName": "Bistro O Late-Night Sanctuary",
+      "phase": 2,
+      "zoneId": "ntnu",
+      "category": "異國料理",
+      "cuisine": "師大巷弄二樓餐酒館・松露燉飯・義麵與貓咪陪伴",
+      "priceTier": "$$",
+      "priceRange": "NT$280–480",
+      "rating": 4.5,
+      "reviewCount": "750+",
+      "accentColor": "#5c4d66",
+      "archetype": "bistro",
+      "awningColor": "#756480",
+      "roofStyle": "cutaway",
+      "widthScale": 1.06,
+      "signShort": "BistroO避世所",
+      "signatureDishes": [
+        "黑松露奶油野菇燉飯",
+        "明太子鮮蝦義大利麵",
+        "酥炸脆薯拼盤佐精選調酒"
+      ],
+      "selectionReason": "藏身師大路 49 巷二樓的療癒系深夜餐酒館，週五六營業至凌晨 01:00，在慵懶微暗空間裡邊品嚐義式燉飯義麵邊與店貓共度夜色。",
+      "description": "踏上師大路 49 巷老屋二樓，遠離夜市喧囂的避世小酒館映入眼簾。店內主打現點現做的松露燉飯、奶油義麵與下酒炸物，餐點水準在師大餐酒館中名列前茅，加上親人店貓不時巡場陪伴，週末一路營業至凌晨一點，最適合深夜放空聚餐。",
+      "address": "台北市大安區師大路49巷3號2樓",
+      "nearestExit": "台電大樓站 3 號出口步行 4 分鐘",
+      "phone": "02-2363-7170",
+      "hours": {
+        "sun": [
+          [
+            900,
+            1440
+          ]
+        ],
+        "mon": [],
+        "tue": [],
+        "wed": [
+          [
+            1020,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            900,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            900,
+            1500
+          ]
+        ],
+        "sat": [
+          [
+            900,
+            1500
+          ]
+        ]
+      },
+      "tags": [
+        "週末至01:00",
+        "深夜燉飯義麵",
+        "貓咪餐酒館",
+        "師大靜巷"
+      ],
+      "googleMapsQuery": "Bistro O 避世所 台北市大安區師大路49巷3號2樓",
+      "queueTip": {
+        "level": "fast",
+        "label": "週一二公休",
+        "tip": "週五六餐點最後加點至 23:30，建議提前致電預約靠窗沙發座"
+      }
+    },
+    {
+      "id": "nu-18",
+      "slug": "vino-vino-cafe-shida",
+      "name": "Vino Vino Café（米諾咖啡餐館）",
+      "enName": "Vino Vino Late-Night Bistro",
+      "phase": 2,
+      "zoneId": "ntnu",
+      "category": "異國料理",
+      "cuisine": "凌晨三點義式義大利麵・焗烤飯・歐風深夜餐酒",
+      "priceTier": "$$",
+      "priceRange": "NT$260–450",
+      "rating": 4.2,
+      "reviewCount": "1,300+",
+      "accentColor": "#8c4a3c",
+      "archetype": "bistro",
+      "awningColor": "#a65e4e",
+      "roofStyle": "gable",
+      "widthScale": 1.12,
+      "signShort": "VinoVino深夜",
+      "signatureDishes": [
+        "奶油煙燻鮭魚義大利麵",
+        "起司焗烤雞肉燉飯",
+        "酥炸洋蔥圈拼盤佐比利時啤酒"
+      ],
+      "selectionReason": "師大路巷內經營多年的經典深夜歐風餐酒館，每日營業至凌晨 03:00，半夜一兩點依然端得出熱騰騰義大利麵與焗烤正餐。",
+      "description": "坐落師大路 80 巷公園旁的溫馨歐式鄉村風餐館，二樓半露天陽台在深夜微風吹拂下格外愜意。有別於一般深夜酒吧只供小點，這裡全天候供應濃郁義大利麵、焗烤飯與開胃炸物，是師大與台電大樓一帶難得能好好吃頓熱正餐的凌晨三點好去處。",
+      "address": "台北市大安區師大路80巷2號",
+      "nearestExit": "台電大樓站 3 號出口步行 3 分鐘",
+      "phone": "02-2362-1167",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1620
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1620
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1620
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1620
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1620
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1620
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1620
+          ]
+        ]
+      },
+      "tags": [
+        "營業至03:00",
+        "深夜義大利麵",
+        "歐風餐酒館",
+        "半露天陽台"
+      ],
+      "googleMapsQuery": "Vino Vino Cafe 台北市大安區師大路80巷2號",
+      "queueTip": {
+        "level": "fast",
+        "label": "座位寬敞",
+        "tip": "一、二樓皆有座位，週五六深夜建議提前致電留位"
+      }
     },
     {
       "id": "tu-01",
@@ -5822,6 +12736,517 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "座位數不多，午間尖峰常需小排 10–15 分鐘"
+      }
+    },
+    {
+      "id": "tu-13",
+      "slug": "xiaolizi-congee-ntu",
+      "name": "小李子清粥小菜",
+      "enName": "Xiao Li Zi Late-Night Congee",
+      "phase": 2,
+      "zoneId": "ntu",
+      "category": "宵夜滷味",
+      "cuisine": "台北傳奇清粥小菜・現炒家常菜・通宵至清晨六點",
+      "priceTier": "$$",
+      "priceRange": "NT$180–350",
+      "rating": 4.1,
+      "reviewCount": "4,800+",
+      "accentColor": "#8c532b",
+      "archetype": "shopfront",
+      "awningColor": "#a6693d",
+      "roofStyle": "cutaway",
+      "widthScale": 1.16,
+      "signShort": "小李子清粥",
+      "signatureDishes": [
+        "無限續碗甘甜地瓜稀飯",
+        "現炒九層塔菜脯蛋與紅燒控肉",
+        "豆豉鮮蚵・醬炒茄子與滷白菜"
+      ],
+      "selectionReason": "台北最具傳奇色彩的清粥小菜霸主，遷至復興南路二段 326 號新址後離台大後門更近，每晚 17:00 一路賣到清晨 06:00。",
+      "description": "台北夜貓族無人不知的深夜清粥小菜地標，搬遷至復興南路二段新址後空間更寬敞明亮，距離台大辛亥後門僅幾步之遙。長桌上數十道現炒台式家常菜色香味俱全，配上一鍋熱氣騰騰的香甜地瓜粥，從半夜兩點吃到清晨天亮都暖心暖胃。",
+      "address": "台北市大安區復興南路二段326號",
+      "nearestExit": "科技大樓站步行 5 分鐘（台大後門步行 4 分鐘）",
+      "phone": "02-2709-2849",
+      "hours": {
+        "sun": [
+          [
+            1020,
+            1800
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            1020,
+            1800
+          ]
+        ],
+        "wed": [
+          [
+            1020,
+            1800
+          ]
+        ],
+        "thu": [
+          [
+            1020,
+            1800
+          ]
+        ],
+        "fri": [
+          [
+            1020,
+            1800
+          ]
+        ],
+        "sat": [
+          [
+            1020,
+            1800
+          ]
+        ]
+      },
+      "tags": [
+        "通宵至06:00",
+        "地瓜稀飯",
+        "台北宵夜傳奇",
+        "台大後門"
+      ],
+      "googleMapsQuery": "小李子清粥小菜 台北市大安區復興南路二段326號",
+      "queueTip": {
+        "level": "high",
+        "label": "越夜越熱鬧",
+        "tip": "週一公休；深夜 00:00–02:30 人潮最旺，但座位多翻桌快"
+      }
+    },
+    {
+      "id": "tu-14",
+      "slug": "daan-rice-noodle-soup-ntu",
+      "name": "大安米粉湯",
+      "enName": "Da'an Late-Night Rice Noodle Soup",
+      "phase": 2,
+      "zoneId": "ntu",
+      "category": "小吃",
+      "cuisine": "凌晨三點古早味米粉湯・黑白切・脆皮蚵仔煎",
+      "priceTier": "$",
+      "priceRange": "NT$70–180",
+      "rating": 4.2,
+      "reviewCount": "1,400+",
+      "accentColor": "#5b7369",
+      "archetype": "shopfront",
+      "awningColor": "#728c81",
+      "roofStyle": "cutaway",
+      "widthScale": 1.04,
+      "signShort": "大安米粉湯",
+      "signatureDishes": [
+        "大骨慢熬古早味粗米粉湯",
+        "焦脆邊緣鮮蚵仔煎",
+        "嘴邊肉・油豆腐與紅燒肉黑白切"
+      ],
+      "selectionReason": "緊鄰台大後門與科技大樓站的文青風深夜台味小吃，每日從上午 10:30 一路營業至凌晨 03:00，半夜想喝熱湯吃黑白切的超穩選擇。",
+      "description": "坐落復興南路二段上的潔淨明亮台式小吃館，跳脫傳統米粉湯攤的油膩印象。大骨熬出乳白鮮甜湯頭，吸飽湯汁的粗米粉撒上油蔥酥與芹菜珠暖胃無比，再切一盤軟嫩嘴邊肉、炸豆腐與酥香蚵仔煎，全年無休陪伴夜貓族到凌晨三點。",
+      "address": "台北市大安區復興南路二段316號1樓",
+      "nearestExit": "科技大樓站步行 5 分鐘（台大後門步行 4 分鐘）",
+      "phone": "02-2736-8889",
+      "hours": {
+        "sun": [
+          [
+            630,
+            1620
+          ]
+        ],
+        "mon": [
+          [
+            630,
+            1620
+          ]
+        ],
+        "tue": [
+          [
+            630,
+            1620
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            1620
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            1620
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            1620
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            1620
+          ]
+        ]
+      },
+      "tags": [
+        "營業至03:00",
+        "古早味米粉湯",
+        "脆皮蚵仔煎",
+        "台大後門"
+      ],
+      "googleMapsQuery": "大安米粉湯 台北市大安區復興南路二段316號1樓",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐快速",
+        "tip": "凌晨 00:00 後仍有穩定宵夜客群，翻桌迅速免久候"
+      }
+    },
+    {
+      "id": "tu-15",
+      "slug": "ershixiong-meat-thick-soup-ntu",
+      "name": "二師兄肉羹專賣店（復南店）",
+      "enName": "Er Shi Xiong Meat Thick Soup (24H)",
+      "phase": 2,
+      "zoneId": "ntu",
+      "category": "麵飯",
+      "cuisine": "24 小時手作赤肉羹・古早味魯肉飯・乾拌麵",
+      "priceTier": "$",
+      "priceRange": "NT$65–160",
+      "rating": 4.2,
+      "reviewCount": "1,200+",
+      "accentColor": "#a85a32",
+      "archetype": "shopfront",
+      "awningColor": "#c27148",
+      "roofStyle": "cutaway",
+      "widthScale": 1.0,
+      "signShort": "二師兄肉羹24H",
+      "signatureDishes": [
+        "招牌手作札實赤肉羹湯／麵",
+        "膠質滿滿古早味魯肉飯",
+        "綜合花枝肉羹與燙青菜滷蛋"
+      ],
+      "selectionReason": "復興南路二段巷內 24 小時全年無休的古早味肉羹專賣店，乾淨舒適且銅板價，讓台大與科技大樓周邊在凌晨四點也喝得到鮮甜肉羹。",
+      "description": "位於復興南路二段 151 巷內的 24 小時亮燈小吃館，主打真材實料的手作赤肉羹，每塊豬肉條裹上薄薄魚漿彈牙多汁，搭上柴魚筍絲清甜羹湯與烏醋提香。點碗肉羹麵配油亮魯肉飯，無論加班宵夜或徹夜苦讀後都能瞬間回血。",
+      "address": "台北市大安區復興南路二段151巷37號",
+      "nearestExit": "科技大樓站步行 3 分鐘（台大後門步行 8 分鐘）",
+      "phone": "02-2703-5199",
+      "hours": {
+        "sun": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "mon": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "tue": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            0,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "24小時營業",
+        "手作赤肉羹",
+        "古早味魯肉飯",
+        "銅板熱食"
+      ],
+      "googleMapsQuery": "二師兄肉羹專賣店 復南店 台北市大安區復興南路二段151巷37號",
+      "queueTip": {
+        "level": "fast",
+        "label": "24H隨到隨吃",
+        "tip": "全天候供餐，凌晨時段內用安靜舒適、出餐極快"
+      }
+    },
+    {
+      "id": "tu-16",
+      "slug": "ruian-soymilk-24h-ntu",
+      "name": "瑞安豆漿大王",
+      "enName": "Rui'an Soy Milk King (24H)",
+      "phase": 2,
+      "zoneId": "ntu",
+      "category": "小吃",
+      "cuisine": "24 小時傳統豆漿老店・手工燒餅油條・韭菜盒",
+      "priceTier": "$",
+      "priceRange": "NT$55–140",
+      "rating": 4.0,
+      "reviewCount": "2,200+",
+      "accentColor": "#b88235",
+      "archetype": "shopfront",
+      "awningColor": "#d19b4d",
+      "roofStyle": "cutaway",
+      "widthScale": 1.02,
+      "signShort": "瑞安豆漿24H",
+      "signatureDishes": [
+        "焦香炭烤厚燒餅夾油條蛋",
+        "現煎飽滿韭菜盒與蘿蔔絲餅",
+        "古早味鹹豆漿加辣油與小籠包"
+      ],
+      "selectionReason": "大安區老字號 24 小時豆漿指標名店，累積逾兩千二百則評論，鄰近科技大樓與和平東路二段，全年無休供應現烤燒餅與熱豆漿。",
+      "description": "深耕瑞安街多年的 24 小時傳統中式早點宵夜老舖，每到午夜過後店內依舊燈火通明、香氣四溢。老師傅現場擀製的酥脆燒餅、多汁韭菜盒、厚實蛋餅與鹹香滑嫩的鹹豆漿，是台大研究生與大安區住戶深夜最熟悉的古早味。",
+      "address": "台北市大安區瑞安街69號",
+      "nearestExit": "科技大樓站步行 5 分鐘（台大後門步行 10 分鐘）",
+      "phone": "02-2705-3377",
+      "hours": {
+        "sun": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "mon": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "tue": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            0,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "24小時營業",
+        "大安老字號",
+        "手工燒餅油條",
+        "韭菜盒"
+      ],
+      "googleMapsQuery": "瑞安豆漿大王 台北市大安區瑞安街69號",
+      "queueTip": {
+        "level": "fast",
+        "label": "全年無休",
+        "tip": "凌晨 00:00–03:00 宵夜時段免排隊，燒餅與蛋餅皆現做熱呼呼"
+      }
+    },
+    {
+      "id": "tu-17",
+      "slug": "huji-rice-noodle-fuxing-ntu",
+      "name": "胡記通化街米粉湯（復興店）",
+      "enName": "Hu Ji Tonghua Rice Noodle Soup (Fuxing)",
+      "phase": 2,
+      "zoneId": "ntu",
+      "category": "小吃",
+      "cuisine": "1966 老字號米粉湯・雞魯飯・古早味油豆腐黑白切",
+      "priceTier": "$",
+      "priceRange": "NT$75–180",
+      "rating": 4.1,
+      "reviewCount": "1,500+",
+      "accentColor": "#8c4a32",
+      "archetype": "shopfront",
+      "awningColor": "#a65f44",
+      "roofStyle": "cutaway",
+      "widthScale": 1.02,
+      "signShort": "胡記米粉湯",
+      "signatureDishes": [
+        "1966 傳承大骨粗米粉湯",
+        "銷魂雞魯飯與炸紅燒肉",
+        "滷透油豆腐・肝連肉與豬肺"
+      ],
+      "selectionReason": "源自 1966 年通化夜市的經典老牌米粉湯復興分店，每日營業至凌晨 02:00，用一碗濃郁大骨米粉湯與雞魯飯溫暖大安夜色。",
+      "description": "座落復興南路二段的老字號胡記米粉湯，承襲通化街半世紀熬湯功力，以豬大骨與內臟慢火燉出濃郁甘甜湯頭。點一碗熱騰騰米粉湯配油潤鹹香的雞魯飯，再切盤入味油豆腐、肝連肉與酥炸紅燒肉，營業至凌晨兩點超滿足。",
+      "address": "台北市大安區復興南路二段114號1樓",
+      "nearestExit": "科技大樓站步行 5 分鐘（台大後門步行 10 分鐘）",
+      "phone": "02-2705-0889",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1560
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1560
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1560
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1560
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1560
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1560
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1560
+          ]
+        ]
+      },
+      "tags": [
+        "營業至02:00",
+        "1966老字號",
+        "雞魯飯",
+        "黑白切"
+      ],
+      "googleMapsQuery": "胡記通化街米粉湯 復興店 台北市大安區復興南路二段114號1樓",
+      "queueTip": {
+        "level": "fast",
+        "label": "宵夜免排隊",
+        "tip": "23:00 後依然有豐富黑白切小菜可切，出餐迅速"
+      }
+    },
+    {
+      "id": "tu-18",
+      "slug": "little-pavilion-bistro-ntu",
+      "name": "小閣樓放感情（Little Pavilion）",
+      "enName": "Little Pavilion Bistro & Bar",
+      "phase": 2,
+      "zoneId": "ntu",
+      "category": "異國料理",
+      "cuisine": "挑高閣樓質感餐酒館・義式燉飯・創意台西下酒菜",
+      "priceTier": "$$$",
+      "priceRange": "NT$450–800",
+      "rating": 4.7,
+      "reviewCount": "1,600+",
+      "accentColor": "#45526b",
+      "archetype": "bistro",
+      "awningColor": "#5b6a87",
+      "roofStyle": "gable",
+      "widthScale": 1.14,
+      "signShort": "小閣樓餐酒",
+      "signatureDishes": [
+        "炙燒干貝明太子奶油燉飯",
+        "松露脆薯與椒麻酥炸雞",
+        "原創茶酒系列特調"
+      ],
+      "selectionReason": "科技大樓站旁高分人氣餐酒館，平日營業至凌晨 02:00、週末至 03:00，以高水準熱食料理與微醺挑高空間成為台大周邊深夜聚餐首選。",
+      "description": "坐落復興南路二段的放感情系列質感餐酒館，挑高樓中樓搭配復古暖光與包廂座位，氛圍時髦不拘謹。主廚端出的明太子干貝燉飯、椒麻炸雞與創意麵食全都是認真能吃飽的深夜美味，搭配茶香特調一路微醺到凌晨兩三點。",
+      "address": "台北市大安區復興南路二段185號",
+      "nearestExit": "科技大樓站步行 2 分鐘（台大後門步行 7 分鐘）",
+      "phone": "02-2325-6789",
+      "hours": {
+        "sun": [
+          [
+            1080,
+            1560
+          ]
+        ],
+        "mon": [
+          [
+            1080,
+            1560
+          ]
+        ],
+        "tue": [
+          [
+            1080,
+            1560
+          ]
+        ],
+        "wed": [
+          [
+            1080,
+            1560
+          ]
+        ],
+        "thu": [
+          [
+            1080,
+            1560
+          ]
+        ],
+        "fri": [
+          [
+            1080,
+            1620
+          ]
+        ],
+        "sat": [
+          [
+            1080,
+            1620
+          ]
+        ]
+      },
+      "tags": [
+        "週末至03:00",
+        "高分餐酒館",
+        "深夜燉飯",
+        "科技大樓2分鐘"
+      ],
+      "googleMapsQuery": "小閣樓放感情 台北市大安區復興南路二段185號",
+      "queueTip": {
+        "level": "high",
+        "label": "週末易客滿",
+        "tip": "週五六晚間與深夜時段極熱門，建議提前線上訂位"
       }
     }
   ]

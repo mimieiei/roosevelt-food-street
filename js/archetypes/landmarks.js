@@ -9,10 +9,14 @@ import {
   addInkEdges,
   createSignTexture,
 } from '../core/toon.js';
-import { createStreetTree, createRoyalPalm, createYouBikeRack } from './parts.js?v=2026.12.07-5';
+import { createStreetTree, createRoyalPalm, createYouBikeRack } from './parts.js?v=2026.12.09-1';
 
 const MRT_GREEN = '#008659';
 const MRT_ORANGE = '#f0a61a';
+const MRT_RED = '#e3002c';
+const LIBERTY_BLUE = '#1e4e8c';
+const LIBERTY_BLUE_LIGHT = '#2761ad';
+const MARBLE_WHITE = '#f6f3eb';
 
 /**
  * Helper to tag all non-edge meshes in a landmark with zone metadata for click raycasting.
@@ -43,6 +47,7 @@ function buildMrtStation(zone, variant) {
   const winMats = [];
   const signMats = [];
   const lampMats = [];
+  const lanternMats = [];
 
   // Station plaza concrete deck pad
   const plaza = createInkBox(W + 0.4, 0.14, 7.6, '#e7dfd0', { castShadow: false });
@@ -103,7 +108,75 @@ function buildMrtStation(zone, variant) {
   g.add(greenBand);
 
   // Distinct station architectural flavor!
-  if (variant === 'guting') {
+  if (variant === 'cksm') {
+    // 中正紀念堂站 (G10 / R08 Interchange): Red Line thin accent stripe + white marble columns + Nanmen Market signpost!
+    const redBand = createInkBox(W - 0.8, 0.1, 3.72, MRT_RED, { edges: false });
+    redBand.position.set(0, 2.93 + hallH - 0.44, -4.65);
+    g.add(redBand);
+
+    // White marble-toned classical column wraps & capitals on front support piers
+    for (const px of pierXs) {
+      const colShaft = createInkBox(0.62, 2.38, 0.62, MARBLE_WHITE);
+      colShaft.position.set(px, 1.32, -3.4);
+      g.add(colShaft);
+
+      const colBase = createInkBox(0.76, 0.24, 0.76, '#eae5d8');
+      colBase.position.set(px, 0.26, -3.4);
+      g.add(colBase);
+
+      const colCap = createInkBox(0.76, 0.2, 0.76, '#eae5d8');
+      colCap.position.set(px, 2.42, -3.4);
+      g.add(colCap);
+    }
+
+    // Nanmen Market (南門市場) editorial directional signpost on front-right plaza
+    const nmSignW = 1.95;
+    const nmSignH = 0.68;
+    const nmTexH = 160;
+    const nmTex = createSignTexture({
+      text: '南門市場',
+      subtext: 'NANMEN MARKET · 2號出口',
+      badgeText: '市場',
+      badgeBg: '#b83b2a',
+      badgeColor: '#ffffff',
+      bgColor: '#fbf7ee',
+      textColor: '#1a1a1a',
+      borderColor: '#1a1a1a',
+      accentColor: '#b83b2a',
+      width: Math.round(nmTexH * (nmSignW / nmSignH)),
+      height: nmTexH,
+      align: 'left',
+    });
+    const nmSignMat = new THREE.MeshToonMaterial({
+      color: 0xffffff,
+      map: nmTex || null,
+      gradientMap: winMat.gradientMap,
+      emissive: new THREE.Color('#ffefc7'),
+      emissiveMap: nmTex || null,
+      emissiveIntensity: 0.08,
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1,
+    });
+    signMats.push(nmSignMat);
+
+    const nmPost = createInkCylinder(0.055, 0.065, 1.78, 8, '#363d42');
+    nmPost.position.set(3.25, 1.03, -1.68);
+    g.add(nmPost);
+
+    const nmBase = createInkCylinder(0.18, 0.22, 0.12, 8, MARBLE_WHITE);
+    nmBase.position.set(3.25, 0.2, -1.68);
+    g.add(nmBase);
+
+    const nmFrameMat = createToonMaterial('#fbf7ee');
+    const nmBoard = new THREE.Mesh(
+      new THREE.BoxGeometry(nmSignW, nmSignH, 0.1),
+      [nmFrameMat, nmFrameMat, nmFrameMat, nmFrameMat, nmSignMat, nmFrameMat]
+    );
+    nmBoard.position.set(3.25, 1.82, -1.68);
+    addInkEdges(nmBoard, 20, INK_LINE_MAT);
+    g.add(nmBoard);
+  } else if (variant === 'guting') {
     // 古亭站 (G09 / O05 Interchange): secondary Orange Line thin accent stripe!
     const orangeBand = createInkBox(W - 0.8, 0.1, 3.72, MRT_ORANGE, { edges: false });
     orangeBand.position.set(0, 2.93 + hallH - 0.44, -4.65);
@@ -125,6 +198,166 @@ function buildMrtStation(zone, variant) {
       col.position.set(ax, 1.15, -2.55);
       g.add(col);
     }
+  } else if (variant === 'wanlong') {
+    // 萬隆站 (G06): lush Wenshan neighborhood greenery planters & warm timber soffit accents!
+    const addPlanterBox = (px, py, pz, pw, pd, foliageSeed) => {
+      const box = createInkBox(pw, 0.44, pd, '#d8cab4');
+      box.position.set(px, py + 0.22, pz);
+      g.add(box);
+
+      const rim = createInkBox(pw + 0.08, 0.08, pd + 0.08, '#ebe2d1');
+      rim.position.set(px, py + 0.45, pz);
+      g.add(rim);
+
+      const soil = createInkBox(pw - 0.12, 0.06, pd - 0.12, '#695340', { edges: false });
+      soil.position.set(px, py + 0.47, pz);
+      g.add(soil);
+
+      const greens = ['#5a8f46', '#72a858', '#4a7a3b'];
+      const puffCount = Math.max(2, Math.round(pw * 2.1));
+      for (let k = 0; k < puffCount; k++) {
+        const t = puffCount === 1 ? 0 : k / (puffCount - 1) - 0.5;
+        const r = 0.24 + ((k + foliageSeed) % 3) * 0.045;
+        const puff = createInkSphere(r, 10, 8, greens[(k + foliageSeed) % greens.length]);
+        puff.scale.set(1.1, 0.85, 1.0);
+        puff.position.set(
+          px + t * (pw - 0.42),
+          py + 0.62 + ((k + foliageSeed) % 2) * 0.08,
+          pz + (((k + foliageSeed) % 2) * 0.08 - 0.04)
+        );
+        g.add(puff);
+      }
+    };
+
+    // Front plaza neighborhood planters (left & right of YouBike rack)
+    addPlanterBox(-3.65, 0.14, -0.92, 1.85, 0.72, 0);
+    addPlanterBox(3.15, 0.14, -1.02, 1.65, 0.72, 2);
+
+    // Concourse balcony greenery troughs overlooking Roosevelt Rd Sec. 5
+    addPlanterBox(-1.65, 2.93, -2.56, 2.05, 0.46, 1);
+
+    // Secondary Wenshan hillside tree on right-side plaza
+    const sideTree = createStreetTree(1);
+    sideTree.position.set(4.68, 0.14, -2.55);
+    g.add(sideTree);
+  } else if (variant === 'jingmei') {
+    // 景美站 (G05): miniature Jingmei Night Market illuminated red-gold archway & warm lanterns!
+    const archGroup = new THREE.Group();
+    archGroup.position.set(3.75, 0.14, -1.32);
+
+    const ARCH_RED = '#c2362a';
+    const ARCH_DARK_RED = '#9e261d';
+    const ARCH_GOLD = '#eab949';
+    const ARCH_STONE = '#e8dfd0';
+
+    // Twin traditional vermilion archway columns with stone plinths & gold collars
+    for (const side of [-1, 1]) {
+      const colX = side * 1.02;
+      const plinth = createInkBox(0.38, 0.3, 0.38, ARCH_STONE);
+      plinth.position.set(colX, 0.15, 0);
+      archGroup.add(plinth);
+
+      const col = createInkCylinder(0.11, 0.125, 2.22, 10, ARCH_RED);
+      col.position.set(colX, 1.4, 0);
+      archGroup.add(col);
+
+      const collar = createInkCylinder(0.145, 0.145, 0.12, 10, ARCH_GOLD);
+      collar.position.set(colX, 2.38, 0);
+      archGroup.add(collar);
+    }
+
+    // Ornate double-tier red-gold lintel & upturned eave roof
+    const lowerBeam = createInkBox(2.42, 0.22, 0.34, ARCH_RED);
+    lowerBeam.position.set(0, 2.48, 0);
+    archGroup.add(lowerBeam);
+
+    const goldTrim = createInkBox(2.56, 0.08, 0.4, ARCH_GOLD);
+    goldTrim.position.set(0, 2.63, 0);
+    archGroup.add(goldTrim);
+
+    const upperRoof = createInkBox(2.86, 0.18, 0.62, ARCH_DARK_RED);
+    upperRoof.position.set(0, 3.22, 0);
+    archGroup.add(upperRoof);
+
+    const roofRidge = createInkBox(2.96, 0.1, 0.2, ARCH_GOLD);
+    roofRidge.position.set(0, 3.35, 0);
+    archGroup.add(roofRidge);
+
+    for (const side of [-1, 1]) {
+      const eaveTip = createInkBox(0.36, 0.1, 0.56, ARCH_GOLD);
+      eaveTip.position.set(side * 1.52, 3.28, 0);
+      eaveTip.rotation.z = side * 0.28;
+      archGroup.add(eaveTip);
+    }
+
+    // Illuminated high-DPI "景美夜市" archway signboard
+    const jmSignW = 2.08;
+    const jmSignH = 0.56;
+    const jmTexH = 160;
+    const jmTex = createSignTexture({
+      text: '景美夜市',
+      subtext: 'JINGMEI NIGHT MARKET',
+      badgeText: '夜市',
+      badgeBg: '#eab949',
+      badgeColor: '#5c1510',
+      bgColor: '#b52a20',
+      textColor: '#fff6dc',
+      borderColor: '#eab949',
+      accentColor: '#eab949',
+      width: Math.round(jmTexH * (jmSignW / jmSignH)),
+      height: jmTexH,
+      align: 'left',
+    });
+    const jmSignMat = new THREE.MeshToonMaterial({
+      color: 0xffffff,
+      map: jmTex || null,
+      gradientMap: winMat.gradientMap,
+      emissive: new THREE.Color('#ffcf75'),
+      emissiveMap: jmTex || null,
+      emissiveIntensity: 0.12,
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1,
+    });
+    signMats.push(jmSignMat);
+
+    const jmFrameMat = createToonMaterial(ARCH_DARK_RED);
+    const jmSign = new THREE.Mesh(
+      new THREE.BoxGeometry(jmSignW, jmSignH, 0.16),
+      [jmFrameMat, jmFrameMat, jmFrameMat, jmFrameMat, jmSignMat, jmFrameMat]
+    );
+    jmSign.position.set(0, 2.89, 0.04);
+    addInkEdges(jmSign, 20, INK_LINE_MAT);
+    archGroup.add(jmSign);
+
+    // Warm hanging red-gold lanterns glowing vividly at night!
+    const lanternMat = createToonMaterial('#e64532', {
+      emissive: new THREE.Color('#ff9d3b'),
+      emissiveIntensity: 0.16,
+    });
+    lanternMats.push(lanternMat);
+
+    for (const lx of [-0.74, -0.25, 0.25, 0.74]) {
+      const cord = createInkBox(0.03, 0.2, 0.03, '#2b2420', { edges: false });
+      cord.position.set(lx, 2.3, 0.08);
+      archGroup.add(cord);
+
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.145, 10, 8), lanternMat);
+      orb.scale.set(0.95, 1.22, 0.95);
+      orb.position.set(lx, 2.08, 0.08);
+      addInkEdges(orb, 35, SOFT_INK_LINE_MAT);
+      archGroup.add(orb);
+
+      const capTop = createInkCylinder(0.06, 0.08, 0.05, 8, ARCH_GOLD);
+      capTop.position.set(lx, 2.24, 0.08);
+      archGroup.add(capTop);
+
+      const capBot = createInkCylinder(0.07, 0.05, 0.05, 8, ARCH_GOLD);
+      capBot.position.set(lx, 1.92, 0.08);
+      archGroup.add(capBot);
+    }
+
+    g.add(archGroup);
   }
 
   // Iconic cantilevered corrugated station roof (cream decking + crisp parallel rib lines!)
@@ -169,7 +402,33 @@ function buildMrtStation(zone, variant) {
     ribs.raycast = () => {};
     roofGroup.add(ribs);
 
-    if (variant === 'taipower') {
+    if (variant === 'cksm') {
+      // Liberty Square iconic blue-tile octagonal eave roof crown & white marble drum!
+      const eaveTrim = createInkBox(roofW + 0.1, 0.12, roofD + 0.1, LIBERTY_BLUE);
+      eaveTrim.rotation.x = 0.09;
+      eaveTrim.position.set(0, -0.06, 0);
+      roofGroup.add(eaveTrim);
+
+      const octDrum = createInkCylinder(1.52, 1.62, 0.44, 8, MARBLE_WHITE);
+      octDrum.position.set(-0.2, 0.34, -0.1);
+      roofGroup.add(octDrum);
+
+      const lowerEave = createInkCylinder(1.2, 2.12, 0.42, 8, LIBERTY_BLUE);
+      lowerEave.position.set(-0.2, 0.74, -0.1);
+      roofGroup.add(lowerEave);
+
+      const upperDrum = createInkCylinder(0.98, 1.04, 0.24, 8, MARBLE_WHITE);
+      upperDrum.position.set(-0.2, 1.04, -0.1);
+      roofGroup.add(upperDrum);
+
+      const upperEave = createInkCylinder(0.14, 1.44, 0.56, 8, LIBERTY_BLUE_LIGHT);
+      upperEave.position.set(-0.2, 1.42, -0.1);
+      roofGroup.add(upperEave);
+
+      const finial = createInkSphere(0.13, 10, 8, '#e2b84a');
+      finial.position.set(-0.2, 1.76, -0.1);
+      roofGroup.add(finial);
+    } else if (variant === 'taipower') {
       // Stepped skylight clerestory monitor on Taipower Bldg station roof
       const skylight = createInkBox(roofW * 0.52, 0.38, 1.5, '#eae2d0');
       skylight.position.set(0, 0.28, -0.2);
@@ -292,12 +551,12 @@ function buildMrtStation(zone, variant) {
 
   // Iconic Taipei YouBike 2.0 rack neatly parked on the station front plaza!
   const bikes = createYouBikeRack(6);
-  bikes.position.set(0.85, 0.14, -1.05);
+  bikes.position.set(variant === 'jingmei' ? 0.55 : 0.85, 0.14, -1.05);
   g.add(bikes);
 
-  // Flanking plaza tree
-  const tree = createStreetTree(variant === 'guting' ? 2 : 0);
-  tree.position.set(4.55, 0.14, -1.1);
+  // Flanking plaza tree (positioned to leave Jingmei Night Market archway unobstructed)
+  const tree = createStreetTree(variant === 'guting' || variant === 'wanlong' ? 2 : 0);
+  tree.position.set(variant === 'jingmei' ? -4.55 : 4.55, 0.14, variant === 'jingmei' ? -0.95 : -1.1);
   g.add(tree);
 
   // Subtle selection highlight pad
@@ -325,6 +584,10 @@ function buildMrtStation(zone, variant) {
     }
     for (const m of lampMats) {
       m.color.setHex(f > 0.25 ? 0xffe49c : 0xf5efe0);
+    }
+    for (const m of lanternMats) {
+      m.emissiveIntensity = 0.16 + f * 1.15;
+      m.color.setHex(f > 0.3 ? 0xff7b42 : 0xe64532);
     }
   }
 
@@ -626,6 +889,7 @@ function buildNtuCampus(zone) {
   const winMats = [];
   const signMats = [];
   const lampMats = [];
+  const lanternMats = [];
 
   const OCHRE_BRICK = '#c89f6d';
   const OCHRE_DARK = '#b08655';
@@ -901,17 +1165,23 @@ function buildNtuCampus(zone) {
 }
 
 /**
- * Landmark factory for all 5 Taipei zones (Phase 1 MRT + Phase 2 Campuses).
+ * Landmark factory for all 8 Taipei zones (Phase 1 MRT 6 stations + Phase 2 Campuses).
  */
 export function createLandmark(zone) {
   const type = zone?.landmarkType || '';
   switch (type) {
+    case 'mrt-cksm':
+      return buildMrtStation(zone, 'cksm');
     case 'mrt-guting':
       return buildMrtStation(zone, 'guting');
     case 'mrt-taipower':
       return buildMrtStation(zone, 'taipower');
     case 'mrt-gongguan':
       return buildMrtStation(zone, 'gongguan');
+    case 'mrt-wanlong':
+      return buildMrtStation(zone, 'wanlong');
+    case 'mrt-jingmei':
+      return buildMrtStation(zone, 'jingmei');
     case 'campus-ntnu':
       return buildNtnuCampus(zone);
     case 'campus-ntu':

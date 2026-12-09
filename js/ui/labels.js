@@ -5,7 +5,7 @@
  * - IMPROVEMENT #1: Smooth edge fade/clamping + anti-overlap collision avoidance
  */
 
-import { ZONE_CCTV_META } from '../core/cctv.js?v=2026.12.07-8';
+import { ZONE_CCTV_META } from '../core/cctv.js?v=2026.12.09-2';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -44,17 +44,23 @@ function getLandmarkVisuals(zone) {
     .trim()
     .toUpperCase();
   const enLabel =
-    zone.id === 'guting'
-      ? 'GUTING'
-      : zone.id === 'taipower'
-        ? 'TAIPOWER'
-        : zone.id === 'gongguan'
-          ? 'GONGGUAN'
-          : zone.id === 'ntnu'
-            ? 'NTNU'
-            : zone.id === 'ntu'
-              ? 'NTU'
-              : enShort || (zone.code || '').toUpperCase();
+    zone.id === 'cksm'
+      ? 'CKS MEMORIAL'
+      : zone.id === 'guting'
+        ? 'GUTING'
+        : zone.id === 'taipower'
+          ? 'TAIPOWER'
+          : zone.id === 'gongguan'
+            ? 'GONGGUAN'
+            : zone.id === 'wanlong'
+              ? 'WANLONG'
+              : zone.id === 'jingmei'
+                ? 'JINGMEI'
+                : zone.id === 'ntnu'
+                  ? 'NTNU'
+                  : zone.id === 'ntu'
+                    ? 'NTU'
+                    : enShort || (zone.code || '').toUpperCase();
 
   return {
     color,
