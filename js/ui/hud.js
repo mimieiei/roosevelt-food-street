@@ -76,7 +76,6 @@ function getZonePillBadge(zone) {
 export function createHudController({
   onPhaseChange,
   onZoneJump,
-  onLocateNearest,
   onDayChange,
   onMinutesChange,
   onResetNow,
@@ -201,19 +200,8 @@ export function createHudController({
       subtitleEl.textContent = '中正紀念堂 · 古亭 · 台電大樓 · 公館 · 萬隆 · 景美 · 師大 · 台大';
     }
 
-    // Rebuild zone quick-jump pills (prepend 📍 離我最近 GPS button)
+    // Rebuild zone quick-jump pills
     zonePillsEl.innerHTML = '';
-
-    const locateBtn = document.createElement('button');
-    locateBtn.type = 'button';
-    locateBtn.className = 'zone-pill zone-pill-locate';
-    locateBtn.id = 'btn-locate-nearest';
-    locateBtn.title = '用本機 GPS 飛往離你最近的捷運站或校園（不傳送定位資料）';
-    locateBtn.innerHTML = `<span aria-hidden="true">📍</span><span>離我最近</span>`;
-    locateBtn.addEventListener('click', () => {
-      onLocateNearest?.(locateBtn);
-    });
-    zonePillsEl.appendChild(locateBtn);
 
     for (const zone of zones) {
       const info = getZonePillBadge(zone);

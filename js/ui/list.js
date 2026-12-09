@@ -22,6 +22,11 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+function parseWalkMinutes(store) {
+  const m = String(store?.nearestExit || '').match(/(\d+)\s*分/);
+  return m ? Number(m[1]) : 99;
+}
+
 export function createListController({ el, onClose, onSelectStore }) {
   let isOpen = false;
   let zones = [];
@@ -38,6 +43,7 @@ export function createListController({ el, onClose, onSelectStore }) {
     zoneId: 'all',
     category: 'all',
     priceTier: 'all',
+    sortByWalk: false,
   };
 
   let shellBuilt = false;
@@ -114,6 +120,13 @@ export function createListController({ el, onClose, onSelectStore }) {
         resetFilters();
         return;
       }
+      const sortBtn = e.target.closest('[data-filter-sort="walk"]');
+      if (sortBtn) {
+        filters.sortByWalk = !filters.sortByWalk;
+        renderFilters();
+        renderItems();
+        return;
+      }
       const chip = e.target.closest('[data-filter-key]');
       if (!chip) return;
       const key = chip.dataset.filterKey;
@@ -165,6 +178,7 @@ export function createListController({ el, onClose, onSelectStore }) {
     filters.zoneId = 'all';
     filters.category = 'all';
     filters.priceTier = 'all';
+    filters.sortByWalk = false;
     if (searchInputEl) searchInputEl.value = '';
     if (searchClearEl) searchClearEl.hidden = true;
     renderFilters();
@@ -177,7 +191,8 @@ export function createListController({ el, onClose, onSelectStore }) {
       filters.status !== 'all' ||
       filters.zoneId !== 'all' ||
       filters.category !== 'all' ||
-      filters.priceTier !== 'all'
+      filters.priceTier !== 'all' ||
+      filters.sortByWalk
     );
   }
 
@@ -284,6 +299,9 @@ export function createListController({ el, onClose, onSelectStore }) {
       return `<button type="button" class="filter-chip ${active ? 'active' : ''}" data-filter-key="${key}" data-filter-val="${escapeHtml(val)}">${escapeHtml(label)}</button>`;
     };
 
+    const activeZoneName =
+      filters.zoneId !== 'all' ? zoneMap.get(filters.zoneId)?.name || filters.zoneId : '';
+
     filtersHostEl.innerHTML = `
       <div class="filter-row">
         <span class="filter-label">狀態</span>
@@ -303,15 +321,24 @@ export function createListController({ el, onClose, onSelectStore }) {
         ${chipHtml('category', 'all', '全部')}
         ${categories.map((cat) => chipHtml('category', cat, cat)).join('')}
       </div>
+      <div class="filter-row">
+        <span class="filter-label">價位</span>
+        ${priceTiers.length > 0 ? `${chipHtml('priceTier', 'all', '全部')}${priceTiers.map((tier) => chipHtml('priceTier', tier, tier)).join('')}` : ''}
+        <button
+          type="button"
+          class="filter-chip filter-chip-walk ${filters.sortByWalk ? 'active' : ''}"
+          data-filter-sort="walk"
+          aria-pressed="${filters.sortByWalk ? 'true' : 'false'}"
+          title="依離該站／該校步行分鐘數由近到遠排序"
+        >🚶 離站最近</button>
+      </div>
       ${
-        priceTiers.length > 0
-          ? `
-        <div class="filter-row">
-          <span class="filter-label">價位</span>
-          ${chipHtml('priceTier', 'all', '全部')}
-          ${priceTiers.map((tier) => chipHtml('priceTier', tier, tier)).join('')}
-        </div>
-      `
+        filters.sortByWalk
+          ? `<div class="list-sort-hint">${
+              activeZoneName
+                ? `依離「${escapeHtml(activeZoneName)}」步行距離由近到遠排序`
+                : '依離站／校園步行距離由近到遠排序'
+            }</div>`
           : ''
       }
     `;
@@ -321,8 +348,12 @@ export function createListController({ el, onClose, onSelectStore }) {
     if (!itemsHostEl || !countEl) return;
 
     const filtered = getFilteredStores();
-    // Sort open stores first, then preserve curated order
     const sorted = [...filtered].sort((a, b) => {
+      if (filters.sortByWalk) {
+        const wa = parseWalkMinutes(a);
+        const wb = parseWalkMinutes(b);
+        if (wa !== wb) return wa - wb;
+      }
       const aOpen = statusByStoreId.get(a.id)?.isOpen ? 1 : 0;
       const bOpen = statusByStoreId.get(b.id)?.isOpen ? 1 : 0;
       if (aOpen !== bOpen) return bOpen - aOpen;
@@ -363,10 +394,15 @@ export function createListController({ el, onClose, onSelectStore }) {
           ? `<span class="list-card-queue is-${escapeHtml(qt.level || 'high')}">${qt.level === 'fast' ? '⚡ 翻桌快' : '🔥 易排隊'}</span>`
           : '';
         const rating = Number.isFinite(Number(store.rating)) ? Number(store.rating).toFixed(1) : '4.4';
+        const walkMins = parseWalkMinutes(store);
+        const walkChip =
+          walkMins < 99
+            ? `<span class="store-row-walk mono" title="${escapeHtml(store.nearestExit || '')}">🚶 ${walkMins} 分</span>`
+            : '';
         const dishes = Array.isArray(store.signatureDishes) ? store.signatureDishes.slice(0, 2) : [];
 
         return `
-          <button type="button" class="store-row-card ${isSel ? 'is-selected' : ''}" data-store-row="${escapeHtml(store.id)}">
+          <button type="button" class="store-row-card ${isSel ? 'is-selected' : ''}" data-store-row="${escapeHtml(store.id)}" data-walk-minutes="${walkMins}">
             <span class="store-row-accent" style="background:${escapeHtml(accent)}"></span>
             <span class="store-row-content">
               <span class="store-row-top">
@@ -382,6 +418,7 @@ export function createListController({ el, onClose, onSelectStore }) {
                 <span>· ${escapeHtml(zone?.name || store.zoneId || '羅斯福路')}</span>
                 <span>· ${escapeHtml(store.category || '美食')}</span>
                 <span class="mono">· ${escapeHtml(store.priceTier || '$')}</span>
+                ${walkChip}
               </span>
               ${
                 dishes.length > 0

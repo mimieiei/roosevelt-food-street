@@ -9,13 +9,13 @@ import {
   getDayPeriod,
   formatTime,
 } from './core/clock.js';
-import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.09-1';
-import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.09-1';
-import { createStreetWorld } from './street/world.js?v=2026.12.09-1';
-import { createHudController } from './ui/hud.js?v=2026.12.09-1';
-import { createLabelsController } from './ui/labels.js?v=2026.12.09-1';
-import { createPanelController } from './ui/panel.js?v=2026.12.09-1';
-import { createListController } from './ui/list.js?v=2026.12.09-1';
+import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.09-3';
+import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.09-3';
+import { createStreetWorld } from './street/world.js?v=2026.12.09-3';
+import { createHudController } from './ui/hud.js?v=2026.12.09-3';
+import { createLabelsController } from './ui/labels.js?v=2026.12.09-3';
+import { createPanelController } from './ui/panel.js?v=2026.12.09-3';
+import { createListController } from './ui/list.js?v=2026.12.09-3';
 
 const STORAGE_KEYS = {
   bookmarks: 'roosevelt_food_v1_bookmarks',
@@ -91,34 +91,6 @@ function saveNotes(obj) {
   } catch {
     // Ignore storage quota or private mode errors
   }
-}
-
-const ZONE_COORDS = {
-  cksm: { lat: 25.0327, lon: 121.5183 },
-  guting: { lat: 25.0268, lon: 121.5229 },
-  taipower: { lat: 25.0206, lon: 121.5282 },
-  gongguan: { lat: 25.0149, lon: 121.5342 },
-  wanlong: { lat: 25.0019, lon: 121.5391 },
-  jingmei: { lat: 24.9936, lon: 121.5413 },
-  ntnu: { lat: 25.0261, lon: 121.5276 },
-  ntu: { lat: 25.0173, lon: 121.5338 },
-};
-
-function haversineMeters(lat1, lon1, lat2, lon2) {
-  const R = 6371000;
-  const toRad = (d) => (d * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLon = toRad(lon2 - lon1);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-
-function formatDistanceZh(meters) {
-  if (!Number.isFinite(meters)) return '';
-  if (meters < 1000) return `約 ${Math.max(10, Math.round(meters / 10) * 10)} 公尺`;
-  return `約 ${(meters / 1000).toFixed(1)} 公里`;
 }
 
 function getCurrentClock() {
@@ -244,8 +216,8 @@ async function init() {
   let rawStores;
   try {
     const [zonesRes, storesRes] = await Promise.all([
-      fetch('./data/zones.json?v=2026.12.09-1'),
-      fetch('./data/stores.json?v=2026.12.09-1'),
+      fetch('./data/zones.json?v=2026.12.09-3'),
+      fetch('./data/stores.json?v=2026.12.09-3'),
     ]);
     if (!zonesRes.ok || !storesRes.ok) {
       throw new Error(`HTTP ${zonesRes.status} / ${storesRes.status}`);
@@ -347,54 +319,6 @@ async function init() {
       saveLastZone(zoneId);
       world.focusZone(zoneId, { instant: false });
       labelsDirty = true;
-    },
-    onLocateNearest: (btnEl) => {
-      if (!navigator.geolocation) {
-        showToast('此瀏覽器不支援定位功能，請直接點選站點');
-        return;
-      }
-      if (btnEl?.classList.contains('is-locating')) return;
-      if (btnEl) {
-        btnEl.classList.add('is-locating');
-        btnEl.innerHTML = `<span aria-hidden="true">📍</span><span>定位中…</span>`;
-      }
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          if (btnEl) {
-            btnEl.classList.remove('is-locating');
-            btnEl.innerHTML = `<span aria-hidden="true">📍</span><span>離我最近</span>`;
-          }
-          const { latitude, longitude } = pos.coords;
-          const candidates = getActiveZones();
-          let bestZone = candidates[0];
-          let bestDist = Infinity;
-          for (const z of candidates) {
-            const c = ZONE_COORDS[z.id];
-            if (!c) continue;
-            const d = haversineMeters(latitude, longitude, c.lat, c.lon);
-            if (d < bestDist) {
-              bestDist = d;
-              bestZone = z;
-            }
-          }
-          if (bestZone) {
-            state.activeZoneId = bestZone.id;
-            saveLastZone(bestZone.id);
-            hud.setActiveZone(bestZone.id);
-            world.focusZone(bestZone.id, { instant: false });
-            labelsDirty = true;
-            showToast(`📍 離你最近：${bestZone.name}（${formatDistanceZh(bestDist)}）`);
-          }
-        },
-        () => {
-          if (btnEl) {
-            btnEl.classList.remove('is-locating');
-            btnEl.innerHTML = `<span aria-hidden="true">📍</span><span>離我最近</span>`;
-          }
-          showToast('無法取得定位權限，請直接點選下方捷運站');
-        },
-        { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
-      );
     },
     onDayChange: (dayIndex) => {
       state.dayIndex = dayIndex;

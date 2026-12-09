@@ -26,6 +26,52 @@ const NIGHT_AMB_COLOR = new THREE.Color('#263959');
 const tmpColor = new THREE.Color();
 const tmpVec = new THREE.Vector3();
 
+// Smooth 24-hour ambient street activity knots: [minutes, pedRatio, vehRatio, vehSpeedMult]
+const TRAFFIC_KNOTS = [
+  [0, 0.35, 0.35, 1.05],    // 00:00 late-night
+  [45, 0.35, 0.35, 1.05],   // 00:45 late-night
+  [75, 0.15, 0.20, 1.10],   // 01:15 deep night
+  [315, 0.15, 0.20, 1.10],  // 05:15 deep night
+  [345, 0.40, 0.40, 1.04],  // 05:45 early morning
+  [450, 0.65, 0.65, 0.94],  // 07:30 morning ramp
+  [480, 1.00, 1.00, 0.78],  // 08:00 morning rush peak
+  [570, 1.00, 1.00, 0.78],  // 09:30 morning rush end
+  [600, 0.58, 0.60, 1.00],  // 10:00 off-peak daytime
+  [660, 0.58, 0.60, 1.00],  // 11:00 off-peak daytime
+  [690, 1.00, 1.00, 0.78],  // 11:30 lunch peak
+  [810, 1.00, 1.00, 0.78],  // 13:30 lunch peak end
+  [840, 0.58, 0.60, 1.00],  // 14:00 afternoon off-peak
+  [1020, 0.58, 0.60, 1.00], // 17:00 afternoon off-peak
+  [1050, 1.00, 1.00, 0.78], // 17:30 evening rush / dinner peak
+  [1230, 1.00, 1.00, 0.78], // 20:30 dinner peak end
+  [1260, 0.58, 0.60, 1.00], // 21:00 evening off-peak
+  [1320, 0.35, 0.35, 1.05], // 22:00 late-night
+  [1440, 0.35, 0.35, 1.05], // 24:00 wrap
+];
+
+function getTrafficActivityProfile(minutes) {
+  const m = ((Number.isFinite(minutes) ? minutes : 780) % 1440 + 1440) % 1440;
+  for (let i = 0; i < TRAFFIC_KNOTS.length - 1; i++) {
+    const a = TRAFFIC_KNOTS[i];
+    const b = TRAFFIC_KNOTS[i + 1];
+    if (m >= a[0] && m <= b[0]) {
+      const span = Math.max(1, b[0] - a[0]);
+      const t = (m - a[0]) / span;
+      return {
+        pedRatio: a[1] + (b[1] - a[1]) * t,
+        vehRatio: a[2] + (b[2] - a[2]) * t,
+        vehSpeedMult: a[3] + (b[3] - a[3]) * t,
+      };
+    }
+  }
+  return { pedRatio: 0.6, vehRatio: 0.6, vehSpeedMult: 1.0 };
+}
+
+// Golden-ratio low-discrepancy rank so visible actors stay evenly distributed across all 8 zones
+function actorSpreadRank(index) {
+  return (index * 0.6180339887498949) % 1;
+}
+
 /**
  * Create the interactive 3D WebGL Roosevelt & Campus Food Street world.
  *
@@ -112,6 +158,7 @@ export function createStreetWorld(canvas, options = {}) {
   let currentMinutes = 820; // 13:40 default
   let currentWeather = { condition: 'sunny', label: '晴', tempC: 27, rainProb: 10 };
   let currentNightFactor = 0;
+  let currentTrafficProfile = getTrafficActivityProfile(currentMinutes);
   let selectedStoreId = null;
   let activeZoneId = null;
 
@@ -228,13 +275,24 @@ export function createStreetWorld(canvas, options = {}) {
 
     if (!layout) return;
 
-    // 4. Streetlamps, Landmarks, Vehicles, MRT Trains
+    // 4. Streetlamps, Landmarks, Vehicles, MRT Trains & ambient time-of-day traffic density
     for (const lamp of layout.lamps) lamp.setNight(nf);
     for (const zEntry of layout.zoneEntries) {
       zEntry.landmarkObj.setNight(nf);
       zEntry.landmarkObj.setSelected(false);
     }
-    for (const v of layout.vehicles) v.obj.setNight(nf);
+    currentTrafficProfile = getTrafficActivityProfile(currentMinutes);
+    const { pedRatio, vehRatio } = currentTrafficProfile;
+
+    for (let i = 0; i < layout.pedestrians.length; i++) {
+      const p = layout.pedestrians[i];
+      p.obj.group.visible = pedRatio >= 0.999 || actorSpreadRank(i) < pedRatio;
+    }
+    for (let i = 0; i < layout.vehicles.length; i++) {
+      const v = layout.vehicles[i];
+      v.obj.setNight(nf);
+      v.obj.group.visible = vehRatio >= 0.999 || actorSpreadRank(i) < vehRatio;
+    }
     for (const tr of layout.trains) tr.obj.setNight(nf);
 
     // 5. Store open/closed & selection states
@@ -443,6 +501,7 @@ export function createStreetWorld(canvas, options = {}) {
 
       // Pedestrians strolling with gentle bob & leg swing
       for (const p of layout.pedestrians) {
+        if (!p.obj.group.visible) continue;
         p.x += p.dir * p.speed * dt;
         if (p.x > p.maxX) {
           p.x = p.maxX;
@@ -459,9 +518,11 @@ export function createStreetWorld(canvas, options = {}) {
         p.obj.rightLeg.rotation.x = -Math.sin(stride) * 0.32;
       }
 
-      // Vehicles cruising along both lanes of Roosevelt Road
+      // Vehicles cruising along both lanes of Roosevelt Road (speed subtly modulated by time-of-day traffic)
+      const vehSpeedMult = currentTrafficProfile.vehSpeedMult;
       for (const v of layout.vehicles) {
-        v.x += v.dir * v.speed * dt;
+        if (!v.obj.group.visible) continue;
+        v.x += v.dir * v.speed * vehSpeedMult * dt;
         if (v.dir > 0 && v.x > v.maxX) v.x = v.minX;
         if (v.dir < 0 && v.x < v.minX) v.x = v.maxX;
         v.obj.group.position.x = v.x;
@@ -682,6 +743,27 @@ export function createStreetWorld(canvas, options = {}) {
     cameraMoveListeners.clear();
   }
 
+  function getTrafficStats() {
+    const totalPeds = layout ? layout.pedestrians.length : 0;
+    const visiblePeds = layout
+      ? layout.pedestrians.reduce((acc, p) => acc + (p.obj.group.visible ? 1 : 0), 0)
+      : 0;
+    const totalVehicles = layout ? layout.vehicles.length : 0;
+    const visibleVehicles = layout
+      ? layout.vehicles.reduce((acc, v) => acc + (v.obj.group.visible ? 1 : 0), 0)
+      : 0;
+    return {
+      minutes: currentMinutes,
+      pedRatio: currentTrafficProfile.pedRatio,
+      vehRatio: currentTrafficProfile.vehRatio,
+      vehSpeedMult: currentTrafficProfile.vehSpeedMult,
+      visiblePeds,
+      totalPeds,
+      visibleVehicles,
+      totalVehicles,
+    };
+  }
+
   // Initial sizing & start loop
   resize();
   rafId = requestAnimationFrame(animate);
@@ -694,6 +776,7 @@ export function createStreetWorld(canvas, options = {}) {
     focusStore,
     setSelectedStore,
     getProjectedAnchors,
+    getTrafficStats,
     onStoreClick,
     onZoneClick,
     onCameraMove,
