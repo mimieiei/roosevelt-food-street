@@ -23,6 +23,17 @@
       "landmarkType": "mrt-guting"
     },
     {
+      "id": "ntnu",
+      "name": "師範大學",
+      "enName": "NTNU",
+      "code": "師大",
+      "kind": "campus",
+      "phase": 2,
+      "accentColor": "#a83232",
+      "subtitle": "師大商圈・龍泉街・泰順街・雲和街的日夜學區味覺",
+      "landmarkType": "campus-ntnu"
+    },
+    {
       "id": "taipower",
       "name": "台電大樓站",
       "enName": "TAIPOWER",
@@ -32,6 +43,17 @@
       "accentColor": "#008659",
       "subtitle": "浦城街・辛亥路職人拉麵、手作甜點與歐陸餐酒館",
       "landmarkType": "mrt-taipower"
+    },
+    {
+      "id": "ntu",
+      "name": "台灣大學",
+      "enName": "NTU",
+      "code": "台大",
+      "kind": "campus",
+      "phase": 2,
+      "accentColor": "#2b5b84",
+      "subtitle": "溫州街・新生南路三段・118巷與校內外經典名店",
+      "landmarkType": "campus-ntu"
     },
     {
       "id": "gongguan",
@@ -65,28 +87,6 @@
       "accentColor": "#008659",
       "subtitle": "景美夜市・景文街高人氣排隊名店、鵝肉熱炒與深夜宵夜",
       "landmarkType": "mrt-jingmei"
-    },
-    {
-      "id": "ntnu",
-      "name": "師範大學",
-      "enName": "NTNU",
-      "code": "師大",
-      "kind": "campus",
-      "phase": 2,
-      "accentColor": "#a83232",
-      "subtitle": "師大商圈・龍泉街・泰順街・雲和街的日夜學區味覺",
-      "landmarkType": "campus-ntnu"
-    },
-    {
-      "id": "ntu",
-      "name": "台灣大學",
-      "enName": "NTU",
-      "code": "台大",
-      "kind": "campus",
-      "phase": 2,
-      "accentColor": "#2b5b84",
-      "subtitle": "溫州街・新生南路三段・118巷與校內外經典名店",
-      "landmarkType": "campus-ntu"
     }
   ]
 }

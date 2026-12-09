@@ -197,7 +197,7 @@ export function createHudController({
     if (phaseFilter === 1) {
       subtitleEl.textContent = '中正紀念堂 · 古亭 · 台電大樓 · 公館 · 萬隆 · 景美（捷運綠線六站）';
     } else {
-      subtitleEl.textContent = '中正紀念堂 · 古亭 · 台電大樓 · 公館 · 萬隆 · 景美 · 師大 · 台大';
+      subtitleEl.textContent = '中正紀念堂 · 古亭 · 師大 · 台電大樓 · 台大 · 公館 · 萬隆 · 景美';
     }
 
     // Rebuild zone quick-jump pills
