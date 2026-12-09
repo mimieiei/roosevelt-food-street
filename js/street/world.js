@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { getDayPeriod, getStoreStatus } from '../core/clock.js';
 import { disposeObject3D } from '../core/toon.js';
-import { buildStreetLayout } from './layout.js?v=2026.12.09-1';
+import { buildStreetLayout } from './layout.js?v=2026.12.09-4';
 import { createWeatherFX } from './weatherfx.js';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
@@ -70,6 +70,11 @@ function getTrafficActivityProfile(minutes) {
 // Golden-ratio low-discrepancy rank so visible actors stay evenly distributed across all 8 zones
 function actorSpreadRank(index) {
   return (index * 0.6180339887498949) % 1;
+}
+
+function isRainCondition(condition) {
+  const c = String(condition || '').toLowerCase();
+  return c === 'rain' || c === 'drizzle' || c === 'showers' || c === 'storm' || c.includes('rain');
 }
 
 /**
@@ -158,6 +163,7 @@ export function createStreetWorld(canvas, options = {}) {
   let currentMinutes = 820; // 13:40 default
   let currentWeather = { condition: 'sunny', label: '晴', tempC: 27, rainProb: 10 };
   let currentNightFactor = 0;
+  let currentIsRaining = false;
   let currentTrafficProfile = getTrafficActivityProfile(currentMinutes);
   let selectedStoreId = null;
   let activeZoneId = null;
@@ -271,7 +277,9 @@ export function createStreetWorld(canvas, options = {}) {
     ambientLight.intensity = 0.34 + nf * 0.08;
 
     // 3. Weather FX
-    weatherFX.setWeather(currentWeather?.condition || (period.isNight ? 'clear-night' : 'sunny'), nf);
+    const rawWeatherCond = currentWeather?.condition || (period.isNight ? 'clear-night' : 'sunny');
+    currentIsRaining = isRainCondition(rawWeatherCond);
+    weatherFX.setWeather(currentIsRaining ? 'drizzle' : rawWeatherCond, nf);
 
     if (!layout) return;
 
@@ -287,6 +295,9 @@ export function createStreetWorld(canvas, options = {}) {
     for (let i = 0; i < layout.pedestrians.length; i++) {
       const p = layout.pedestrians[i];
       p.obj.group.visible = pedRatio >= 0.999 || actorSpreadRank(i) < pedRatio;
+      if (p.obj.umbrella) {
+        p.obj.umbrella.visible = currentIsRaining;
+      }
     }
     for (let i = 0; i < layout.vehicles.length; i++) {
       const v = layout.vehicles[i];
@@ -516,6 +527,10 @@ export function createStreetWorld(canvas, options = {}) {
         p.obj.group.position.set(p.x, Math.abs(Math.sin(stride)) * 0.045, p.z);
         p.obj.leftLeg.rotation.x = Math.sin(stride) * 0.32;
         p.obj.rightLeg.rotation.x = -Math.sin(stride) * 0.32;
+        if (p.obj.umbrella && p.obj.umbrella.visible) {
+          p.obj.umbrella.rotation.z = Math.sin(stride * 0.5) * 0.075;
+          p.obj.umbrella.rotation.x = 0.12 + Math.cos(stride) * 0.035;
+        }
       }
 
       // Vehicles cruising along both lanes of Roosevelt Road (speed subtly modulated by time-of-day traffic)
@@ -528,16 +543,65 @@ export function createStreetWorld(canvas, options = {}) {
         v.obj.group.position.x = v.x;
       }
 
-      // Taipei MRT Green Line trains gliding along elevated viaduct
+      // Taipei MRT Green Line trains gliding along elevated viaduct with smooth station deceleration & 2s dwell
+      const stopXs = layout.mrtStopXs || [];
+      const BRAKE_DIST = 4.6;
+      const STOP_TOL = 0.16;
+      const DWELL_DURATION = 2.0;
+      const CLEAR_DIST = 2.2;
+
       for (const tr of layout.trains) {
-        tr.x += tr.dir * tr.speed * dt;
-        if (tr.x > tr.maxX) {
-          tr.x = tr.maxX;
-          tr.dir = -1;
-        } else if (tr.x < tr.minX) {
-          tr.x = tr.minX;
-          tr.dir = 1;
+        if (tr.dwellTimer > 0) {
+          tr.dwellTimer = Math.max(0, tr.dwellTimer - dt);
+          tr.currentSpeed = 0;
+          continue;
         }
+
+        if (tr.lastStopX !== null && Math.abs(tr.x - tr.lastStopX) > CLEAR_DIST) {
+          tr.lastStopX = null;
+        }
+
+        let nextStop = null;
+        let nextDist = Infinity;
+        for (let s = 0; s < stopXs.length; s++) {
+          const sx = stopXs[s];
+          if (tr.lastStopX !== null && Math.abs(sx - tr.lastStopX) < 0.5) continue;
+          const dist = (sx - tr.x) * tr.dir;
+          if (dist >= -0.05 && dist < nextDist) {
+            nextDist = Math.max(0, dist);
+            nextStop = sx;
+          }
+        }
+
+        let targetSpeed = tr.speed;
+        if (nextStop !== null && nextDist <= BRAKE_DIST) {
+          const frac = Math.max(0, Math.min(1, nextDist / BRAKE_DIST));
+          targetSpeed = Math.max(0.55, tr.speed * Math.sqrt(frac));
+        }
+
+        const accelRate = targetSpeed < tr.currentSpeed ? 5.5 : 3.2;
+        const speedAlpha = 1 - Math.exp(-accelRate * dt);
+        tr.currentSpeed += (targetSpeed - tr.currentSpeed) * speedAlpha;
+
+        const step = tr.currentSpeed * dt;
+        if (nextStop !== null && nextDist <= Math.max(STOP_TOL, step)) {
+          tr.x = nextStop;
+          tr.dwellTimer = DWELL_DURATION;
+          tr.lastStopX = nextStop;
+          tr.currentSpeed = 0;
+        } else {
+          tr.x += tr.dir * step;
+          if (tr.x >= tr.maxX) {
+            tr.x = tr.maxX;
+            tr.dir = -1;
+            tr.lastStopX = null;
+          } else if (tr.x <= tr.minX) {
+            tr.x = tr.minX;
+            tr.dir = 1;
+            tr.lastStopX = null;
+          }
+        }
+
         tr.obj.group.position.x = tr.x;
       }
     }
@@ -614,6 +678,15 @@ export function createStreetWorld(canvas, options = {}) {
     if (Number.isFinite(dayIndex)) currentDayIndex = dayIndex;
     if (Number.isFinite(minutes)) currentMinutes = minutes;
     if (weather && typeof weather === 'object') currentWeather = weather;
+    applyLightingAndStates();
+  }
+
+  function setWeather(weatherOrCondition) {
+    if (typeof weatherOrCondition === 'string') {
+      currentWeather = { ...(currentWeather || {}), condition: weatherOrCondition };
+    } else if (weatherOrCondition && typeof weatherOrCondition === 'object') {
+      currentWeather = { ...(currentWeather || {}), ...weatherOrCondition };
+    }
     applyLightingAndStates();
   }
 
@@ -764,6 +837,32 @@ export function createStreetWorld(canvas, options = {}) {
     };
   }
 
+  function getAmbianceStats() {
+    const totalPeds = layout ? layout.pedestrians.length : 0;
+    let umbrellaVisibleCount = 0;
+    if (layout) {
+      for (const p of layout.pedestrians) {
+        if (p.obj.group.visible && p.obj.umbrella?.visible) {
+          umbrellaVisibleCount++;
+        }
+      }
+    }
+    const mrtStopCount = layout && Array.isArray(layout.mrtStopXs) ? layout.mrtStopXs.length : 0;
+    let dwellingTrains = 0;
+    if (layout) {
+      for (const tr of layout.trains) {
+        if (tr.dwellTimer > 0) dwellingTrains++;
+      }
+    }
+    return {
+      isRaining: currentIsRaining,
+      umbrellaVisibleCount,
+      totalPeds,
+      mrtStopCount,
+      dwellingTrains,
+    };
+  }
+
   // Initial sizing & start loop
   resize();
   rafId = requestAnimationFrame(animate);
@@ -771,12 +870,14 @@ export function createStreetWorld(canvas, options = {}) {
   return {
     buildStreet,
     setTime,
+    setWeather,
     setYouBikeData,
     focusZone,
     focusStore,
     setSelectedStore,
     getProjectedAnchors,
     getTrafficStats,
+    getAmbianceStats,
     onStoreClick,
     onZoneClick,
     onCameraMove,

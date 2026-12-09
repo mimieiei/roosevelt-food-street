@@ -11,7 +11,7 @@ import {
 } from './core/clock.js';
 import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.09-3';
 import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.09-3';
-import { createStreetWorld } from './street/world.js?v=2026.12.09-3';
+import { createStreetWorld } from './street/world.js?v=2026.12.09-4';
 import { createHudController } from './ui/hud.js?v=2026.12.09-3';
 import { createLabelsController } from './ui/labels.js?v=2026.12.09-3';
 import { createPanelController } from './ui/panel.js?v=2026.12.09-3';
@@ -910,6 +910,7 @@ async function init() {
   requestAnimationFrame(syncLabelsFrame);
 
   // Reveal scene once first render pass settles
+  window.__ROOSEVELT_WORLD__ = world;
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       if (loadingEl) loadingEl.classList.add('is-hidden');

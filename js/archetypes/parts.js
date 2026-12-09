@@ -406,6 +406,17 @@ const COAT_PALETTE = [
   '#b5535c', // berry red
 ];
 
+const UMBRELLA_PALETTE = [
+  '#c85442', // warm vermilion
+  '#d9a638', // mustard ochre
+  '#6d946e', // muted sage
+  '#3d5573', // editorial navy
+  '#ede5d2', // warm cream
+  '#c27a82', // dusty rose
+  '#527a82', // slate teal
+  '#b36d4b', // terracotta
+];
+
 export function createPedestrian(seed = 0) {
   const g = new THREE.Group();
   const coatColor = COAT_PALETTE[Math.abs(seed) % COAT_PALETTE.length];
@@ -447,7 +458,33 @@ export function createPedestrian(seed = 0) {
   hair.position.set(0, 0.72, -0.01);
   g.add(hair);
 
-  return { group: g, leftLeg, rightLeg };
+  // Rainy-day editorial umbrella (initially hidden, shown automatically on rainy weather)
+  const umbrella = new THREE.Group();
+  umbrella.position.set(0.04, 0.56, 0.05);
+  umbrella.rotation.x = 0.12;
+  umbrella.visible = false;
+
+  const handle = createInkCylinder(0.014, 0.014, 0.44, 6, '#2b2d30', { edges: false });
+  handle.position.y = 0.22;
+  umbrella.add(handle);
+
+  const umbrellaColor = UMBRELLA_PALETTE[Math.abs(seed * 3 + 1) % UMBRELLA_PALETTE.length];
+  const canopyGeo = new THREE.SphereGeometry(0.32, 8, 5, 0, Math.PI * 2, 0, Math.PI * 0.54);
+  const canopyMat = createToonMaterial(umbrellaColor, { side: THREE.DoubleSide });
+  const canopy = new THREE.Mesh(canopyGeo, canopyMat);
+  canopy.position.y = 0.28;
+  canopy.castShadow = true;
+  canopy.receiveShadow = true;
+  addInkEdges(canopy, 22, INK_LINE_MAT);
+  umbrella.add(canopy);
+
+  const finial = createInkCylinder(0.011, 0.018, 0.06, 6, '#2b2d30', { edges: false });
+  finial.position.y = 0.61;
+  umbrella.add(finial);
+
+  g.add(umbrella);
+
+  return { group: g, leftLeg, rightLeg, umbrella };
 }
 
 /**

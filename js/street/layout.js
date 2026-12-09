@@ -14,7 +14,7 @@ import {
   createPedestrian,
   createVehicle,
   createMrtTrain,
-} from '../archetypes/parts.js';
+} from '../archetypes/parts.js?v=2026.12.09-4';
 import { createShopfront } from '../archetypes/shopfront.js';
 import { createStall } from '../archetypes/stall.js';
 import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.09-1';
@@ -275,6 +275,10 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
   const mrtZoneEntries = zoneEntries.filter(
     (z) => z.zone.kind === 'mrt' || Number(z.zone.phase ?? 1) === 1
   );
+  const mrtStopXs = mrtZoneEntries
+    .map((z) => z.centerX)
+    .filter((x) => Number.isFinite(x))
+    .sort((a, b) => a - b);
   let viaductMinX = startX + 0.4;
   let viaductMaxX = lastMrtEndX !== null ? Math.min(endX - 0.6, lastMrtEndX) : endX - 0.6;
   const viaductLen = viaductMaxX - viaductMinX;
@@ -292,13 +296,17 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
       const startPos = patrolMinX + ((t + 0.5) / trainCount) * patrolSpan;
       mrt.group.position.set(startPos, 2.98, -6.2);
       root.add(mrt.group);
+      const cruiseSpeed = 4.8 + (t % 2) * 0.65;
       trains.push({
         obj: mrt,
         x: startPos,
         dir: t % 2 === 0 ? 1 : -1,
-        speed: 4.8 + (t % 2) * 0.65,
+        speed: cruiseSpeed,
+        currentSpeed: cruiseSpeed,
         minX: patrolMinX,
         maxX: patrolMaxX,
+        dwellTimer: 0,
+        lastStopX: null,
       });
     }
   }
@@ -418,5 +426,6 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
     pedestrians,
     vehicles,
     trains,
+    mrtStopXs,
   };
 }
