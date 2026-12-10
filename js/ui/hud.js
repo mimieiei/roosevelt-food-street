@@ -182,8 +182,8 @@ export function createHudController({
 
   function setMeta(meta) {
     currentMeta = meta || {};
-    if (meta?.title) {
-      titleEl.textContent = meta.title;
+    if (titleEl) {
+      titleEl.innerHTML = `出站覓食 <span class="site-title-en mono">ExitBite</span>`;
     }
   }
 
@@ -195,9 +195,9 @@ export function createHudController({
     }
 
     if (phaseFilter === 1) {
-      subtitleEl.textContent = '中正紀念堂 · 古亭 · 台電大樓 · 公館 · 萬隆 · 景美（捷運綠線六站）';
+      subtitleEl.textContent = '捷運綠線六站 · 中正紀念堂 — 景美 3D 散步地圖';
     } else {
-      subtitleEl.textContent = '中正紀念堂 · 古亭 · 師大 · 台電大樓 · 台大 · 公館 · 萬隆 · 景美';
+      subtitleEl.textContent = '台北捷運・大學城 3D 即時散步美食地圖';
     }
 
     // Rebuild zone quick-jump pills
@@ -293,7 +293,7 @@ export function createHudController({
     criteriaModal.innerHTML = `
       <div class="modal-card">
         <div class="modal-head">
-          <h2 class="modal-title" id="criteria-modal-title">★ 美食店家評選標準</h2>
+          <h2 class="modal-title" id="criteria-modal-title">★ 關於出站覓食 ExitBite・評選標準</h2>
           <button type="button" class="icon-btn" data-close-modal aria-label="關閉視窗">✕</button>
         </div>
         <ul class="criteria-list">
@@ -308,13 +308,17 @@ export function createHudController({
             )
             .join('')}
         </ul>
+        <div class="about-guardrail-card">
+          <div class="about-guardrail-title">關於本站・致敬與免責聲明</div>
+          <ul class="about-guardrail-list">
+            <li><strong>非商業開源作品與致敬：</strong>本站為個人非商業練習與親友分享專案；日系編輯風等角街景靈感致敬 <a href="https://nh-food.goquite.online/" target="_blank" rel="noopener noreferrer">內湖美食街</a>，所有程式碼、3D 場景與店家策展資料皆由作者獨立製作。</li>
+            <li><strong>資料核對與免責：</strong>資料最後核對 <strong>2026 年 12 月</strong>；台北餐飲異動頻繁，實際營業狀態、公休日與價位請以 Google Maps 最新公告為準（如發現歇業或異動，歡迎於店家頁底部點擊「回報歇業／時段異動」）。</li>
+            <li><strong>隱私與本機儲存：</strong>您的已吃過打卡、收藏名單與吃貨筆記僅儲存在本機瀏覽器（零帳號、不追蹤、不蒐集個人資料），換機前可於「已吃過」列表使用備份碼或 JSON 匯出。</li>
+          </ul>
+        </div>
         <div class="modal-foot-note">
           <strong>涵蓋範圍：</strong>串聯松山新店線 <strong>中正紀念堂（G10）・古亭（G09）・台電大樓（G08）・公館（G07）・萬隆（G06）・景美（G05）</strong> 六大捷運站周邊，並延伸至 <strong>台灣師範大學（師大商圈）</strong> 與 <strong>台灣大學（溫州街・新生南路・118 巷）</strong> 校園生活圈，全區 8 區 144 家涵蓋午晚餐正餐與凌晨深夜宵夜。<br/>
           <strong>操作提示：</strong>拖曳畫面或按鍵盤 <code>←</code> / <code>→</code> 漫步街區、滾輪縮放、拖動下方時間軸觀察日夜光影與營業狀態變化。
-          <div class="modal-attribution">
-            個人學習與親友分享練習作品（非商業用途）· 視覺靈感致敬
-            <a href="https://nh-food.goquite.online/" target="_blank" rel="noopener noreferrer">內湖美食街</a>
-          </div>
         </div>
       </div>
     `;

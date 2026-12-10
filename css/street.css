@@ -403,6 +403,21 @@ textarea,
   line-height: 1.15;
   letter-spacing: 0.03em;
   color: var(--ink-primary);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.site-title-en {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-ink);
+  background: var(--surface-card);
+  line-height: 1.3;
 }
 
 .site-subtitle {
@@ -1792,6 +1807,145 @@ body.drawer-open .hud-top-right {
   box-shadow: 0 0 0 2px var(--accent-brand);
 }
 
+/* Store Detail Report Issue Link */
+.store-report-row {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+
+.store-report-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1.5px dashed color-mix(in srgb, var(--border-ink) 55%, transparent);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.store-report-link:hover {
+  background: var(--surface-subtle);
+  color: var(--ink-primary);
+  border-style: solid;
+  border-color: var(--border-ink);
+}
+
+/* Tier 1 Local Backup & Restore Card inside List Drawer */
+.tier1-backup-card {
+  padding: 10px 11px;
+  background: var(--surface-elevated);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hard-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tier1-backup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tier1-backup-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.tier1-backup-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-ink);
+  color: var(--ink-muted);
+}
+
+.tier1-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.backup-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4.5px 8.5px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-ink);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 1px 1.5px 0 var(--border-ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.14s ease;
+}
+
+.backup-btn:hover {
+  background: var(--surface-subtle);
+}
+
+.backup-btn:active,
+.backup-btn.active {
+  background: var(--accent-brand);
+  color: #1a1a1a;
+  transform: translate(1px, 1.5px);
+  box-shadow: 0 0 0 var(--border-ink);
+}
+
+.backup-btn-primary {
+  background: var(--btn-dark-bg);
+  color: var(--btn-dark-fg);
+}
+
+.backup-btn-primary:hover {
+  background: var(--btn-dark-bg);
+  opacity: 0.92;
+}
+
+.tier1-paste-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tier1-paste-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 5.5px 9px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-ink);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-size: 11.5px;
+  outline: none;
+}
+
+.tier1-paste-input:focus {
+  box-shadow: 0 0 0 2px var(--accent-brand);
+}
+
+.tier1-backup-note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
 /* === Directory List Drawer === */
 .list-header-title-row {
   display: flex;
@@ -2150,6 +2304,40 @@ body.drawer-open .hud-top-right {
   color: var(--ink-secondary);
 }
 
+/* About / Tribute / Disclaimer Guardrail Card */
+.about-guardrail-card {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--accent-brand) 10%, var(--surface-elevated));
+  border: 1.5px solid var(--border-ink);
+  border-radius: 12px;
+}
+
+.about-guardrail-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 5px;
+}
+
+.about-guardrail-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.about-guardrail-list a {
+  color: var(--ink-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .modal-foot-note {
   margin-top: 10px;
   padding-top: 8px;
@@ -2287,6 +2475,11 @@ body.drawer-open .hud-top-right {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .site-title-en {
+    font-size: 10px;
+    padding: 0.5px 5px;
   }
 
   .site-subtitle {

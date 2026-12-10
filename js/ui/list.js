@@ -27,7 +27,15 @@ function parseWalkMinutes(store) {
   return m ? Number(m[1]) : 99;
 }
 
-export function createListController({ el, onClose, onSelectStore }) {
+export function createListController({
+  el,
+  onClose,
+  onSelectStore,
+  onCopyBackupCode,
+  onImportBackupCode,
+  onExportBackupJson,
+  onImportBackupJson,
+}) {
   let isOpen = false;
   let zones = [];
   let stores = [];
@@ -36,6 +44,7 @@ export function createListController({ el, onClose, onSelectStore }) {
   let bookmarks = new Set();
   let visited = new Set();
   let selectedStoreId = null;
+  let pasteRestoreOpen = false;
 
   const filters = {
     query: '',
@@ -84,6 +93,7 @@ export function createListController({ el, onClose, onSelectStore }) {
       </div>
 
       <div class="drawer-body">
+        <div data-list-backup-host></div>
         <div class="store-list-items" data-list-items></div>
       </div>
     `;
@@ -93,6 +103,54 @@ export function createListController({ el, onClose, onSelectStore }) {
     searchClearEl = el.querySelector('[data-list-search-clear]');
     filtersHostEl = el.querySelector('[data-list-filters]');
     itemsHostEl = el.querySelector('[data-list-items]');
+    const backupHostEl = el.querySelector('[data-list-backup-host]');
+
+    backupHostEl?.addEventListener('click', (e) => {
+      if (e.target.closest('[data-backup-copy]')) {
+        onCopyBackupCode?.();
+        return;
+      }
+      if (e.target.closest('[data-backup-toggle-paste]')) {
+        pasteRestoreOpen = !pasteRestoreOpen;
+        renderBackupCard();
+        if (pasteRestoreOpen) {
+          backupHostEl.querySelector('[data-backup-paste-input]')?.focus();
+        }
+        return;
+      }
+      if (e.target.closest('[data-backup-apply-paste]')) {
+        const input = backupHostEl.querySelector('[data-backup-paste-input]');
+        const code = input?.value || '';
+        const ok = onImportBackupCode?.(code);
+        if (ok) {
+          pasteRestoreOpen = false;
+          renderBackupCard();
+        }
+        return;
+      }
+      if (e.target.closest('[data-backup-export-json]')) {
+        onExportBackupJson?.();
+        return;
+      }
+      if (e.target.closest('[data-backup-import-json-trigger]')) {
+        const fileInput = backupHostEl.querySelector('[data-backup-import-file]');
+        if (fileInput) {
+          fileInput.value = '';
+          fileInput.click();
+        }
+      }
+    });
+
+    backupHostEl?.addEventListener('change', (e) => {
+      const fileInput = e.target.closest('[data-backup-import-file]');
+      const file = fileInput?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        onImportBackupJson?.(String(reader.result || ''));
+      };
+      reader.readAsText(file, 'utf-8');
+    });
 
     el.querySelector('[data-list-close]')?.addEventListener('click', () => {
       onClose?.();
@@ -344,8 +402,56 @@ export function createListController({ el, onClose, onSelectStore }) {
     `;
   }
 
+  function renderBackupCard() {
+    const backupHostEl = el.querySelector('[data-list-backup-host]');
+    if (!backupHostEl) return;
+
+    const showBackup = filters.status === 'visited' || filters.status === 'fav';
+    if (!showBackup) {
+      backupHostEl.innerHTML = '';
+      backupHostEl.hidden = true;
+      return;
+    }
+
+    backupHostEl.hidden = false;
+    backupHostEl.innerHTML = `
+      <section class="tier1-backup-card" aria-label="本機資料備份與還原">
+        <div class="tier1-backup-head">
+          <span class="tier1-backup-title">本機資料備份與還原</span>
+          <span class="tier1-backup-badge mono">v2</span>
+        </div>
+        <div class="tier1-backup-actions">
+          <button type="button" class="backup-btn" data-backup-copy>📋 複製備份碼</button>
+          <button type="button" class="backup-btn ${pasteRestoreOpen ? 'active' : ''}" data-backup-toggle-paste aria-expanded="${pasteRestoreOpen ? 'true' : 'false'}">📥 貼上還原</button>
+          <button type="button" class="backup-btn" data-backup-export-json>💾 匯出 JSON</button>
+          <button type="button" class="backup-btn" data-backup-import-json-trigger>📂 匯入 JSON</button>
+          <input type="file" accept=".json,application/json" data-backup-import-file hidden />
+        </div>
+        ${
+          pasteRestoreOpen
+            ? `
+          <div class="tier1-paste-row">
+            <input
+              type="text"
+              class="tier1-paste-input mono"
+              data-backup-paste-input
+              placeholder="貼上 EB2:... 備份碼"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="button" class="backup-btn backup-btn-primary" data-backup-apply-paste>還原</button>
+          </div>
+        `
+            : ''
+        }
+        <p class="tier1-backup-note">🔒 資料存於本機瀏覽器（零帳號、不追蹤），換手機前可複製備份碼或下載 JSON。</p>
+      </section>
+    `;
+  }
+
   function renderItems() {
     if (!itemsHostEl || !countEl) return;
+    renderBackupCard();
 
     const filtered = getFilteredStores();
     const sorted = [...filtered].sort((a, b) => {

@@ -1,5 +1,5 @@
 /**
- * 羅斯福路美食街 — Main App Wiring & Single-Source-of-Truth State Orchestrator
+ * 出站覓食 ExitBite — Main App Wiring & Single-Source-of-Truth State Orchestrator
  */
 
 import {
@@ -9,88 +9,37 @@ import {
   getDayPeriod,
   formatTime,
 } from './core/clock.js';
+import {
+  loadUserState,
+  saveUserState,
+  exportBackupCode,
+  importBackupCode,
+  exportBackupJson,
+  importBackupJson,
+} from './core/storage.js?v=2026.12.10-1';
 import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.09-3';
 import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.09-3';
 import { createStreetWorld } from './street/world.js?v=2026.12.09-4';
-import { createHudController } from './ui/hud.js?v=2026.12.09-5';
-import { createLabelsController } from './ui/labels.js?v=2026.12.09-3';
-import { createPanelController } from './ui/panel.js?v=2026.12.09-3';
-import { createListController } from './ui/list.js?v=2026.12.09-3';
+import { createHudController } from './ui/hud.js?v=2026.12.10-1';
+import { createLabelsController } from './ui/labels.js?v=2026.12.10-1';
+import { createPanelController } from './ui/panel.js?v=2026.12.10-1';
+import { createListController } from './ui/list.js?v=2026.12.10-1';
 
-const STORAGE_KEYS = {
-  bookmarks: 'roosevelt_food_v1_bookmarks',
-  visited: 'roosevelt_food_v1_visited',
-  notes: 'roosevelt_food_v1_notes',
-  lastZone: 'roosevelt_food_v1_last_zone',
-};
+let userState = loadUserState();
 
-function loadIdSet(key) {
-  try {
-    const raw = localStorage.getItem(key);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return new Set(Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : []);
-  } catch {
-    return new Set();
-  }
-}
-
-function saveIdSet(key, set) {
-  try {
-    localStorage.setItem(key, JSON.stringify(Array.from(set)));
-  } catch {
-    // Ignore storage quota or private mode errors
-  }
-}
-
-function loadBookmarks() {
-  return loadIdSet(STORAGE_KEYS.bookmarks);
-}
-
-function saveBookmarks(set) {
-  saveIdSet(STORAGE_KEYS.bookmarks, set);
-}
-
-function loadVisited() {
-  return loadIdSet(STORAGE_KEYS.visited);
-}
-
-function saveVisited(set) {
-  saveIdSet(STORAGE_KEYS.visited, set);
-}
-
-function loadLastZone() {
-  try {
-    return localStorage.getItem(STORAGE_KEYS.lastZone) || '';
-  } catch {
-    return '';
-  }
-}
-
-function saveLastZone(zoneId) {
+function persistLastZone(zoneId) {
   if (!zoneId) return;
-  try {
-    localStorage.setItem(STORAGE_KEYS.lastZone, String(zoneId));
-  } catch {
-    // Ignore storage quota or private mode errors
-  }
+  userState = saveUserState({ ...userState, lastZone: String(zoneId) });
 }
 
-function loadNotes() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.notes);
-    const parsed = raw ? JSON.parse(raw) : {};
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
-  } catch {
-    return {};
+function getNotesTextMap(notesObj) {
+  const out = {};
+  for (const [id, rec] of Object.entries(notesObj || {})) {
+    if (rec && typeof rec.text === 'string' && rec.text) {
+      out[id] = rec.text;
+    }
   }
-}
-
-function saveNotes(obj) {
-  try {
-    localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(obj));
-  } catch {
-    // Ignore storage quota or private mode errors
-  }
+  return out;
 }
 
 function getCurrentClock() {
@@ -246,7 +195,7 @@ async function init() {
   const meta = rawStores?.meta || {};
 
   const initialClock = getCurrentClock();
-  const savedZone = loadLastZone();
+  const savedZone = userState.lastZone || '';
   const initialZoneId = zoneMap.has(savedZone) ? savedZone : allZones[0]?.id || 'guting';
   const state = {
     phaseFilter: 2, // 1 = MRT 6 stations only; 2 = Full (MRT + NTNU + NTU)
@@ -255,11 +204,30 @@ async function init() {
     openOnly: false,
     selectedStoreId: null,
     activeZoneId: initialZoneId,
-    bookmarks: loadBookmarks(),
-    visited: loadVisited(),
-    notes: loadNotes(),
+    bookmarks: new Set(Object.keys(userState.bookmarks || {})),
+    visited: new Set(Object.keys(userState.visited || {})),
+    notes: getNotesTextMap(userState.notes),
     statusByStoreId: new Map(),
   };
+
+  function syncUiFromUserState(nextUserState) {
+    userState = nextUserState;
+    state.bookmarks = new Set(Object.keys(userState.bookmarks || {}));
+    state.visited = new Set(Object.keys(userState.visited || {}));
+    state.notes = getNotesTextMap(userState.notes);
+
+    const activeStores = getActiveStores();
+    const visitedInScope = activeStores.filter((s) => state.visited.has(s.id)).length;
+    hud.updateVisitedProgress(visitedInScope, activeStores.length);
+    labels.updateStatuses(state.statusByStoreId, state.bookmarks, state.visited);
+    listDrawer.updateContext({
+      statusByStoreId: state.statusByStoreId,
+      bookmarks: state.bookmarks,
+      visited: state.visited,
+      selectedStoreId: state.selectedStoreId,
+    });
+    labelsDirty = true;
+  }
 
   const randomSkippedIds = new Set();
   const randomPrefs = {
@@ -316,7 +284,7 @@ async function init() {
     },
     onZoneJump: (zoneId) => {
       state.activeZoneId = zoneId;
-      saveLastZone(zoneId);
+      persistLastZone(zoneId);
       world.focusZone(zoneId, { instant: false });
       labelsDirty = true;
     },
@@ -355,13 +323,10 @@ async function init() {
       const activeStores = getActiveStores();
       const visitedInScope = activeStores.filter((s) => state.visited.has(s.id)).length;
       if (panel.isOpen()) closeStorePanel({ keepHash: false });
-      if (visitedInScope > 0) {
-        listDrawer.open({ status: 'visited', zoneId: 'all' });
-        syncDrawerState();
-      } else {
-        listDrawer.open({ status: 'all' });
-        syncDrawerState();
-        showToast('點任一家餐廳右上角 ✓ 即可紀錄吃過的愛店！');
+      listDrawer.open({ status: 'visited', zoneId: 'all' });
+      syncDrawerState();
+      if (visitedInScope === 0) {
+        showToast('點任一家餐廳右上角 ✓ 打卡，或直接貼上備份碼還原！');
       }
     },
     onToggleList: () => {
@@ -412,14 +377,17 @@ async function init() {
     },
     onToggleBookmark: (storeId) => {
       const nextFav = !state.bookmarks.has(storeId);
+      const nextBookmarks = { ...(userState.bookmarks || {}) };
       if (nextFav) {
         state.bookmarks.add(storeId);
+        nextBookmarks[storeId] = { ts: Date.now() };
         showToast('已加入我的收藏 ♥');
       } else {
         state.bookmarks.delete(storeId);
+        delete nextBookmarks[storeId];
         showToast('已從收藏名單移除');
       }
-      saveBookmarks(state.bookmarks);
+      userState = saveUserState({ ...userState, bookmarks: nextBookmarks });
       labels.updateStatuses(state.statusByStoreId, state.bookmarks, state.visited);
       listDrawer.updateContext({
         statusByStoreId: state.statusByStoreId,
@@ -432,14 +400,17 @@ async function init() {
     },
     onToggleVisited: (storeId) => {
       let nextVisited = false;
+      const nextVisitedMap = { ...(userState.visited || {}) };
       if (state.visited.has(storeId)) {
         state.visited.delete(storeId);
+        delete nextVisitedMap[storeId];
         showToast('已取消吃過打卡');
       } else {
         state.visited.add(storeId);
+        nextVisitedMap[storeId] = { ts: Date.now() };
         nextVisited = true;
       }
-      saveVisited(state.visited);
+      userState = saveUserState({ ...userState, visited: nextVisitedMap });
       const activeStores = getActiveStores();
       const visitedInScope = activeStores.filter((s) => state.visited.has(s.id)).length;
       hud.updateVisitedProgress(visitedInScope, activeStores.length);
@@ -457,13 +428,16 @@ async function init() {
       return nextVisited;
     },
     onSaveNote: (storeId, noteText) => {
-      const trimmed = String(noteText || '');
+      const trimmed = String(noteText || '').trim();
+      const nextNotes = { ...(userState.notes || {}) };
       if (trimmed) {
         state.notes[storeId] = trimmed;
+        nextNotes[storeId] = { text: trimmed, ts: Date.now() };
       } else {
         delete state.notes[storeId];
+        delete nextNotes[storeId];
       }
-      saveNotes(state.notes);
+      userState = saveUserState({ ...userState, notes: nextNotes });
     },
     onTagClick: (tag) => {
       closeStorePanel({ keepHash: false });
@@ -497,7 +471,78 @@ async function init() {
       listDrawer.close();
       selectAndOpenStore(storeId, { focusCamera: true, updateHash: true });
     },
+    onCopyBackupCode: async () => {
+      const code = exportBackupCode(userState);
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(code);
+          showToast('📋 已複製本機備份碼（EB2:…）');
+          return;
+        }
+      } catch {
+        // Fallback below
+      }
+      window.prompt('請複製以下本機備份碼：', code);
+    },
+    onImportBackupCode: (code) => {
+      const res = importBackupCode(code, userState);
+      if (!res.ok) {
+        showToast(`⚠️ ${res.error || '備份碼還原失敗'}`);
+        return false;
+      }
+      syncUiFromUserState(res.state);
+      showToast(
+        `✓ 已合併還原：已吃過 ${res.stats.visitedCount} 家・收藏 ${res.stats.bookmarkCount} 家・筆記 ${res.stats.noteCount} 筆`
+      );
+      return true;
+    },
+    onExportBackupJson: () => {
+      const jsonStr = exportBackupJson(userState);
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `exitbite-backup-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast('💾 已下載 JSON 備份檔');
+    },
+    onImportBackupJson: (jsonStr) => {
+      const res = importBackupJson(jsonStr, userState);
+      if (!res.ok) {
+        showToast(`⚠️ ${res.error || 'JSON 匯入失敗'}`);
+        return false;
+      }
+      syncUiFromUserState(res.state);
+      showToast(
+        `✓ 已匯入 JSON：已吃過 ${res.stats.visitedCount} 家・收藏 ${res.stats.bookmarkCount} 家・筆記 ${res.stats.noteCount} 筆`
+      );
+      return true;
+    },
   });
+
+  window.__EXITBITE_STORAGE__ = {
+    loadUserState,
+    exportBackupCode: () => exportBackupCode(userState),
+    importBackupCode: (code) => {
+      const res = importBackupCode(code, userState);
+      if (res.ok) syncUiFromUserState(res.state);
+      return res;
+    },
+    exportBackupJson: () => exportBackupJson(userState),
+    importBackupJson: (jsonStr) => {
+      const res = importBackupJson(jsonStr, userState);
+      if (res.ok) syncUiFromUserState(res.state);
+      return res;
+    },
+    reloadFromStorage: () => {
+      syncUiFromUserState(loadUserState());
+      return userState;
+    },
+  };
 
   if (backdropEl) {
     backdropEl.addEventListener('click', () => {
@@ -640,7 +685,7 @@ async function init() {
 
     state.selectedStoreId = store.id;
     state.activeZoneId = store.zoneId;
-    if (isBooted) saveLastZone(store.zoneId);
+    if (isBooted) persistLastZone(store.zoneId);
     hud.setActiveZone(store.zoneId);
     world.setSelectedStore(store.id);
     labels.setSelected(store.id);
@@ -777,7 +822,7 @@ async function init() {
   world.onZoneClick((zoneId) => {
     if (zoneId) {
       state.activeZoneId = zoneId;
-      saveLastZone(zoneId);
+      persistLastZone(zoneId);
       hud.setActiveZone(zoneId);
       world.focusZone(zoneId, { instant: false });
     }
@@ -789,7 +834,7 @@ async function init() {
       worldActiveZoneId = payload.activeZoneId;
       if (isBooted && worldActiveZoneId !== state.activeZoneId) {
         state.activeZoneId = worldActiveZoneId;
-        saveLastZone(worldActiveZoneId);
+        persistLastZone(worldActiveZoneId);
         hud.setActiveZone(worldActiveZoneId);
       }
     }

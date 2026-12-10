@@ -7,6 +7,31 @@
 
 import { DAYS, DAY_LABELS, formatTime, formatHoursIntervals } from '../core/clock.js';
 
+// 店家異動回報目標連結（預設為 GitHub Issue 預填；未來可隨時替換為 Google Form 預填 URL）
+const REPORT_FORM_URL = 'https://github.com/mimieiei/roosevelt-food-street/issues/new';
+
+function buildReportStoreUrl(store, zoneName) {
+  const title = `[回報異動] ${store?.name || '未命名店家'} (${store?.id || 'unknown'})`;
+  const body = [
+    '### 店家資訊',
+    `- **店名**：${store?.name || ''}`,
+    `- **店家 ID**：\`${store?.id || ''}\``,
+    `- **所在區域**：${zoneName || store?.zoneId || ''}`,
+    `- **目前地址**：${store?.address || ''}`,
+    '',
+    '### 異動類型（請勾選）',
+    '- [ ] 已永久歇業',
+    '- [ ] 營業時間／公休日異動',
+    '- [ ] 地址搬遷',
+    '- [ ] 其他補充說明',
+    '',
+    '### 補充說明（選填，可貼上最新營業時間或 Google Maps 連結）',
+    '',
+  ].join('\n');
+  const params = new URLSearchParams({ title, body });
+  return `${REPORT_FORM_URL}?${params.toString()}`;
+}
+
 function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -118,6 +143,7 @@ export function createPanelController({
     );
     const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
     const photosUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(`${store.name || ''} 台北 美食`)}`;
+    const reportUrl = buildReportStoreUrl(store, zoneName);
     const cleanPhone = String(store.phone || '').trim();
     const telHref = cleanPhone ? `tel:${cleanPhone.replace(/[^+\d]/g, '')}` : '';
 
@@ -412,6 +438,19 @@ export function createPanelController({
               placeholder="記錄必點口味、排隊小撇步或下次想試的餐點…"
             >${escapeHtml(note || '')}</textarea>
           </div>
+        </section>
+
+        <section class="store-report-row">
+          <a
+            class="store-report-link"
+            href="${escapeHtml(reportUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-panel-report-issue
+          >
+            <span aria-hidden="true">🛠</span>
+            <span>回報歇業／時段異動</span>
+          </a>
         </section>
       </div>
     `;

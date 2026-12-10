@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>羅斯福路美食街｜中正紀念堂・古亭・師大・台電大樓・台大・公館・萬隆・景美 3D 散步地圖</title>
+    <title>出站覓食 ExitBite｜台北捷運・大學城 3D 即時散步美食地圖</title>
     <meta
       name="description"
-      content="以日系建築剖面插畫與 3D 等角街景呈現台北羅斯福路捷運綠線六站（中正紀念堂、古亭、台電大樓、公館、萬隆、景美）與師大、台大校園周邊 144 家美食與深夜宵夜地圖，拖動 24 小時時間軸探索每個時段營業中的在地好味道。"
+      content="出站覓食 ExitBite：以日系建築剖面插畫與 3D 等角街景呈現台北捷運綠線六站（中正紀念堂、古亭、台電大樓、公館、萬隆、景美）與師大、台大校園周邊 144 家午晚餐與深夜宵夜美食地圖，結合即時天氣、YouBike 與 24 小時時間軸。"
     />
     <link rel="manifest" href="./manifest.json" />
     <meta name="theme-color" content="#f1ece1" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="羅斯福美食街" />
+    <meta name="apple-mobile-web-app-title" content="出站覓食" />
     <link rel="apple-touch-icon" href="./icon.svg" />
     <link
       rel="icon"
@@ -31,11 +31,11 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="./css/street.css?v=2026.12.09-3" />
+    <link rel="stylesheet" href="./css/street.css?v=2026.12.10-1" />
   </head>
   <body>
     <!-- Layer 1: 3D Isometric Street WebGL Canvas -->
-    <canvas id="street-canvas" aria-label="羅斯福路美食街 3D 互動街景"></canvas>
+    <canvas id="street-canvas" aria-label="出站覓食 ExitBite 3D 互動街景"></canvas>
 
     <!-- Layer 2: SVG Leader Lines + Floating HTML Labels -->
     <svg id="leaders" class="leaders" aria-hidden="true"></svg>
@@ -45,8 +45,8 @@
     <header class="hud-top">
       <div class="hud-top-left">
         <div class="brand-lockup">
-          <h1 class="site-title" id="site-title">羅斯福路美食街</h1>
-          <p class="site-subtitle" id="site-subtitle">中正紀念堂 · 古亭 · 師大 · 台電大樓 · 台大 · 公館 · 萬隆 · 景美</p>
+          <h1 class="site-title" id="site-title">出站覓食 <span class="site-title-en mono">ExitBite</span></h1>
+          <p class="site-subtitle" id="site-subtitle">台北捷運・大學城 3D 即時散步美食地圖</p>
         </div>
 
         <div class="phase-row">
@@ -87,7 +87,7 @@
             aria-haspopup="dialog"
           >
             <span class="criteria-star" aria-hidden="true">★</span>
-            <span>評選標準</span>
+            <span>關於・標準</span>
           </button>
           <button
             type="button"
@@ -203,12 +203,12 @@
     <div id="loading-overlay" class="loading-overlay" aria-live="polite">
       <div class="loading-card">
         <span class="loading-emoji" aria-hidden="true">🍜</span>
-        <span class="loading-text">正在鋪設羅斯福路街景…</span>
+        <span class="loading-text">正在鋪設出站覓食 3D 街景…</span>
       </div>
     </div>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./js/main.js?v=2026.12.09-5"></script>
+    <script type="module" src="./js/main.js?v=2026.12.10-1"></script>
   </body>
 </html>
