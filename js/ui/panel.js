@@ -110,8 +110,21 @@ export function createPanelController({
   let currentZone = null;
   let isOpen = false;
   let saveTimer = null;
+  let pendingSave = null;
 
   const displayDayOrder = [1, 2, 3, 4, 5, 6, 0];
+
+  function flushPendingNoteSave() {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+    }
+    if (pendingSave) {
+      const { storeId, value } = pendingSave;
+      pendingSave = null;
+      onSaveNote?.(storeId, value);
+    }
+  }
 
   function open({
     store,
@@ -125,6 +138,7 @@ export function createPanelController({
     randomMeta = null,
   }) {
     if (!store) return;
+    flushPendingNoteSave();
     currentStore = store;
     currentZone = zone || null;
     isOpen = true;
@@ -555,14 +569,17 @@ export function createPanelController({
     const memoInput = el.querySelector('[data-panel-memo]');
     const savedHint = el.querySelector('[data-memo-saved]');
     if (memoInput) {
+      const storeId = store.id;
       memoInput.addEventListener('input', () => {
-        if (!currentStore) return;
         const val = memoInput.value;
+        pendingSave = { storeId, value: val };
         if (saveTimer) clearTimeout(saveTimer);
         if (savedHint) savedHint.textContent = '儲存中…';
         saveTimer = setTimeout(() => {
-          onSaveNote?.(currentStore.id, val);
-          if (savedHint) savedHint.textContent = '已儲存在本機 ✓';
+          flushPendingNoteSave();
+          if (currentStore?.id === storeId && savedHint) {
+            savedHint.textContent = '已儲存在本機 ✓';
+          }
         }, 220);
       });
     }
@@ -628,7 +645,20 @@ export function createPanelController({
     }
   }
 
+  function syncUserState({ isBookmarked, isVisited, note } = {}) {
+    if (!isOpen || !currentStore) return;
+    if (typeof isBookmarked === 'boolean') syncBookmarkUI(isBookmarked);
+    if (typeof isVisited === 'boolean') syncVisitedUI(isVisited);
+    if (typeof note === 'string') {
+      const memoInput = el.querySelector('[data-panel-memo]');
+      if (memoInput && document.activeElement !== memoInput) {
+        memoInput.value = note;
+      }
+    }
+  }
+
   function close() {
+    flushPendingNoteSave();
     isOpen = false;
     currentStore = null;
     currentZone = null;
@@ -645,6 +675,7 @@ export function createPanelController({
     close,
     refreshTime,
     syncBookmarkUI,
+    syncUserState,
     getOpenStoreId,
     isOpen: () => isOpen,
   };

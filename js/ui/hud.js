@@ -3,7 +3,7 @@
  */
 
 import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js';
-import { ZONE_CCTV_META } from '../core/cctv.js?v=2026.12.09-2';
+import { ZONE_CCTV_META } from '../core/cctv.js?v=2026.12.11-1';
 
 function escapeHtml(str) {
   return String(str ?? '')

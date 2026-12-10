@@ -5,7 +5,7 @@ import {
   createToonMaterial,
   createInkBox,
   addInkEdges,
-} from '../core/toon.js';
+} from '../core/toon.js?v=2026.12.11-1';
 import {
   createStreetTree,
   createBusShelter,
@@ -14,10 +14,10 @@ import {
   createPedestrian,
   createVehicle,
   createMrtTrain,
-} from '../archetypes/parts.js?v=2026.12.09-4';
-import { createShopfront } from '../archetypes/shopfront.js';
-import { createStall } from '../archetypes/stall.js';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.09-1';
+} from '../archetypes/parts.js?v=2026.12.11-1';
+import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.11-1';
+import { createStall } from '../archetypes/stall.js?v=2026.12.11-1';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.11-1';
 
 const BUS_STOP_LABELS = {
   cksm: '捷運中正紀念堂站',
@@ -179,6 +179,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
 
   const zoneEntries = [];
   const storeEntries = [];
+  const pickables = [];
   const lamps = [];
   const pedestrians = [];
   const vehicles = [];
@@ -195,6 +196,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
 
     landmarkObj.group.position.set(lmCenterX, 0, 0);
     root.add(landmarkObj.group);
+    pickables.push({ x: lmCenterX, group: landmarkObj.group });
 
     const anchorWorld = landmarkObj.anchorLocal.clone().add(new THREE.Vector3(lmCenterX, 0, 0));
     const zoneStartX = cursorX;
@@ -212,6 +214,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
       const cz = isStall ? -2.68 : -2.85;
       shopObj.group.position.set(cx, 0, cz);
       root.add(shopObj.group);
+      pickables.push({ x: cx, group: shopObj.group });
 
       const storeAnchorWorld = shopObj.anchorLocal.clone().add(new THREE.Vector3(cx, 0, cz));
       storeEntries.push({
@@ -422,6 +425,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
     },
     zoneEntries,
     storeEntries,
+    pickables,
     lamps,
     pedestrians,
     vehicles,

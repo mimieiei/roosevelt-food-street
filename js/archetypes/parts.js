@@ -10,12 +10,15 @@ import {
   addSilhouetteHull,
   createGlowPoolTexture,
   createSignTexture,
-} from '../core/toon.js';
+} from '../core/toon.js?v=2026.12.11-1';
 
 let sharedGlowPoolTex = null;
 function getGlowPoolTex() {
   if (!sharedGlowPoolTex) {
     sharedGlowPoolTex = createGlowPoolTexture();
+    if (sharedGlowPoolTex) {
+      sharedGlowPoolTex.userData = { ...(sharedGlowPoolTex.userData || {}), shared: true };
+    }
   }
   return sharedGlowPoolTex;
 }

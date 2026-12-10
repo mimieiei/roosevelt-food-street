@@ -4,6 +4,9 @@
  */
 
 const YOUBIKE_API_URL = 'https://apis.youbike.com.tw/json/station-yb2.json';
+const YOUBIKE_CACHE_KEY = 'exitbite_youbike_cache_v1';
+const YOUBIKE_CACHE_TTL_MS = 2 * 60 * 1000;
+const YOUBIKE_TIMEOUT_MS = 10_000;
 
 // Iconic YouBike 2.0 station mapped to each of our 8 Roosevelt Road & Campus zones
 export const ZONE_YOUBIKE_STATIONS = {
@@ -21,13 +24,57 @@ const STATION_NO_TO_ZONE = new Map(
   Object.entries(ZONE_YOUBIKE_STATIONS).map(([zoneId, cfg]) => [cfg.stationNo, { zoneId, ...cfg }])
 );
 
+function readFreshYouBikeCache() {
+  try {
+    const raw = localStorage.getItem(YOUBIKE_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (
+      !parsed ||
+      typeof parsed !== 'object' ||
+      !Number.isFinite(parsed.ts) ||
+      Date.now() - parsed.ts >= YOUBIKE_CACHE_TTL_MS ||
+      !parsed.data ||
+      typeof parsed.data !== 'object'
+    ) {
+      return null;
+    }
+    const entries = Object.entries(parsed.data);
+    return entries.length > 0 ? new Map(entries) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeYouBikeCache(resultMap) {
+  try {
+    localStorage.setItem(
+      YOUBIKE_CACHE_KEY,
+      JSON.stringify({
+        ts: Date.now(),
+        data: Object.fromEntries(resultMap.entries()),
+      })
+    );
+  } catch {
+    // Ignore storage quota or private mode errors
+  }
+}
+
 /**
  * Fetch live YouBike 2.0 availability for our 8 zones.
+ * Uses a 2-minute localStorage cache (8 extracted stations only) and 10s AbortController timeout.
  * Returns Map<zoneId, { stationNo, stationName, shortName, bikes, docks, eyb, updatedAt }> or null on failure.
  */
-export async function fetchLiveYouBike() {
+export async function fetchLiveYouBike({ bypassCache = false } = {}) {
+  if (!bypassCache) {
+    const cached = readFreshYouBikeCache();
+    if (cached) return cached;
+  }
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), YOUBIKE_TIMEOUT_MS);
   try {
-    const res = await fetch(YOUBIKE_API_URL, { cache: 'no-store' });
+    const res = await fetch(YOUBIKE_API_URL, { signal: controller.signal });
     if (!res.ok) return null;
     const list = await res.json();
     if (!Array.isArray(list)) return null;
@@ -57,8 +104,14 @@ export async function fetchLiveYouBike() {
       if (result.size === STATION_NO_TO_ZONE.size) break;
     }
 
-    return result.size > 0 ? result : null;
+    if (result.size > 0) {
+      writeYouBikeCache(result);
+      return result;
+    }
+    return null;
   } catch {
     return null;
+  } finally {
+    clearTimeout(timeoutId);
   }
 }

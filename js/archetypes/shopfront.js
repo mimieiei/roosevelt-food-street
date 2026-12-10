@@ -9,8 +9,8 @@ import {
   createInkSphere,
   addInkEdges,
   createSignTexture,
-} from '../core/toon.js';
-import { createPottedPlant } from './parts.js';
+} from '../core/toon.js?v=2026.12.11-1';
+import { createPottedPlant } from './parts.js?v=2026.12.11-1';
 
 const WALL_PALETTE = ['#f4efe2', '#efe7d6', '#f6efe4', '#ebe2d0', '#f1e6d5'];
 

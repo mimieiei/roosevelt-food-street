@@ -5,7 +5,7 @@
  * - IMPROVEMENT #1: Smooth edge fade/clamping + anti-overlap collision avoidance
  */
 
-import { ZONE_CCTV_META } from '../core/cctv.js?v=2026.12.09-2';
+import { ZONE_CCTV_META } from '../core/cctv.js?v=2026.12.11-1';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -475,7 +475,7 @@ export function createLabelsController({
       const priority =
         (isSelected ? 10000 : 0) +
         (isHovered ? 5000 : 0) +
-        (item.isOpen ? 200 : 0) -
+        (node.isOpen ? 200 : 0) -
         distPenalty;
 
       candidates.push({ item, node, ax, ay, isSelected, priority });

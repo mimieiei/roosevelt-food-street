@@ -315,15 +315,29 @@ export function createGlowPoolTexture(innerColor = 'rgba(255, 224, 150, 0.85)', 
 export function disposeObject3D(root) {
   if (!root) return;
   const sharedMats = new Set([INK_LINE_MAT, SOFT_INK_LINE_MAT, SILHOUETTE_HULL_MAT]);
+  const disposedGeos = new Set();
+  const disposedMats = new Set();
+  const disposedTexs = new Set();
+
+  const disposeTex = (tex) => {
+    if (!tex || tex === cachedToonGradient || tex.userData?.shared === true) return;
+    if (disposedTexs.has(tex)) return;
+    disposedTexs.add(tex);
+    if (typeof tex.dispose === 'function') tex.dispose();
+  };
+
   root.traverse((obj) => {
-    if (obj.geometry && typeof obj.geometry.dispose === 'function') {
+    if (obj.geometry && !disposedGeos.has(obj.geometry) && typeof obj.geometry.dispose === 'function') {
+      disposedGeos.add(obj.geometry);
       obj.geometry.dispose();
     }
     const mats = Array.isArray(obj.material) ? obj.material : obj.material ? [obj.material] : [];
     for (const mat of mats) {
-      if (!mat || sharedMats.has(mat)) continue;
-      if (mat.map && mat.map !== cachedToonGradient) mat.map.dispose();
-      if (mat.emissiveMap && mat.emissiveMap !== cachedToonGradient) mat.emissiveMap.dispose();
+      if (!mat || sharedMats.has(mat) || mat.userData?.shared === true) continue;
+      if (disposedMats.has(mat)) continue;
+      disposedMats.add(mat);
+      disposeTex(mat.map);
+      disposeTex(mat.emissiveMap);
       if (typeof mat.dispose === 'function') mat.dispose();
     }
   });

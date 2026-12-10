@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { getDayPeriod, getStoreStatus } from '../core/clock.js';
-import { disposeObject3D } from '../core/toon.js';
-import { buildStreetLayout } from './layout.js?v=2026.12.09-4';
+import { disposeObject3D } from '../core/toon.js?v=2026.12.11-1';
+import { buildStreetLayout } from './layout.js?v=2026.12.11-1';
 import { createWeatherFX } from './weatherfx.js';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
@@ -326,6 +326,7 @@ export function createStreetWorld(canvas, options = {}) {
   let lastClientX = 0;
   let lastClientY = 0;
   let dragDistance = 0;
+  let lastHoverRaycastMs = 0;
 
   function clampTargetX(x) {
     if (!Number.isFinite(x)) return minX;
@@ -351,7 +352,23 @@ export function createStreetWorld(canvas, options = {}) {
     pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
 
     raycaster.setFromCamera(pointerNdc, camera);
-    const hits = raycaster.intersectObjects(layout.root.children, true);
+    const allPickables = Array.isArray(layout.pickables) ? layout.pickables : null;
+    let targets;
+    if (allPickables && allPickables.length > 0) {
+      const range = Math.max(36, 36 / Math.max(0.5, currentZoom));
+      const nearby = [];
+      for (let i = 0; i < allPickables.length; i++) {
+        const entry = allPickables[i];
+        if (Math.abs(entry.x - currentX) <= range) {
+          nearby.push(entry.group);
+        }
+      }
+      targets = nearby.length > 0 ? nearby : allPickables.map((e) => e.group);
+    } else {
+      targets = layout.root.children;
+    }
+
+    const hits = raycaster.intersectObjects(targets, true);
     for (const hit of hits) {
       let obj = hit.object;
       while (obj && obj !== layout.root) {
@@ -393,10 +410,14 @@ export function createStreetWorld(canvas, options = {}) {
       return;
     }
 
-    // Hover cursor feedback on mouse move
+    // Hover cursor feedback on mouse move (throttled to 50ms)
     if (e.pointerType === 'mouse' && !isDragging) {
-      const hit = findClickableMeta(e.clientX, e.clientY);
-      canvas.style.cursor = hit ? 'pointer' : 'grab';
+      const now = performance.now();
+      if (now - lastHoverRaycastMs >= 50) {
+        lastHoverRaycastMs = now;
+        const hit = findClickableMeta(e.clientX, e.clientY);
+        canvas.style.cursor = hit ? 'pointer' : 'grab';
+      }
     }
   }
 
@@ -810,6 +831,7 @@ export function createStreetWorld(canvas, options = {}) {
       layout = null;
     }
     weatherFX.dispose();
+    sunLight.dispose();
     renderer.dispose();
     storeClickListeners.clear();
     zoneClickListeners.clear();

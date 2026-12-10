@@ -16,14 +16,14 @@ import {
   importBackupCode,
   exportBackupJson,
   importBackupJson,
-} from './core/storage.js?v=2026.12.10-1';
-import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.09-3';
-import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.09-3';
-import { createStreetWorld } from './street/world.js?v=2026.12.09-4';
-import { createHudController } from './ui/hud.js?v=2026.12.10-1';
-import { createLabelsController } from './ui/labels.js?v=2026.12.10-1';
-import { createPanelController } from './ui/panel.js?v=2026.12.10-1';
-import { createListController } from './ui/list.js?v=2026.12.10-1';
+} from './core/storage.js?v=2026.12.11-1';
+import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.11-1';
+import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.11-1';
+import { createStreetWorld } from './street/world.js?v=2026.12.11-1';
+import { createHudController } from './ui/hud.js?v=2026.12.11-1';
+import { createLabelsController } from './ui/labels.js?v=2026.12.11-1';
+import { createPanelController } from './ui/panel.js?v=2026.12.11-1';
+import { createListController } from './ui/list.js?v=2026.12.11-1';
 
 let userState = loadUserState();
 
@@ -226,6 +226,13 @@ async function init() {
       visited: state.visited,
       selectedStoreId: state.selectedStoreId,
     });
+    if (panel.isOpen() && state.selectedStoreId) {
+      panel.syncUserState({
+        isBookmarked: state.bookmarks.has(state.selectedStoreId),
+        isVisited: state.visited.has(state.selectedStoreId),
+        note: state.notes[state.selectedStoreId] || '',
+      });
+    }
     labelsDirty = true;
   }
 
@@ -900,12 +907,21 @@ async function init() {
   isBooted = true;
 
   // Non-blocking Live Neighborhood feeds: Open-Meteo real Taipei weather + YouBike 2.0
-  const refreshLiveWeather = () => {
+  const WEATHER_POLL_MS = 15 * 60 * 1000;
+  const YOUBIKE_POLL_MS = 2 * 60 * 1000;
+  let lastWeatherFetchAt = 0;
+  let lastYouBikeFetchAt = 0;
+
+  const refreshLiveWeather = ({ force = false } = {}) => {
+    if (!force && document.hidden) return;
+    lastWeatherFetchAt = Date.now();
     fetchLiveTaipeiWeather().then((ok) => {
       if (ok) applyTimeUpdate();
     });
   };
-  const refreshLiveYouBike = () => {
+  const refreshLiveYouBike = ({ force = false } = {}) => {
+    if (!force && document.hidden) return;
+    lastYouBikeFetchAt = Date.now();
     fetchLiveYouBike().then((ybMap) => {
       if (ybMap) {
         labels.updateYouBike(ybMap);
@@ -914,10 +930,22 @@ async function init() {
       }
     });
   };
-  refreshLiveWeather();
-  refreshLiveYouBike();
-  const weatherTimer = setInterval(refreshLiveWeather, 15 * 60 * 1000);
-  const youbikeTimer = setInterval(refreshLiveYouBike, 2 * 60 * 1000);
+  refreshLiveWeather({ force: true });
+  refreshLiveYouBike({ force: true });
+  const weatherTimer = setInterval(() => refreshLiveWeather(), WEATHER_POLL_MS);
+  const youbikeTimer = setInterval(() => refreshLiveYouBike(), YOUBIKE_POLL_MS);
+
+  const onVisibilityChange = () => {
+    if (document.hidden) return;
+    const now = Date.now();
+    if (now - lastYouBikeFetchAt >= YOUBIKE_POLL_MS) {
+      refreshLiveYouBike();
+    }
+    if (now - lastWeatherFetchAt >= WEATHER_POLL_MS) {
+      refreshLiveWeather();
+    }
+  };
+  document.addEventListener('visibilitychange', onVisibilityChange);
 
   if (deepLinkedStore) {
     selectAndOpenStore(deepLinkedStore.id, { focusCamera: true, updateHash: false, instant: true });
@@ -966,6 +994,7 @@ async function init() {
   window.addEventListener('beforeunload', () => {
     clearInterval(weatherTimer);
     clearInterval(youbikeTimer);
+    document.removeEventListener('visibilitychange', onVisibilityChange);
     world.dispose();
   });
 }

@@ -8,8 +8,8 @@ import {
   createInkSphere,
   addInkEdges,
   createSignTexture,
-} from '../core/toon.js';
-import { createPottedPlant } from './parts.js';
+} from '../core/toon.js?v=2026.12.11-1';
+import { createPottedPlant } from './parts.js?v=2026.12.11-1';
 
 function hashString(str) {
   let h = 2166136261;
